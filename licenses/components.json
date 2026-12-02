@@ -62,7 +62,13 @@
       "version": "0.3.0",
       "license": "BSD-3-Clause",
       "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
-      "notices": [],
+      "notices": [
+        {
+          "file": "licenses/rust/alloc-stdlib-0.3.0/LICENSE",
+          "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+          "source": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE"
+        }
+      ],
       "coveredSource": null
     },
     {
@@ -3391,7 +3397,13 @@
       "version": "0.38.0",
       "license": "MPL-2.0",
       "repository": "https://github.com/servo/stylo",
-      "notices": [],
+      "notices": [
+        {
+          "file": "licenses/rust/selectors-0.38.0/LICENSE-MPL-2.0",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+          "source": "Canonical MPL 2.0 text; original per-file notices preserved in included covered source"
+        }
+      ],
       "coveredSource": "licenses/covered-source/selectors-0.38.0"
     },
     {
@@ -4988,7 +5000,13 @@
       "version": "0.39.1",
       "license": "MIT",
       "repository": "https://github.com/wravery/webview2-rs",
-      "notices": [],
+      "notices": [
+        {
+          "file": "licenses/rust/webview2-com-0.39.1/LICENSE",
+          "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+          "source": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE"
+        }
+      ],
       "coveredSource": null
     },
     {
@@ -4997,7 +5015,13 @@
       "version": "0.8.1",
       "license": "MIT",
       "repository": "https://github.com/wravery/webview2-rs",
-      "notices": [],
+      "notices": [
+        {
+          "file": "licenses/rust/webview2-com-macros-0.8.1/LICENSE",
+          "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+          "source": "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE"
+        }
+      ],
       "coveredSource": null
     },
     {
@@ -5006,7 +5030,13 @@
       "version": "0.39.1",
       "license": "MIT",
       "repository": "https://github.com/wravery/webview2-rs",
-      "notices": [],
+      "notices": [
+        {
+          "file": "licenses/rust/webview2-com-sys-0.39.1/LICENSE",
+          "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+          "source": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE"
+        }
+      ],
       "coveredSource": null
     },
     {

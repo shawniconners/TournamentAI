@@ -6,10 +6,12 @@ for(const manifest of ['src-tauri/Cargo.toml','tools/production-mcp/Cargo.toml']
  const nodes=new Map(m.resolve.nodes.map(n=>[n.id,n])),ids=new Set();const walk=id=>{if(ids.has(id))return;ids.add(id);for(const d of nodes.get(id)?.deps??[])walk(d.pkg);};walk(m.resolve.root);
  for(const p of m.packages.filter(p=>p.source&&ids.has(p.id)))packages.set(p.name+'-'+p.version,p);
 }
+const previous=fs.existsSync(path.join(root,'licenses/components.json'))?read('licenses/components.json').components:[];
 const entries=[];
 for(const [id,p]of [...packages].sort()){
  const dir=path.dirname(p.manifest_path);const files=fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.isFile()&&/^(LICENSE|LICENCE|COPYING|NOTICE|THIRDPARTY)/i.test(e.name));
  const retained=[];for(const f of files){const name='licenses/rust/'+id+'/'+f.name;fs.mkdirSync(path.dirname(path.join(root,name)),{recursive:true});fs.copyFileSync(path.join(dir,f.name),path.join(root,name));retained.push({file:name,sha256:hash(path.join(root,name))});}
+ if(!retained.length){const approved=previous.find(e=>e.ecosystem==='cargo'&&e.name===p.name&&e.version===p.version&&e.license===p.license);for(const n of approved?.notices??[])if(fs.existsSync(path.join(root,n.file))&&hash(path.join(root,n.file))===n.sha256)retained.push(n);if(!retained.length)throw Error('Missing license text; review exact upstream source: '+id);}
  if(p.license==='MPL-2.0'){
    const target=path.join(root,'licenses/covered-source',id);fs.mkdirSync(path.dirname(target),{recursive:true});fs.cpSync(dir,target,{recursive:true,filter:f=>!f.endsWith('.cargo-ok')});
  }
