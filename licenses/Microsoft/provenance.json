@@ -1,0 +1,20 @@
+{
+  "schema": "tournamentai-microsoft-terms-v1",
+  "reviewedAt": "2026-12-02",
+  "evergreen": {
+    "source": "https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download",
+    "selection": "Evergreen Standalone Installer, x64; not Fixed Version",
+    "capture": "Rendered license dialog; whitespace normalized only for comparison",
+    "canonicalCharacters": 16534,
+    "canonicalFnv64": "d7fc0728811d061",
+    "sha256": "f248441d12414671128fba0fc646f6d7de0b0197a4a511dc7d417ade6dc8c332",
+    "installerSha256": "45769d66809a9652050f8a91ab5329881b65cc4123fe7c733841deefbef91bf6",
+    "acceptAndDownloadClicked": false
+  },
+  "vcRuntime": {
+    "source": "Visual-C-V14-License-Redistributable_and_Runtime_ENU.docx",
+    "textSha256": "795f305c324a2d1bb1b4a00e60d2f39757b64ce51f31d59db48eee18d3ac3056",
+    "redistribution": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution"
+  },
+  "installerTermsSha256": "5cd5efce12ecdf7de14730a9b98fff5c2a3ed195b94e034ee4d223e9203f784f"
+}

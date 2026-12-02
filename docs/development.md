@@ -3,7 +3,20 @@
 Windows x64 is the implemented target. Install Rust 1.100.0 with MSVC target,
 Microsoft C++ Build Tools/Windows SDK, Node.js 22.19 or newer, Git and NSIS 3.13.
 Use a toolchain licensed for your use and Microsoft redistribution. The build
-discovers the installed release CRT through Visual Studio Installer's `vswhere`.
+requires a complete stable C++ Visual Studio installation and discovers its release
+CRT through Visual Studio Installer's `vswhere`. Initialize that installation's
+Developer PowerShell first. With several installations, select the intended one
+explicitly (adjust the installation path for your edition):
+
+```powershell
+$env:TOURNAMENTAI_VISUAL_STUDIO = "C:\Program Files\Microsoft Visual Studio\18\Community"
+& "$env:TOURNAMENTAI_VISUAL_STUDIO\Common7\Tools\Launch-VsDevShell.ps1" -SkipAutomaticLocation -Arch amd64 -HostArch amd64
+```
+
+The build refuses a different active Developer PowerShell and explicitly selects
+the chosen compiler/linker and matching release CRT. The manifest records the
+edition/version, toolset and compiler/linker hashes. This is provenance, not proof
+of the builder's license acceptance or redistribution entitlement.
 Set `TOURNAMENTAI_NSIS_DIR` to the directory containing `makensis.exe`; the default
 is `%LOCALAPPDATA%\tauri\NSIS`. WebView2 is required to run the desktop monitor.
 
@@ -39,6 +52,12 @@ Outputs are ignored `target/release-payload`, `target/release-package` and
 produces an unsigned installer, a matching source archive and SHA256SUMS.txt. It
 does not install, publish or update owner software. Use a fresh checkout for a new
 sealed payload; accepted payloads are never overwritten.
+
+Microsoft component terms and required SmartScreen/privacy notices are retained
+under `licenses/Microsoft` and presented before setup changes files. Silent setup
+needs `/ACCEPTMICROSOFT=1` only after recipient agreement has actually been obtained;
+omitting it exits 10. Do not put an unconditional silent-accept assertion in a
+download script. Distributors must review the applicable publisher grants.
 
 Use `npm run dev` for frontend development and `npm run tauri -- dev` for the native
 monitor after building the runtime. Start a resident runtime explicitly from the

@@ -23,6 +23,11 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Shawn Conners"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\tournament-ai.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Open TournamentAI Monitor"
 !insertmacro MUI_PAGE_WELCOME
+!define MUI_LICENSEPAGE_CHECKBOX
+!define MUI_LICENSEPAGE_CHECKBOX_TEXT "I accept the Microsoft component terms"
+!define MUI_LICENSEPAGE_TEXT_TOP "Review the Microsoft runtime terms and SmartScreen/privacy notices below. TournamentAI original code remains MIT licensed."
+!define MUI_PAGE_CUSTOMFUNCTION_LEAVE MicrosoftTermsLeave
+!insertmacro MUI_PAGE_LICENSE "${MICROSOFT_TERMS}"
 Page custom OptionsCreate OptionsLeave
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -39,6 +44,8 @@ Var Dialog
 Var Checkbox
 Var Parameters
 Var ScopeNamespace
+Var MicrosoftTermsAccepted
+Var MicrosoftTermsMethod
 
 Function Scope
   StrCpy $Registration "TournamentAI"
@@ -60,7 +67,14 @@ Function Scope
   ${EndIf}
 FunctionEnd
 
+Function MicrosoftTermsLeave
+  StrCpy $MicrosoftTermsAccepted 1
+  StrCpy $MicrosoftTermsMethod "interactive"
+FunctionEnd
+
 Function .onInit
+  StrCpy $MicrosoftTermsAccepted 0
+  StrCpy $MicrosoftTermsMethod ""
   SetShellVarContext current
   SetRegView 64
   ${IfNot} ${IsNativeAMD64}
@@ -74,6 +88,14 @@ Function .onInit
     Quit
   ${EndIf}
   ${GetParameters} $Parameters
+  IfSilent 0 microsoft_terms_ready
+    ${GetOptions} $Parameters "/ACCEPTMICROSOFT=" $MicrosoftTermsAccepted
+    ${If} $MicrosoftTermsAccepted != "1"
+      SetErrorLevel 10
+      Quit
+    ${EndIf}
+    StrCpy $MicrosoftTermsMethod "silent-assertion"
+  microsoft_terms_ready:
   ${GetOptions} $Parameters "/TESTID=" $TestID
   ${GetOptions} $Parameters "/TESTWORKSPACE=" $TestWorkspace
   Call Scope
@@ -139,6 +161,10 @@ Function WebViewAvailable
 FunctionEnd
 
 Section "TournamentAI" Main
+  ${If} $MicrosoftTermsAccepted != "1"
+    SetErrorLevel 10
+    Abort "Microsoft component terms have not been accepted."
+  ${EndIf}
   !insertmacro Preflight install
   !include "${CHECK_LIST}"
   ; File overwrite errors abort; do not offer ignore/reboot/forced process kill.
@@ -179,6 +205,8 @@ Section "TournamentAI" Main
     SetErrorLevel 7
     Abort "Could not save the sign-in startup preference."
   ${EndIf}
+  WriteINIStr "$INSTDIR\microsoft-terms-acceptance.ini" "MicrosoftTerms" "SHA256" "${MICROSOFT_TERMS_SHA256}"
+  WriteINIStr "$INSTDIR\microsoft-terms-acceptance.ini" "MicrosoftTerms" "Method" "$MicrosoftTermsMethod"
   WriteINIStr "$INSTDIR\uninstall-context.ini" "Installation" "TestID" "$TestID"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\$Shortcut.lnk" "$INSTDIR\tournament-ai.exe"
@@ -216,6 +244,7 @@ Section "Uninstall"
   !include "${DELETE_LIST}"
   Delete "$INSTDIR\installation-test.json"
   Delete "$INSTDIR\uninstall-context.ini"
+  Delete "$INSTDIR\microsoft-terms-acceptance.ini"
   Delete "$INSTDIR\Uninstall.exe"
   !include "${DIRECTORY_LIST}"
   RMDir "$INSTDIR\preparation"

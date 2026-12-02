@@ -1,7 +1,7 @@
 {
   "name": "tournament-ai",
   "private": true,
-  "version": "0.2.2-dev.1",
+  "version": "0.2.2-dev.2",
   "type": "module",
   "scripts": {
     "dev": "vite",

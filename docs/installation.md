@@ -5,6 +5,17 @@ its SHA-256 against that release's SHA256SUMS.txt using `Get-FileHash -Algorithm
 The developer preview is unsigned; Windows/browser reputation warnings or policy
 blocks are possible. Do not disable system security protections to install it.
 
+Setup presents the separate Microsoft runtime terms and requires agreement before
+installation. WebView2 includes Microsoft Defender SmartScreen and collects/sends
+the end user's information to Microsoft as described in the
+[Microsoft Privacy Statement](https://aka.ms/privacy) and
+[Edge Privacy Whitepaper](https://learn.microsoft.com/en-us/microsoft-edge/privacy-whitepaper#smartscreen).
+WebView2 is serviced separately and may download/install updates. Original
+TournamentAI materials remain MIT licensed; see `licenses/Microsoft` in the source
+or installed folder for the component agreements and notices. Managed silent setup
+requires `/ACCEPTMICROSOFT=1` after actual recipient agreement has been obtained;
+without it setup exits 10 before changing installed software.
+
 The installer defaults to `%LOCALAPPDATA%\Programs\TournamentAI` for the current
 user, includes its preparation runtime and an offline Microsoft WebView2 prerequisite,
 and offers optional Windows sign-in startup. Sign-in startup opens runtime/tray only.
