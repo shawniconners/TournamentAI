@@ -1,9 +1,11 @@
 # Security reporting
 
-Do not disclose an unpatched vulnerability, credential or private research in a
-public issue. The repository owner must enable GitHub private vulnerability reporting
-and confirm a monitored contact before publication. This local candidate has no
-public reporting endpoint; do not treat an unconfirmed address as a support channel.
+Use this repository's **Security → Report a vulnerability** option to send a
+private report to the repository owner through GitHub. Private vulnerability
+reporting is the project's security contact mechanism; no personal email address
+is required. Do not disclose an unpatched vulnerability, credential or private
+research in a public issue. Public issues are suitable for ordinary bugs and
+questions that do not contain sensitive details.
 
 Include affected version, minimal synthetic reproduction, impact and suggested fix.
 Omit private data and tokens. The initial preview has no promised response SLA or
