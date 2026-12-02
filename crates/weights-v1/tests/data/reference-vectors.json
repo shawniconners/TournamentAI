@@ -1,0 +1,936 @@
+{
+  "schema": "tournamentai-weights-reference-v1",
+  "reference": {
+    "hashes": {
+      "src/lib/engine/weights.ts": "7123ffda03265586c79bf6c434843cc6f35fb136650252e3ec6e76f39c94f7f5",
+      "src/lib/engine/random.ts": "87dd9e54f886900d4d517f0f98e43ba97209beb2060d34ca2c5d3f5505659457"
+    },
+    "randomVersion": "cyrb128-xoshiro128ss-v1",
+    "archiveSha256": "88128c4f5cf40c1ea82f6421fb6757a6851702726bb8948b80583992075af593",
+    "expectedSourceCommit": "051166e426a6bbad89fe85367f192d4197d007a0",
+    "verifiedSourceCommit": null
+  },
+  "vectors": [
+    {
+      "request": {
+        "state": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "initial": [
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000"
+        ],
+        "actions": [
+          {
+            "op": "neutral",
+            "n": "401c000000000000"
+          },
+          {
+            "op": "diversity",
+            "passes": "4014000000000000"
+          },
+          {
+            "op": "triggers"
+          },
+          {
+            "op": "validate",
+            "n": "401c000000000000",
+            "label": "DNA"
+          },
+          {
+            "op": "shuffle",
+            "n": "401c000000000000"
+          },
+          {
+            "op": "redistribute",
+            "a": "4000000000000000",
+            "b": "3ff0000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "target": "4010000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "4000000000000000",
+              "4000000000000000",
+              "4000000000000000",
+              "0000000000000000"
+            ],
+            "target": "4010000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "target": "4000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "4014000000000000",
+              "0000000000000000",
+              "4008000000000000",
+              "4022000000000000",
+              "3ff0000000000000"
+            ],
+            "target": "4014000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [],
+            "target": "0000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [],
+            "target": "4008000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "0000000000000000",
+              "0000000000000000"
+            ],
+            "target": "0000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "0000000000000000",
+              "0000000000000000"
+            ],
+            "target": "4000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "bff0000000000000"
+            ],
+            "target": "4000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "3fe0000000000000"
+            ],
+            "target": "4000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "NaN"
+            ],
+            "target": "4000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "7ff0000000000000"
+            ],
+            "target": "4000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "8000000000000000",
+              "3ff0000000000000"
+            ],
+            "target": "3ff0000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "8000000000000000",
+              "3ff0000000000000"
+            ],
+            "target": "0000000000000000"
+          },
+          {
+            "op": "normalize",
+            "values": [
+              "3ff0000000000000",
+              "4000000000000000",
+              "4008000000000000"
+            ],
+            "target": "8000000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "NaN"
+          },
+          {
+            "op": "shuffle",
+            "n": "fff0000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "bff0000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "0000000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "3fe0000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "3ff0000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "3ff8000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "4000000000000000"
+          },
+          {
+            "op": "shuffle",
+            "n": "400c000000000000"
+          },
+          {
+            "op": "diversity",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "passes": "NaN"
+          },
+          {
+            "op": "diversity",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "passes": "bff0000000000000"
+          },
+          {
+            "op": "diversity",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "passes": "0000000000000000"
+          },
+          {
+            "op": "diversity",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "passes": "3fe0000000000000"
+          },
+          {
+            "op": "diversity",
+            "values": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "passes": "3ff8000000000000"
+          },
+          {
+            "op": "triggers",
+            "values": [
+              "0000000000000000",
+              "4010000000000000",
+              "0000000000000000",
+              "0000000000000000"
+            ]
+          },
+          {
+            "op": "triggers",
+            "values": [
+              "3ff0000000000000"
+            ]
+          },
+          {
+            "op": "validate",
+            "values": [
+              {
+                "other": "1"
+              },
+              "3ff0000000000000"
+            ],
+            "n": "4000000000000000",
+            "label": "Mutation"
+          },
+          {
+            "op": "validate",
+            "values": null,
+            "n": "4000000000000000",
+            "label": "DNA"
+          }
+        ]
+      },
+      "expected": {
+        "initialState": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "results": [
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4000000000000000",
+              "3ff0000000000000",
+              "0000000000000000",
+              "4000000000000000",
+              "0000000000000000",
+              "4000000000000000",
+              "0000000000000000"
+            ],
+            "draws": 44,
+            "state": [
+              3425548891,
+              2571113672,
+              1806346832,
+              838278089
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4008000000000000"
+            ],
+            "draws": 7,
+            "state": [
+              1266454367,
+              1341968534,
+              2383417993,
+              3930390225
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "validation": null,
+            "draws": 0,
+            "state": [
+              1266454367,
+              1341968534,
+              2383417993,
+              3930390225
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4018000000000000",
+              "4000000000000000",
+              "4008000000000000",
+              "3ff0000000000000",
+              "4010000000000000",
+              "0000000000000000",
+              "4014000000000000"
+            ],
+            "draws": 6,
+            "state": [
+              704073582,
+              2572372541,
+              2330244289,
+              2813577295
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4008000000000000",
+              "0000000000000000"
+            ],
+            "draws": 1,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4000000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4000000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "0000000000000000",
+              "3ff0000000000000",
+              "4008000000000000",
+              "0000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: cannot normalize an empty weight array to total 3.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight array totals 0 (target 0); a valid weight array always totals N>0 — refusing to reset it to neutral.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight array totals 0 (target 2); a valid weight array always totals N>0 — refusing to reset it to neutral.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight[1] must be a nonnegative integer, got -1.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight[1] must be a nonnegative integer, got 0.5.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight[1] must be a nonnegative integer, got NaN.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight[1] must be a nonnegative integer, got Infinity.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": true,
+            "array": [
+              "8000000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "8000000000000000",
+              "0000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "8000000000000000",
+              "8000000000000000",
+              "8000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "0000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": false,
+            "error": "uniformInt bound must be an integer in 1..2^32, got 1.5.",
+            "draws": 0,
+            "state": [
+              387435804,
+              977318290,
+              92766639,
+              68391415
+            ]
+          },
+          {
+            "ok": true,
+            "array": [
+              "0000000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 1,
+            "state": [
+              692383097,
+              684784929,
+              2482202803,
+              2567121394
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": false,
+            "error": "uniformInt bound must be an integer in 1..2^32, got 3.5.",
+            "draws": 0,
+            "state": [
+              692383097,
+              684784929,
+              2482202803,
+              2567121394
+            ]
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              692383097,
+              684784929,
+              2482202803,
+              2567121394
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              692383097,
+              684784929,
+              2482202803,
+              2567121394
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "3ff0000000000000",
+              "3ff0000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              692383097,
+              684784929,
+              2482202803,
+              2567121394
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000",
+              "0000000000000000",
+              "4000000000000000"
+            ],
+            "draws": 3,
+            "state": [
+              2327867938,
+              3368055332,
+              2725307055,
+              3044501748
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "4000000000000000",
+              "3ff0000000000000",
+              "0000000000000000"
+            ],
+            "draws": 6,
+            "state": [
+              3609267097,
+              2588496375,
+              1317274672,
+              3252218960
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "3ff0000000000000"
+            ],
+            "draws": 4,
+            "state": [
+              2764256156,
+              3179697356,
+              2785452078,
+              1743046984
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "array": [
+              "0000000000000000"
+            ],
+            "draws": 0,
+            "state": [
+              2764256156,
+              3179697356,
+              2785452078,
+              1743046984
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "validation": "Mutation weights must be nonnegative integers.",
+            "draws": 0,
+            "state": [
+              2764256156,
+              3179697356,
+              2785452078,
+              1743046984
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": true,
+            "validation": "DNA must have 2 weights.",
+            "draws": 0,
+            "state": [
+              2764256156,
+              3179697356,
+              2785452078,
+              1743046984
+            ],
+            "inputUnchanged": true
+          }
+        ],
+        "finalState": [
+          2764256156,
+          3179697356,
+          2785452078,
+          1743046984
+        ]
+      }
+    },
+    {
+      "request": {
+        "state": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "initial": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "actions": [
+          {
+            "op": "diversity",
+            "passes": "4008000000000000"
+          },
+          {
+            "op": "normalize"
+          },
+          {
+            "op": "triggers"
+          }
+        ]
+      },
+      "expected": {
+        "initialState": [
+          2654435769,
+          608135816,
+          3084996962,
+          1779033703
+        ],
+        "results": [
+          {
+            "ok": true,
+            "array": [
+              "0000000000000000",
+              "0000000000000000",
+              "0000000000000000"
+            ],
+            "draws": 6,
+            "state": [
+              478920283,
+              1202286217,
+              177446454,
+              3592638901
+            ],
+            "inputUnchanged": true
+          },
+          {
+            "ok": false,
+            "error": "normalizeIntegerWeights: weight array totals 0 (target 3); a valid weight array always totals N>0 — refusing to reset it to neutral.",
+            "draws": 0,
+            "state": [
+              478920283,
+              1202286217,
+              177446454,
+              3592638901
+            ]
+          },
+          {
+            "ok": true,
+            "array": [],
+            "draws": 3,
+            "state": [
+              1349490403,
+              3194334699,
+              3454766085,
+              904881897
+            ],
+            "inputUnchanged": true
+          }
+        ],
+        "finalState": [
+          1349490403,
+          3194334699,
+          3454766085,
+          904881897
+        ]
+      }
+    }
+  ]
+}

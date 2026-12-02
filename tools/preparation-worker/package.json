@@ -1,0 +1,8 @@
+{
+  "name": "tournamentai-preparation-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
+  "description": "Trusted preparation kernel; development dependencies resolve from the exact tests/parity lock. No package manager is used by the installed runtime."
+}

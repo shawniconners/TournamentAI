@@ -1,0 +1,13 @@
+import ts from 'typescript';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('src/monitor-model.ts','utf8');
+const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}});
+const {settingsRequest,duration,waitingReason}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+for(let workers=1;workers<=64;workers++)assert.equal(settingsRequest(8,String(workers),'',1048576,true,64).computationalWorkers,workers);
+assert.deepEqual(settingsRequest(8,'3','1.5',1048576,false,64),{expectedRevision:8,computationalWorkers:3,preferredAcquisitionBytes:1572864});
+assert.equal(settingsRequest(8,'3','2',1073741824,false,64).preferredAcquisitionBytes,2147483648);
+for(const workers of ['0','1.5','65','NaN',''])assert.throws(()=>settingsRequest(8,workers,'1',1,false,64));
+for(const size of ['0','-1','0.5','','Infinity','9007199254740992'])assert.throws(()=>settingsRequest(8,'3',size,1,false,64));
+assert.equal(duration(3661000),'1h 1m');assert.match(waitingReason('capacity_draining'),/drain/);assert.match(waitingReason('dispatch_paused'),/paused/);
+console.log('PASS: arbitrary counts, revision preservation, exact byte units, unset advisory preference and invalid inputs');

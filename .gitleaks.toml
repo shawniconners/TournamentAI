@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Frozen synthetic reproduction stream labels, not authentication keys"
+condition = "AND"
+paths = ['''crates/reproduction-v2/tests/data/reference-vectors\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"key": "synthetic/[A-Za-z0-9/_-]+"\s*$''']

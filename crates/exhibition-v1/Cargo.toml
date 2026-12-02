@@ -1,0 +1,16 @@
+[package]
+name = "tournamentai-exhibition-v1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Pure independent-Ball Exhibition scoring with archived Gen-0 controls"
+
+[dependencies]
+tournamentai-felt-v1 = { path = "../felt-v1" }
+tournamentai-gen0-v2 = { path = "../gen0-v2" }
+tournamentai-initialization-v1 = { path = "../initialization-v1" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ryu-js = "1"
+sha2 = "0.10"

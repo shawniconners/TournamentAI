@@ -1,0 +1,28 @@
+{
+  "name": "tournament-ai",
+  "private": true,
+  "version": "0.2.2-dev.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "worker:build": "node tools/preparation-worker/build.mjs",
+    "release:build": "node tools/release/build.mjs",
+    "release:package": "node tools/release/package.mjs",
+    "test:science": "node tools/release/test-science.mjs",
+    "test:runtime": "node tools/release/test-runtime.mjs",
+    "test:monitor": "node tools/release/monitor-model.test.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "typescript": "~5.9.0",
+    "vite": "^6.0.0"
+  },
+  "license": "MIT",
+  "author": "Shawn Conners (https://shawnconners.com)"
+}

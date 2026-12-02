@@ -1,0 +1,19 @@
+[package]
+name = "tournamentai-reproduction-v2"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Isolated reference-exact tai-reproduction-v2 inheritance and mutation"
+
+[dependencies]
+tournamentai-felt-v1 = { path = "../felt-v1" }
+tournamentai-random-v1 = { path = "../random-v1" }
+tournamentai-weights-v1 = { path = "../weights-v1" }
+tournamentai-initialization-v1 = { path = "../initialization-v1" }
+tournamentai-gen0-v2 = { path = "../gen0-v2" }
+
+[dev-dependencies]
+sha2 = "=0.10.9"
+tournamentai-tennis-v8 = { path = "../tennis-v8" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

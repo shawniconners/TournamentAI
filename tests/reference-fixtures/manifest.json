@@ -1,0 +1,40 @@
+{
+  "schema": "tournamentai-synthetic-fixture-manifest-v1",
+  "sourceIdentity": {
+    "kind": "user-supplied-lovable-zip",
+    "archiveSha256": "88128c4f5cf40c1ea82f6421fb6757a6851702726bb8948b80583992075af593",
+    "expectedSourceCommit": "051166e426a6bbad89fe85367f192d4197d007a0",
+    "verifiedSourceCommit": null,
+    "provenance": "Exact Lovable commit is unverified; these vectors pin the imported ZIP bytes, not an authenticated Git revision."
+  },
+  "generator": "tests/parity/src/fixtures.ts",
+  "generatorSha256": "1b447f52d3fc48f4069412b8933021a689ab565a3cd2f6764dd4b188834e525a",
+  "harnessLockSha256": "29c2e20826e67fd7ea81a7a92ce5b327779f3345a9afa084425ec5c58fa80185",
+  "files": [
+    {
+      "name": "micro-v2-1-cycle.json",
+      "bytes": 120860,
+      "sha256": "e36b459b9e29bc200fe484c907599df8bda5f7ca475f35dfb7599824c3bd5a78"
+    },
+    {
+      "name": "micro-v2-3-cycles.json",
+      "bytes": 265134,
+      "sha256": "c6949d3d0dc98a182cc2e3321cc32b3e46da95de526af0e86479c0f2d55bd6b6"
+    },
+    {
+      "name": "micro-v2-diverse-3-cycles.json",
+      "bytes": 264466,
+      "sha256": "d621679c0a5a79f858162cecc32763560e5feed26425ad10dfe97ddb7095a395"
+    },
+    {
+      "name": "numeric-v1.json",
+      "bytes": 21104,
+      "sha256": "f5b9bd2abfeb34b8809d43b24b566d8e402b133b82536529a8eb940b5f529ab4"
+    },
+    {
+      "name": "felt-shot-v1.json",
+      "bytes": 3733,
+      "sha256": "22d47dc7caac25172840187a0c0be4825393bd9323702226e728d0296f0a34e1"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "contract": "predictive-preparation-v2",
+  "DataPlan": {
+    "schemaVersion": 1,
+    "planVersion": "positive integer; increment on revision",
+    "title": "nonempty text <=200 characters",
+    "intent": "nonempty text <=1200 characters",
+    "operations": "1..30 fixed operations below, applied in order to all admitted observations",
+    "rationale": "array of explanatory text, optional",
+    "assumptions": "array of explanatory text, optional",
+    "warnings": "array of explanatory text, optional",
+    "expectedOutput": {"keyColumns":"column names, <=10","timeColumn":"declared time column or its rename","valueColumn":"numeric target or its declared derivation","groupColumns":"declared independent series keys, <=10","expectedGranularity":"day/week/month/irregular"}
+  },
+  "common": {"column":"existing column at the current step, 1..120 UTF-16 units","metric":{"column":"numeric source column","op":"sum/mean/median/min/max/count","as":"output column"},"frequency":"day/week/month, UTC calendar","scope":"Practice execution during investigation; identical committed plan applied independently to raw stages during finalization"},
+  "operations": [
+    {"type":"filter","column":"declared group column","op":"eq/neq/in/notIn","value":"one string/finite number/boolean for eq/neq","values":"up to 200 scalars for in/notIn","meaning":"explicit independent category scope; numeric target thresholds and filters on target aliases are forbidden"},
+    {"type":"select","columns":["column names, 1..200"],"meaning":"project fields; never sample or limit rows; must retain fields required later"},
+    {"type":"rename","from":"existing column","to":"new column","meaning":"rename without changing values; target/time/group lineage follows the rename"},
+    {"type":"cast","column":"existing column","as":"number/date/string/boolean","onInvalid":"null/drop-row","meaning":"explicit deterministic conversion; invalid-value and dropped-row counts reconcile. Dates use the strict ISO input contract. Unusual finite targets are retained."},
+    {"type":"combineKey","columns":["2..10 existing independent columns"],"as":"output column","separator":"optional string <=10 characters, default ' | '","meaning":"derive a display/key field; target or target-derived inputs are forbidden. Target casts support number/string only. Exclusions on unused target derivations are forbidden."},
+    {"type":"groupAggregate","groupBy":["declared time and optional declared group columns, <=10"],"metrics":["1..20 metric objects"],"meaning":"aggregate within one declared observation time. Aggregating an entire future series into earlier observations is forbidden."},
+    {"type":"sort","columns":[{"column":"declared time/group column","direction":"asc","as":"number/date/string"}],"meaning":"stable ascending sort, <=10 keys, original row order breaks ties"},
+    {"type":"dateBucket","dateColumn":"declared time column","frequency":"day/week/month matching partition.bucketFrequency","groupBy":["declared independent groups, <=10"],"metrics":["1..20 metric objects"],"meaning":"UTC periods; allowed only with precommitted period-close availability. Period start labels do not establish earlier availability."},
+    {"type":"fillMissingPeriods","dateColumn":"declared time column","frequency":"day/week/month","groupBy":["declared output series keys"],"strategy":"leave-null/zero/forward-fill","meaning":"fill within each raw stage only; forward fill uses prior observations. No linear interpolation. All generated periods and inserted rows are resource counted."},
+    {"type":"dropInvalid","columns":["1..50 fields"],"reason":"explicit explanation <=300 characters","meaning":"remove missing/nonfinite/unreadable values with complete accounting; never trim unusual finite targets"},
+    {"type":"sequenceTransform","groupBy":["declared output series keys"],"orderColumn":"declared time column","valueColumn":"source numeric series","transform":"difference/percent-change","as":"derived target column","meaning":"one previous observation within the same group and raw stage. First value is null; zero-denominator percent change is null and recorded. A Ball of 100 differences needs 101 supporting raw observations."}
+  ],
+  "notSupported": ["arbitrary executable code","SQL","joins","user functions","randomness","row sampling as computation","global learned scaling","future interpolation","Exhibition execution","remote acquisition"],
+  "interpretation": "Mechanical reconciliation is necessary but not proof that the declared observation unit, source vintage or causal assumptions are true. Record uncertainties; source labels are untrusted data. Regular cadence rejects gaps; use irregular explicitly for sequences of available observations such as trading sessions without a shipped exchange calendar."
+}

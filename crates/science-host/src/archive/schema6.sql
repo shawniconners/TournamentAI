@@ -1,0 +1,12 @@
+CREATE TABLE acquisition_grants(id TEXT PRIMARY KEY, source_id TEXT NOT NULL, policy TEXT NOT NULL, attempts_used INTEGER NOT NULL DEFAULT 0, requests_reserved INTEGER NOT NULL DEFAULT 0, bytes_reserved INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE acquisition_sources(id TEXT PRIMARY KEY, grant_id TEXT NOT NULL REFERENCES acquisition_grants(id));
+CREATE TABLE acquisition_credentials(binding_id TEXT PRIMARY KEY, generation TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE acquisition_credential_generations(binding_id TEXT NOT NULL, generation TEXT PRIMARY KEY, removed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE acquisition_runs(id TEXT PRIMARY KEY, source_id TEXT NOT NULL, definition_hash TEXT NOT NULL REFERENCES artifacts(hash), commitment_hash TEXT NOT NULL REFERENCES artifacts(hash), predecessor TEXT REFERENCES acquisition_runs(id), created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE acquisition_attempts(id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES acquisition_runs(id), operation_key TEXT NOT NULL UNIQUE REFERENCES operations(id), retry_of TEXT REFERENCES acquisition_attempts(id), grant_id TEXT NOT NULL REFERENCES acquisition_grants(id), policy TEXT NOT NULL, implementation_id TEXT NOT NULL REFERENCES implementations(id), credential_generation TEXT, state TEXT NOT NULL, error TEXT, result TEXT, measurement TEXT, progress TEXT NOT NULL DEFAULT '{}', reserved_bytes INTEGER NOT NULL, temporary_reserved_bytes INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE INDEX acquisition_attempt_state ON acquisition_attempts(state);
+CREATE INDEX acquisition_attempt_run ON acquisition_attempts(run_id);
+CREATE TABLE acquisition_responses(attempt_id TEXT NOT NULL REFERENCES acquisition_attempts(id), ordinal INTEGER NOT NULL, manifest_hash TEXT NOT NULL REFERENCES artifacts(hash), public_detail TEXT NOT NULL, PRIMARY KEY(attempt_id,ordinal));
+CREATE TABLE acquisition_artifacts(attempt_id TEXT NOT NULL REFERENCES acquisition_attempts(id), hash TEXT NOT NULL REFERENCES artifacts(hash), PRIMARY KEY(attempt_id,hash));
+CREATE TABLE acquisition_events(sequence INTEGER PRIMARY KEY, run_id TEXT NOT NULL REFERENCES acquisition_runs(id), attempt_id TEXT REFERENCES acquisition_attempts(id), kind TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+PRAGMA user_version=6;

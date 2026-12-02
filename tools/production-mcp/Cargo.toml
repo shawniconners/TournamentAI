@@ -1,0 +1,15 @@
+[package]
+name = "tournamentai-mcp"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Attachment-only TournamentAI MCP adapter"
+
+[dependencies]
+tournamentai-application-api = { path = "../../crates/application-api" }
+tournamentai-science-host = { path = "../../crates/science-host" }
+rmcp = { version = "=3.12.0", default-features = false, features = ["server", "transport-io", "base64"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "io-std", "io-util", "macros", "time"] }
+

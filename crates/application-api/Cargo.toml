@@ -1,0 +1,23 @@
+[package]
+name = "tournamentai-application-api"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Shared native TournamentAI application operations and scientific CLI"
+
+[[bin]]
+name = "tournamentai-science-cli"
+path = "src/main.rs"
+
+[dependencies]
+tournamentai-science-desktop-client = { path = "../science-desktop-client" }
+tournamentai-science-host = { path = "../science-host" }
+sha2 = "0.10"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tokio = { version = "1", features = ["rt", "time", "macros"] }
+
+[dev-dependencies]
+tournamentai-micro-league-v2 = { path = "../micro-league-v2" }

@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+export const hash=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+export const read=f=>JSON.parse(fs.readFileSync(path.resolve(root,f),'utf8'));
+export function write(f,v){const p=path.resolve(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof v==='string'?v:JSON.stringify(v,null,2)+'\n');}
+export function run(exe,args,options={}){const r=spawnSync(exe,args,{cwd:root,windowsHide:true,stdio:'inherit',...options});if(r.error||r.status!==0)throw Error(`${exe} failed (${r.status}): ${r.error??''}`);return r;}
+export function capture(exe,args,options={}){const r=run(exe,args,{stdio:'pipe',encoding:'utf8',maxBuffer:64*1024*1024,...options});return r.stdout.trim();}
+export const git=args=>capture('git',args);
+export function cargoEnv(){const profile=process.env.USERPROFILE??'';const cargo=process.env.CARGO_HOME??path.join(profile,'.cargo');const flags=[`--remap-path-prefix=${root}=/tournamentai`,`--remap-path-prefix=${cargo}=/cargo`];if(profile)flags.push(`--remap-path-prefix=${profile}=/home`);flags.push('-C','link-arg=/Brepro','-C','link-arg=/PDBALTPATH:%_PDB%');return {...process.env,CARGO_ENCODED_RUSTFLAGS:flags.join('\x1f'),CARGO_TARGET_DIR:path.join(root,'target/native'),TOURNAMENTAI_SOURCE_REVISION:git(['rev-parse','HEAD'])};}
+export const npmCli=process.env.npm_execpath??path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js');
+export async function obtain(name,url,expected){const dest=path.join(root,'target/prerequisites',name);fs.mkdirSync(path.dirname(dest),{recursive:true});const cached=process.env.TOURNAMENTAI_PREREQUISITE_CACHE&&path.join(process.env.TOURNAMENTAI_PREREQUISITE_CACHE,name);if(!fs.existsSync(dest)&&cached&&fs.existsSync(cached))fs.copyFileSync(cached,dest);if(!fs.existsSync(dest)){const r=await fetch(url);if(!r.ok)throw Error(`Download failed ${name}: ${r.status}`);fs.writeFileSync(dest,Buffer.from(await r.arrayBuffer()));}if(expected&&hash(dest)!==expected)throw Error(`Checksum mismatch: ${name}`);return dest;}

@@ -1,0 +1,19 @@
+[package]
+name = "tournamentai-tennis-v8"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Isolated reference-exact tai-tennis-v8 points, scoring and random-point-v1"
+
+[dependencies]
+tournamentai-felt-v1 = { path = "../felt-v1" }
+tournamentai-random-v1 = { path = "../random-v1" }
+serde = { version = "1", features = ["derive"] }
+ryu-js = "=1.0.3"
+
+[dev-dependencies]
+sha2 = "=0.10.9"
+tournamentai-gen0-v2 = { path = "../gen0-v2" }
+tournamentai-initialization-v1 = { path = "../initialization-v1" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

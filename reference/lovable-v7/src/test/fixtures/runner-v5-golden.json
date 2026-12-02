@@ -1,0 +1,10234 @@
+{
+ "versions": {
+  "engine": "tai-engine-v5",
+  "tournament": "tai-tennis-v6",
+  "ballSchedule": "random-point-v1",
+  "champion": "champion-v2",
+  "exhibition": "exhibition-v2",
+  "population": "gen0-v2",
+  "reproduction": "tai-reproduction-v2",
+  "initialization": "multi-scale-v1",
+  "random": "cyrb128-xoshiro128ss-v1",
+  "felt": "felt-v1",
+  "gameDeadlockCoin": "game-deadlock-coin-v1",
+  "deadlockCoin": "deadlock-coin-v1"
+ },
+ "selector": {
+  "schedule": "random-point-v1",
+  "path": "${matchId}/point/${pointIndex}/random-point-v1",
+  "seed": "0123456789abcdef0123456789abcdef",
+  "hopperLengths": [
+   1,
+   5
+  ],
+  "vectors": [
+   {
+    "matchId": "practice-main/1/round/1/bucket/1-8/pair/0",
+    "draws": [
+     {
+      "pointIndex": 0,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 1,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 2,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 3,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 4,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 5,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 6,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 7,
+      "hopperIndex": 1,
+      "ballIndex": 2,
+      "hopperId": "large",
+      "ballId": "l2"
+     },
+     {
+      "pointIndex": 8,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 9,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 10,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 11,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 12,
+      "hopperIndex": 1,
+      "ballIndex": 3,
+      "hopperId": "large",
+      "ballId": "l3"
+     },
+     {
+      "pointIndex": 13,
+      "hopperIndex": 1,
+      "ballIndex": 4,
+      "hopperId": "large",
+      "ballId": "l4"
+     },
+     {
+      "pointIndex": 14,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 15,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     }
+    ]
+   },
+   {
+    "matchId": "practice-qualifier/1/round/1/bucket/1-8/pair/0",
+    "draws": [
+     {
+      "pointIndex": 0,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     },
+     {
+      "pointIndex": 1,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 2,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     },
+     {
+      "pointIndex": 3,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 4,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 5,
+      "hopperIndex": 1,
+      "ballIndex": 3,
+      "hopperId": "large",
+      "ballId": "l3"
+     },
+     {
+      "pointIndex": 6,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 7,
+      "hopperIndex": 1,
+      "ballIndex": 2,
+      "hopperId": "large",
+      "ballId": "l2"
+     },
+     {
+      "pointIndex": 8,
+      "hopperIndex": 1,
+      "ballIndex": 4,
+      "hopperId": "large",
+      "ballId": "l4"
+     },
+     {
+      "pointIndex": 9,
+      "hopperIndex": 1,
+      "ballIndex": 2,
+      "hopperId": "large",
+      "ballId": "l2"
+     },
+     {
+      "pointIndex": 10,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     },
+     {
+      "pointIndex": 11,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     },
+     {
+      "pointIndex": 12,
+      "hopperIndex": 1,
+      "ballIndex": 4,
+      "hopperId": "large",
+      "ballId": "l4"
+     },
+     {
+      "pointIndex": 13,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 14,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 15,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     }
+    ]
+   },
+   {
+    "matchId": "championship/1/round/1/bucket/1-8/pair/0",
+    "draws": [
+     {
+      "pointIndex": 0,
+      "hopperIndex": 1,
+      "ballIndex": 3,
+      "hopperId": "large",
+      "ballId": "l3"
+     },
+     {
+      "pointIndex": 1,
+      "hopperIndex": 1,
+      "ballIndex": 1,
+      "hopperId": "large",
+      "ballId": "l1"
+     },
+     {
+      "pointIndex": 2,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     },
+     {
+      "pointIndex": 3,
+      "hopperIndex": 1,
+      "ballIndex": 3,
+      "hopperId": "large",
+      "ballId": "l3"
+     },
+     {
+      "pointIndex": 4,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 5,
+      "hopperIndex": 1,
+      "ballIndex": 3,
+      "hopperId": "large",
+      "ballId": "l3"
+     },
+     {
+      "pointIndex": 6,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 7,
+      "hopperIndex": 1,
+      "ballIndex": 3,
+      "hopperId": "large",
+      "ballId": "l3"
+     },
+     {
+      "pointIndex": 8,
+      "hopperIndex": 1,
+      "ballIndex": 1,
+      "hopperId": "large",
+      "ballId": "l1"
+     },
+     {
+      "pointIndex": 9,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 10,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 11,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     },
+     {
+      "pointIndex": 12,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 13,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 14,
+      "hopperIndex": 0,
+      "ballIndex": 0,
+      "hopperId": "small",
+      "ballId": "s0"
+     },
+     {
+      "pointIndex": 15,
+      "hopperIndex": 1,
+      "ballIndex": 0,
+      "hopperId": "large",
+      "ballId": "l0"
+     }
+    ]
+   }
+  ]
+ },
+ "league": {
+  "base": {
+   "shape": {
+    "codeLines": 24,
+    "constants": 4,
+    "variables": 4
+   },
+   "birth": {
+    "constantMin": -100,
+    "constantMax": 100,
+    "variableMin": -100,
+    "variableMax": 100,
+    "diversityPasses": 3,
+    "initialization": {
+     "version": "multi-scale-v1",
+     "basis": "selected-practice-p95-absolute",
+     "allocation": "hamilton-min1-even-subset-v1",
+     "combinedPracticeP95Absolute": 37,
+     "workingCeiling": 100,
+     "ceilingExponent": 2,
+     "sources": [
+      {
+       "hopperId": "test-hopper",
+       "valueP95Absolute": 37
+      }
+     ],
+     "constants": [
+      {
+       "start": 0,
+       "end": 1,
+       "count": 1,
+       "exponent": -7,
+       "min": -1e-7,
+       "max": 1e-7
+      },
+      {
+       "start": 1,
+       "end": 2,
+       "count": 1,
+       "exponent": -4,
+       "min": -0.0001,
+       "max": 0.0001
+      },
+      {
+       "start": 2,
+       "end": 3,
+       "count": 1,
+       "exponent": -1,
+       "min": -0.1,
+       "max": 0.1
+      },
+      {
+       "start": 3,
+       "end": 4,
+       "count": 1,
+       "exponent": 2,
+       "min": -100,
+       "max": 100
+      }
+     ],
+     "variables": [
+      {
+       "start": 0,
+       "end": 1,
+       "count": 1,
+       "exponent": -4,
+       "min": -0.0001,
+       "max": 0.0001
+      },
+      {
+       "start": 1,
+       "end": 2,
+       "count": 1,
+       "exponent": -2,
+       "min": -0.01,
+       "max": 0.01
+      },
+      {
+       "start": 2,
+       "end": 3,
+       "count": 1,
+       "exponent": 0,
+       "min": -1,
+       "max": 1
+      },
+      {
+       "start": 3,
+       "end": 4,
+       "count": 1,
+       "exponent": 2,
+       "min": -100,
+       "max": 100
+      }
+     ]
+    }
+   },
+   "seed": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+   "playerCount": 8
+  },
+  "populationFingerprint": "e74ebf799a85abe344f99d0b54aa16ab9ec158af864ec7d24efc587f7fadab21",
+  "cycles": [
+   {
+    "practiceNumber": 1,
+    "main": {
+     "id": "practice-main/1",
+     "status": "completed",
+     "tournamentVersion": "tai-tennis-v6",
+     "checkpoint": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         3
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         5
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         7
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         1
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          0,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 7,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 106,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          78,
+          28
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 265,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 1,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 202,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          95,
+          107
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 509,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 5,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 160,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          63,
+          97
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 408,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 4,
+        "id": "practice-main/1/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 184,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          79,
+          105
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 469,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 2,
+        "id": "practice-main/1/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 7,
+        "id": "practice-main/1/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         3
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 1,
+        "id": "practice-main/1/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 103,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          25,
+          78
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 256,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 6,
+        "id": "practice-main/1/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 166,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          94
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 419,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 2,
+        "id": "practice-main/1/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 107,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          28,
+          79
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 265,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 5,
+        "id": "practice-main/1/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         1
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           6
+          ],
+          "tiebreak": [
+           7,
+           1
+          ]
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 226,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          104,
+          122
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 573,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 1,
+        "id": "practice-main/1/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         1
+        ]
+       }
+      ]
+     },
+     "result": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         3
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         5
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         7
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         1
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          0,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 7,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 106,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          78,
+          28
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 265,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 1,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 202,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          95,
+          107
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 509,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 5,
+        "id": "practice-main/1/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 160,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          63,
+          97
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 408,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 4,
+        "id": "practice-main/1/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 184,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          79,
+          105
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 469,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 2,
+        "id": "practice-main/1/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 7,
+        "id": "practice-main/1/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         3
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 1,
+        "id": "practice-main/1/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 103,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          25,
+          78
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 256,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 6,
+        "id": "practice-main/1/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 166,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          94
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 419,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 2,
+        "id": "practice-main/1/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 107,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          28,
+          79
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 265,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 5,
+        "id": "practice-main/1/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         1
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           6
+          ],
+          "tiebreak": [
+           7,
+           1
+          ]
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 226,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          104,
+          122
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 573,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 1,
+        "id": "practice-main/1/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         1
+        ]
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "playerIndex": 0
+       },
+       {
+        "rank": 2,
+        "playerIndex": 6
+       },
+       {
+        "rank": 3,
+        "playerIndex": 4
+       },
+       {
+        "rank": 4,
+        "playerIndex": 2
+       },
+       {
+        "rank": 5,
+        "playerIndex": 3
+       },
+       {
+        "rank": 6,
+        "playerIndex": 5
+       },
+       {
+        "rank": 7,
+        "playerIndex": 7
+       },
+       {
+        "rank": 8,
+        "playerIndex": 1
+       }
+      ]
+     },
+     "resultHash": "1def11812d2aa45cc062b4b4e21976eb63e9ba10a7899519ef942d4eaa9385b9"
+    },
+    "record": {
+     "id": "r1",
+     "practiceNumber": 1,
+     "practiceTournamentId": "practice-main/1",
+     "practiceResultHash": "1def11812d2aa45cc062b4b4e21976eb63e9ba10a7899519ef942d4eaa9385b9",
+     "descendantFingerprint": "033b3d24003cc3e1736a2b7a887ce75476af0d1c3668976f0224fb094ffd7461",
+     "qualifierResultHash": "b25a67029f49486d8c6b4d66993da960bdc026824f1d8b7ca7191b9b26c848a5",
+     "nextFingerprint": "8fc7392061938614a16b2dbee36e7c311fed7b1be023d1a58621f952d7626567",
+     "nextVersion": "practice-main-2-field-v1",
+     "engineVersion": "tai-engine-v5",
+     "randomVersion": "cyrb128-xoshiro128ss-v1",
+     "reproductionVersion": "tai-reproduction-v2"
+    },
+    "qualifier": {
+     "id": "practice-qualifier/1",
+     "status": "completed",
+     "tournamentVersion": "tai-tennis-v6",
+     "checkpoint": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         5
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         7
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         1
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         3
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 174,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          100,
+          74
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 441,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 0,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 159,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          97,
+          62
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 405,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 1,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 2,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 163,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          95,
+          68
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 398,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 7,
+        "id": "practice-qualifier/1/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 162,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          93,
+          69
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 407,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 6,
+        "id": "practice-qualifier/1/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          0,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 3,
+        "id": "practice-qualifier/1/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         3
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          0,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 2,
+        "id": "practice-qualifier/1/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 148,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          92,
+          56
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 366,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 4,
+        "id": "practice-qualifier/1/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 128,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          41,
+          87
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 316,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 6,
+        "id": "practice-qualifier/1/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 118,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          34,
+          84
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 289,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 1,
+        "id": "practice-qualifier/1/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         1
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 169,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          102,
+          67
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 420,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 3,
+        "id": "practice-qualifier/1/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         2
+        ]
+       }
+      ]
+     },
+     "result": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         5
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         7
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         1
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         3
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 174,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          100,
+          74
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 441,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 0,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 159,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          97,
+          62
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 405,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 1,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          0
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 2,
+        "id": "practice-qualifier/1/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 163,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          95,
+          68
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 398,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 7,
+        "id": "practice-qualifier/1/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 162,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          93,
+          69
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 407,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 6,
+        "id": "practice-qualifier/1/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          0,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 3,
+        "id": "practice-qualifier/1/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         3
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 72,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          0,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 180,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 2,
+        "id": "practice-qualifier/1/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 148,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          92,
+          56
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 366,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 4,
+        "id": "practice-qualifier/1/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 128,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          41,
+          87
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 316,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 6,
+        "id": "practice-qualifier/1/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 118,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          34,
+          84
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 289,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 1,
+        "id": "practice-qualifier/1/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         1
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 169,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          102,
+          67
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 420,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 3,
+        "id": "practice-qualifier/1/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         2
+        ]
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "playerIndex": 5
+       },
+       {
+        "rank": 2,
+        "playerIndex": 4
+       },
+       {
+        "rank": 3,
+        "playerIndex": 7
+       },
+       {
+        "rank": 4,
+        "playerIndex": 6
+       },
+       {
+        "rank": 5,
+        "playerIndex": 0
+       },
+       {
+        "rank": 6,
+        "playerIndex": 1
+       },
+       {
+        "rank": 7,
+        "playerIndex": 2
+       },
+       {
+        "rank": 8,
+        "playerIndex": 3
+       }
+      ]
+     },
+     "resultHash": "b25a67029f49486d8c6b4d66993da960bdc026824f1d8b7ca7191b9b26c848a5"
+    }
+   },
+   {
+    "practiceNumber": 2,
+    "main": {
+     "id": "practice-main/2",
+     "status": "completed",
+     "tournamentVersion": "tai-tennis-v6",
+     "checkpoint": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         1
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         5
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         3
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         7
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 81,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          9,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 201,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 7,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 145,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          90,
+          55
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 356,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 155,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          61,
+          94
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 387,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 6,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 220,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          98,
+          122
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 539,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 5,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 87,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          14,
+          73
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 219,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 4,
+        "id": "practice-main/2/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         4
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         1
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 236,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          116,
+          120
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 589,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 2,
+        "id": "practice-main/2/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         2,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           6
+          ],
+          "tiebreak": [
+           7,
+           3
+          ]
+         },
+         {
+          "games": [
+           7,
+           6
+          ],
+          "tiebreak": [
+           9,
+           7
+          ]
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 347,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          183,
+          164
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 879,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 7,
+        "id": "practice-main/2/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         3
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 179,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          107,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 453,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 6,
+        "id": "practice-main/2/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 102,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          24,
+          78
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 260,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 1,
+        "id": "practice-main/2/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         1
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 116,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          82,
+          34
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 290,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 4,
+        "id": "practice-main/2/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         2
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 122,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          84,
+          38
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 306,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 3,
+        "id": "practice-main/2/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 132,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          89,
+          43
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 325,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 7,
+        "id": "practice-main/2/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         6
+        ]
+       }
+      ]
+     },
+     "result": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         1
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         5
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         3
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         7
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 81,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          9,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 201,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 7,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 145,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          90,
+          55
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 356,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 155,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          61,
+          94
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 387,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 6,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           5
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 220,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          98,
+          122
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 539,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 5,
+        "id": "practice-main/2/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 87,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          14,
+          73
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 219,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 4,
+        "id": "practice-main/2/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         4
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         1
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 236,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          116,
+          120
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 589,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 2,
+        "id": "practice-main/2/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         2
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         2,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           7,
+           6
+          ],
+          "tiebreak": [
+           7,
+           3
+          ]
+         },
+         {
+          "games": [
+           7,
+           6
+          ],
+          "tiebreak": [
+           9,
+           7
+          ]
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 347,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          183,
+          164
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 879,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 7,
+        "id": "practice-main/2/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         3
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 179,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          107,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 453,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 6,
+        "id": "practice-main/2/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 102,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          24,
+          78
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 260,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 1,
+        "id": "practice-main/2/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         1
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 116,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          82,
+          34
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 290,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 4,
+        "id": "practice-main/2/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         2
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 122,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          84,
+          38
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 306,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 5,
+        "loser": 3,
+        "id": "practice-main/2/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 132,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          89,
+          43
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 325,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 7,
+        "id": "practice-main/2/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         6
+        ]
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "playerIndex": 0
+       },
+       {
+        "rank": 2,
+        "playerIndex": 1
+       },
+       {
+        "rank": 3,
+        "playerIndex": 2
+       },
+       {
+        "rank": 4,
+        "playerIndex": 4
+       },
+       {
+        "rank": 5,
+        "playerIndex": 5
+       },
+       {
+        "rank": 6,
+        "playerIndex": 3
+       },
+       {
+        "rank": 7,
+        "playerIndex": 6
+       },
+       {
+        "rank": 8,
+        "playerIndex": 7
+       }
+      ]
+     },
+     "resultHash": "82e9532876755a4a806147f9eac30f60c57bd80ce5ece931a03b0d36fd602ef1"
+    },
+    "record": {
+     "id": "r2",
+     "practiceNumber": 2,
+     "practiceTournamentId": "practice-main/2",
+     "practiceResultHash": "82e9532876755a4a806147f9eac30f60c57bd80ce5ece931a03b0d36fd602ef1",
+     "descendantFingerprint": "dd53c353f4ee3346aed37abdedbacafa0382ad5f503f2059eeac60c98b844cb8",
+     "qualifierResultHash": "553d2a0361f37f6d3d182bb3c7702a053f5ca68efcdc386f41df00faa6c0a75c",
+     "nextFingerprint": "38dba53dc04648ae14f5df3fb2b63b5e6917d3675d58615ff6476c8575f58b7b",
+     "nextVersion": "practice-main-3-field-v1",
+     "engineVersion": "tai-engine-v5",
+     "randomVersion": "cyrb128-xoshiro128ss-v1",
+     "reproductionVersion": "tai-reproduction-v2"
+    },
+    "qualifier": {
+     "id": "practice-qualifier/2",
+     "status": "completed",
+     "tournamentVersion": "tai-tennis-v6",
+     "checkpoint": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         1
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         7
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         3
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         5
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 141,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          50,
+          91
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 351,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 7,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 81,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          9
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 204,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 203,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          109,
+          94
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 492,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 1,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 93,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          17,
+          76
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 232,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 5,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 184,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          81,
+          103
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 458,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 4,
+        "id": "practice-qualifier/2/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         4
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 85,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          13,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 213,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 2,
+        "id": "practice-qualifier/2/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         2
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 167,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          68,
+          99
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 414,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 3,
+        "id": "practice-qualifier/2/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         3
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 108,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          29,
+          79
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 268,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 5,
+        "id": "practice-qualifier/2/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 113,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          78,
+          35
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 281,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 0,
+        "id": "practice-qualifier/2/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 77,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          5,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 193,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 2,
+        "id": "practice-qualifier/2/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         2
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 164,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          92,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 403,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 7,
+        "id": "practice-qualifier/2/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         1
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 112,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          33,
+          79
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 275,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 5,
+        "id": "practice-qualifier/2/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         5
+        ]
+       }
+      ]
+     },
+     "result": {
+      "completedRound": 3,
+      "buckets": [
+       {
+        "start": 1,
+        "players": [
+         6
+        ]
+       },
+       {
+        "start": 2,
+        "players": [
+         0
+        ]
+       },
+       {
+        "start": 3,
+        "players": [
+         4
+        ]
+       },
+       {
+        "start": 4,
+        "players": [
+         2
+        ]
+       },
+       {
+        "start": 5,
+        "players": [
+         1
+        ]
+       },
+       {
+        "start": 6,
+        "players": [
+         7
+        ]
+       },
+       {
+        "start": 7,
+        "players": [
+         3
+        ]
+       },
+       {
+        "start": 8,
+        "players": [
+         5
+        ]
+       }
+      ],
+      "matches": [
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 141,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          50,
+          91
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 351,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 7,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/0",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         7
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 81,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          72,
+          9
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 204,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 3,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/1",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         3,
+         4
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           5,
+           7
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 203,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          109,
+          94
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 492,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 1,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/2",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 2,
+        "players": [
+         1,
+         6
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 93,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          17,
+          76
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 232,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 2,
+        "loser": 5,
+        "id": "practice-qualifier/2/round/1/bucket/1-8/pair/3",
+        "round": 1,
+        "interval": [
+         1,
+         8
+        ],
+        "pair": 3,
+        "players": [
+         2,
+         5
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           4
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 184,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          81,
+          103
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 458,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 0,
+        "loser": 4,
+        "id": "practice-qualifier/2/round/2/bucket/1-4/pair/0",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         4
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 85,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          13,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 213,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 2,
+        "id": "practice-qualifier/2/round/2/bucket/1-4/pair/1",
+        "round": 2,
+        "interval": [
+         1,
+         4
+        ],
+        "pair": 1,
+        "players": [
+         6,
+         2
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           3
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           2
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 167,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          68,
+          99
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 414,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 7,
+        "loser": 3,
+        "id": "practice-qualifier/2/round/2/bucket/5-8/pair/0",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         3
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 108,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          29,
+          79
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 268,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 5,
+        "id": "practice-qualifier/2/round/2/bucket/5-8/pair/1",
+        "round": 2,
+        "interval": [
+         5,
+         8
+        ],
+        "pair": 1,
+        "players": [
+         1,
+         5
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           1,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           0,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 113,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          78,
+          35
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 281,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 6,
+        "loser": 0,
+        "id": "practice-qualifier/2/round/3/bucket/1-2/pair/0",
+        "round": 3,
+        "interval": [
+         1,
+         2
+        ],
+        "pair": 0,
+        "players": [
+         0,
+         6
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 77,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          5,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 193,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 4,
+        "loser": 2,
+        "id": "practice-qualifier/2/round/3/bucket/3-4/pair/0",
+        "round": 3,
+        "interval": [
+         3,
+         4
+        ],
+        "pair": 0,
+        "players": [
+         4,
+         2
+        ]
+       },
+       {
+        "toss": "tails",
+        "firstServer": 1,
+        "sets": [
+         0,
+         3
+        ],
+        "setScores": [
+         {
+          "games": [
+           2,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           3,
+           6
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           4,
+           6
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 164,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          92,
+          72
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 403,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 1,
+        "loser": 7,
+        "id": "practice-qualifier/2/round/3/bucket/5-6/pair/0",
+        "round": 3,
+        "interval": [
+         5,
+         6
+        ],
+        "pair": 0,
+        "players": [
+         7,
+         1
+        ]
+       },
+       {
+        "toss": "heads",
+        "firstServer": 0,
+        "sets": [
+         3,
+         0
+        ],
+        "setScores": [
+         {
+          "games": [
+           6,
+           0
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         },
+         {
+          "games": [
+           6,
+           1
+          ],
+          "tiebreak": null
+         }
+        ],
+        "stats": {
+         "totalPoints": 112,
+         "aces": [
+          0,
+          0
+         ],
+         "winners": [
+          0,
+          0
+         ],
+         "returnErrors": [
+          33,
+          79
+         ],
+         "runtimeErrors": [
+          0,
+          0
+         ],
+         "totalShots": 275,
+         "maxRally": 3
+        },
+        "ending": {
+         "kind": "normal"
+        },
+        "winner": 3,
+        "loser": 5,
+        "id": "practice-qualifier/2/round/3/bucket/7-8/pair/0",
+        "round": 3,
+        "interval": [
+         7,
+         8
+        ],
+        "pair": 0,
+        "players": [
+         3,
+         5
+        ]
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "playerIndex": 6
+       },
+       {
+        "rank": 2,
+        "playerIndex": 0
+       },
+       {
+        "rank": 3,
+        "playerIndex": 4
+       },
+       {
+        "rank": 4,
+        "playerIndex": 2
+       },
+       {
+        "rank": 5,
+        "playerIndex": 1
+       },
+       {
+        "rank": 6,
+        "playerIndex": 7
+       },
+       {
+        "rank": 7,
+        "playerIndex": 3
+       },
+       {
+        "rank": 8,
+        "playerIndex": 5
+       }
+      ]
+     },
+     "resultHash": "553d2a0361f37f6d3d182bb3c7702a053f5ca68efcdc386f41df00faa6c0a75c"
+    }
+   }
+  ],
+  "championship": {
+   "id": "champ",
+   "status": "completed",
+   "tournamentVersion": "tai-tennis-v6",
+   "checkpoint": {
+    "completedRound": 3,
+    "buckets": [
+     {
+      "start": 1,
+      "players": [
+       4
+      ]
+     },
+     {
+      "start": 2,
+      "players": [
+       6
+      ]
+     },
+     {
+      "start": 3,
+      "players": [
+       0
+      ]
+     },
+     {
+      "start": 4,
+      "players": [
+       2
+      ]
+     },
+     {
+      "start": 5,
+      "players": [
+       7
+      ]
+     },
+     {
+      "start": 6,
+      "players": [
+       1
+      ]
+     },
+     {
+      "start": 7,
+      "players": [
+       3
+      ]
+     },
+     {
+      "start": 8,
+      "players": [
+       5
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 82,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        10,
+        72
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 204,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 0,
+      "loser": 7,
+      "id": "championship/1/round/1/bucket/1-8/pair/0",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 0,
+      "players": [
+       0,
+       7
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       0,
+       3
+      ],
+      "setScores": [
+       {
+        "games": [
+         4,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 204,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        110,
+        94
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 513,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 4,
+      "loser": 3,
+      "id": "championship/1/round/1/bucket/1-8/pair/1",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 1,
+      "players": [
+       3,
+       4
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       0,
+       3
+      ],
+      "setScores": [
+       {
+        "games": [
+         1,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         0,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 120,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        82,
+        38
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 302,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 6,
+      "loser": 1,
+      "id": "championship/1/round/1/bucket/1-8/pair/2",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 2,
+      "players": [
+       1,
+       6
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         7,
+         6
+        ],
+        "tiebreak": [
+         7,
+         2
+        ]
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 215,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        96,
+        119
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 530,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 2,
+      "loser": 5,
+      "id": "championship/1/round/1/bucket/1-8/pair/3",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 3,
+      "players": [
+       2,
+       5
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       0,
+       3
+      ],
+      "setScores": [
+       {
+        "games": [
+         5,
+         7
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         2,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         1,
+         6
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 214,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        122,
+        92
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 549,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 4,
+      "loser": 0,
+      "id": "championship/1/round/2/bucket/1-4/pair/0",
+      "round": 2,
+      "interval": [
+       1,
+       4
+      ],
+      "pair": 0,
+      "players": [
+       0,
+       4
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       1
+      ],
+      "setScores": [
+       {
+        "games": [
+         2,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 219,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        100,
+        119
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 537,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 6,
+      "loser": 2,
+      "id": "championship/1/round/2/bucket/1-4/pair/1",
+      "round": 2,
+      "interval": [
+       1,
+       4
+      ],
+      "pair": 1,
+      "players": [
+       6,
+       2
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       1
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         1
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 239,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        108,
+        131
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 603,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 7,
+      "loser": 3,
+      "id": "championship/1/round/2/bucket/5-8/pair/0",
+      "round": 2,
+      "interval": [
+       5,
+       8
+      ],
+      "pair": 0,
+      "players": [
+       7,
+       3
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         3
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 119,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        37,
+        82
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 294,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 1,
+      "loser": 5,
+      "id": "championship/1/round/2/bucket/5-8/pair/1",
+      "round": 2,
+      "interval": [
+       5,
+       8
+      ],
+      "pair": 1,
+      "players": [
+       1,
+       5
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 185,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        82,
+        103
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 470,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 4,
+      "loser": 6,
+      "id": "championship/1/round/3/bucket/1-2/pair/0",
+      "round": 3,
+      "interval": [
+       1,
+       2
+      ],
+      "pair": 0,
+      "players": [
+       4,
+       6
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         1
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 137,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        49,
+        88
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 344,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 0,
+      "loser": 2,
+      "id": "championship/1/round/3/bucket/3-4/pair/0",
+      "round": 3,
+      "interval": [
+       3,
+       4
+      ],
+      "pair": 0,
+      "players": [
+       0,
+       2
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         1
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 172,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        71,
+        101
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 430,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 7,
+      "loser": 1,
+      "id": "championship/1/round/3/bucket/5-6/pair/0",
+      "round": 3,
+      "interval": [
+       5,
+       6
+      ],
+      "pair": 0,
+      "players": [
+       7,
+       1
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         3
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         7,
+         5
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 185,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        81,
+        104
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 471,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 3,
+      "loser": 5,
+      "id": "championship/1/round/3/bucket/7-8/pair/0",
+      "round": 3,
+      "interval": [
+       7,
+       8
+      ],
+      "pair": 0,
+      "players": [
+       3,
+       5
+      ]
+     }
+    ]
+   },
+   "result": {
+    "completedRound": 3,
+    "buckets": [
+     {
+      "start": 1,
+      "players": [
+       4
+      ]
+     },
+     {
+      "start": 2,
+      "players": [
+       6
+      ]
+     },
+     {
+      "start": 3,
+      "players": [
+       0
+      ]
+     },
+     {
+      "start": 4,
+      "players": [
+       2
+      ]
+     },
+     {
+      "start": 5,
+      "players": [
+       7
+      ]
+     },
+     {
+      "start": 6,
+      "players": [
+       1
+      ]
+     },
+     {
+      "start": 7,
+      "players": [
+       3
+      ]
+     },
+     {
+      "start": 8,
+      "players": [
+       5
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 82,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        10,
+        72
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 204,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 0,
+      "loser": 7,
+      "id": "championship/1/round/1/bucket/1-8/pair/0",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 0,
+      "players": [
+       0,
+       7
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       0,
+       3
+      ],
+      "setScores": [
+       {
+        "games": [
+         4,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 204,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        110,
+        94
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 513,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 4,
+      "loser": 3,
+      "id": "championship/1/round/1/bucket/1-8/pair/1",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 1,
+      "players": [
+       3,
+       4
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       0,
+       3
+      ],
+      "setScores": [
+       {
+        "games": [
+         1,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         0,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 120,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        82,
+        38
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 302,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 6,
+      "loser": 1,
+      "id": "championship/1/round/1/bucket/1-8/pair/2",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 2,
+      "players": [
+       1,
+       6
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         7,
+         6
+        ],
+        "tiebreak": [
+         7,
+         2
+        ]
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 215,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        96,
+        119
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 530,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 2,
+      "loser": 5,
+      "id": "championship/1/round/1/bucket/1-8/pair/3",
+      "round": 1,
+      "interval": [
+       1,
+       8
+      ],
+      "pair": 3,
+      "players": [
+       2,
+       5
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       0,
+       3
+      ],
+      "setScores": [
+       {
+        "games": [
+         5,
+         7
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         2,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         1,
+         6
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 214,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        122,
+        92
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 549,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 4,
+      "loser": 0,
+      "id": "championship/1/round/2/bucket/1-4/pair/0",
+      "round": 2,
+      "interval": [
+       1,
+       4
+      ],
+      "pair": 0,
+      "players": [
+       0,
+       4
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       1
+      ],
+      "setScores": [
+       {
+        "games": [
+         2,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 219,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        100,
+        119
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 537,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 6,
+      "loser": 2,
+      "id": "championship/1/round/2/bucket/1-4/pair/1",
+      "round": 2,
+      "interval": [
+       1,
+       4
+      ],
+      "pair": 1,
+      "players": [
+       6,
+       2
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       1
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         1
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         3,
+         6
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 239,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        108,
+        131
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 603,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 7,
+      "loser": 3,
+      "id": "championship/1/round/2/bucket/5-8/pair/0",
+      "round": 2,
+      "interval": [
+       5,
+       8
+      ],
+      "pair": 0,
+      "players": [
+       7,
+       3
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         3
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 119,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        37,
+        82
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 294,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 1,
+      "loser": 5,
+      "id": "championship/1/round/2/bucket/5-8/pair/1",
+      "round": 2,
+      "interval": [
+       5,
+       8
+      ],
+      "pair": 1,
+      "players": [
+       1,
+       5
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 185,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        82,
+        103
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 470,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 4,
+      "loser": 6,
+      "id": "championship/1/round/3/bucket/1-2/pair/0",
+      "round": 3,
+      "interval": [
+       1,
+       2
+      ],
+      "pair": 0,
+      "players": [
+       4,
+       6
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         0
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         1
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 137,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        49,
+        88
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 344,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 0,
+      "loser": 2,
+      "id": "championship/1/round/3/bucket/3-4/pair/0",
+      "round": 3,
+      "interval": [
+       3,
+       4
+      ],
+      "pair": 0,
+      "players": [
+       0,
+       2
+      ]
+     },
+     {
+      "toss": "tails",
+      "firstServer": 1,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         4
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         1
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 172,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        71,
+        101
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 430,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 7,
+      "loser": 1,
+      "id": "championship/1/round/3/bucket/5-6/pair/0",
+      "round": 3,
+      "interval": [
+       5,
+       6
+      ],
+      "pair": 0,
+      "players": [
+       7,
+       1
+      ]
+     },
+     {
+      "toss": "heads",
+      "firstServer": 0,
+      "sets": [
+       3,
+       0
+      ],
+      "setScores": [
+       {
+        "games": [
+         6,
+         3
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         7,
+         5
+        ],
+        "tiebreak": null
+       },
+       {
+        "games": [
+         6,
+         2
+        ],
+        "tiebreak": null
+       }
+      ],
+      "stats": {
+       "totalPoints": 185,
+       "aces": [
+        0,
+        0
+       ],
+       "winners": [
+        0,
+        0
+       ],
+       "returnErrors": [
+        81,
+        104
+       ],
+       "runtimeErrors": [
+        0,
+        0
+       ],
+       "totalShots": 471,
+       "maxRally": 3
+      },
+      "ending": {
+       "kind": "normal"
+      },
+      "winner": 3,
+      "loser": 5,
+      "id": "championship/1/round/3/bucket/7-8/pair/0",
+      "round": 3,
+      "interval": [
+       7,
+       8
+      ],
+      "pair": 0,
+      "players": [
+       3,
+       5
+      ]
+     }
+    ],
+    "ranking": [
+     {
+      "rank": 1,
+      "playerIndex": 4
+     },
+     {
+      "rank": 2,
+      "playerIndex": 6
+     },
+     {
+      "rank": 3,
+      "playerIndex": 0
+     },
+     {
+      "rank": 4,
+      "playerIndex": 2
+     },
+     {
+      "rank": 5,
+      "playerIndex": 7
+     },
+     {
+      "rank": 6,
+      "playerIndex": 1
+     },
+     {
+      "rank": 7,
+      "playerIndex": 3
+     },
+     {
+      "rank": 8,
+      "playerIndex": 5
+     }
+    ]
+   },
+   "resultHash": "ef9485ebdce7f8a8e64d654b82a7e23d26bca6ac9ee258c5b0e4fd2fe84c233c"
+  },
+  "champion": {
+   "ref": {
+    "kind": "child",
+    "practiceNumber": 2,
+    "pairIndex": 2
+   },
+   "fingerprint": "d261ccb266e192f523b5c7f15873745f2759bd3ce41ec450534a3de9ae5ef319",
+   "player": {
+    "racket": {
+     "instructions": [
+      {
+       "op": 6,
+       "dst": 1,
+       "a": 44,
+       "b": 52
+      },
+      {
+       "op": 1,
+       "dst": 0,
+       "a": 39,
+       "b": 60
+      },
+      {
+       "op": 6,
+       "dst": 0,
+       "a": 90,
+       "b": 67
+      },
+      {
+       "op": 3,
+       "dst": 1,
+       "a": 11,
+       "b": 51
+      },
+      {
+       "op": 0,
+       "dst": 3,
+       "a": 27,
+       "b": 32
+      },
+      {
+       "op": 7,
+       "dst": 0,
+       "a": 87,
+       "b": 99
+      },
+      {
+       "op": 1,
+       "dst": 2,
+       "a": 68,
+       "b": 30
+      },
+      {
+       "op": 6,
+       "dst": 3,
+       "a": 92,
+       "b": 56
+      },
+      {
+       "op": 4,
+       "dst": 1,
+       "a": 22,
+       "b": 45
+      },
+      {
+       "op": 3,
+       "dst": 3,
+       "a": 98,
+       "b": 14
+      },
+      {
+       "op": 3,
+       "dst": 0,
+       "a": 55,
+       "b": 14
+      },
+      {
+       "op": 0,
+       "dst": 3,
+       "a": 74,
+       "b": 83
+      },
+      {
+       "op": 5,
+       "dst": 3,
+       "a": 78,
+       "b": 67
+      },
+      {
+       "op": 2,
+       "dst": 3,
+       "a": 40,
+       "b": 51
+      },
+      {
+       "op": 5,
+       "dst": 1,
+       "a": 68,
+       "b": 28
+      },
+      {
+       "op": 5,
+       "dst": 2,
+       "a": 11,
+       "b": 76
+      },
+      {
+       "op": 6,
+       "dst": 3,
+       "a": 63,
+       "b": 47
+      },
+      {
+       "op": 2,
+       "dst": 2,
+       "a": 107,
+       "b": 2
+      },
+      {
+       "op": 5,
+       "dst": 2,
+       "a": 32,
+       "b": 2
+      },
+      {
+       "op": 1,
+       "dst": 1,
+       "a": 42,
+       "b": 50
+      },
+      {
+       "op": 0,
+       "dst": 0,
+       "a": 23,
+       "b": 49
+      },
+      {
+       "op": 0,
+       "dst": 0,
+       "a": 98,
+       "b": 88
+      },
+      {
+       "op": 4,
+       "dst": 1,
+       "a": 39,
+       "b": 79
+      },
+      {
+       "op": 5,
+       "dst": 3,
+       "a": 11,
+       "b": 67
+      }
+     ],
+     "constants": [
+      -4.3261199067501366e-9,
+      -0.0000038690673136443365,
+      -0.06012188270688057,
+      89.93946838378906
+     ],
+     "variables": [
+      2821948,
+      -3841273,
+      -793113,
+      4564726
+     ]
+    },
+    "dna": [
+     2,
+     1,
+     1,
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "mutation": {
+     "racketSwap": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      0
+     ],
+     "racketReplace": [
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      4,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "dnaRedistribute": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      3,
+      3,
+      1,
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "resume": {
+  "checkpoint": {
+   "completedRound": 1,
+   "buckets": [
+    {
+     "start": 1,
+     "players": [
+      0,
+      4,
+      6,
+      2
+     ]
+    },
+    {
+     "start": 5,
+     "players": [
+      7,
+      3,
+      1,
+      5
+     ]
+    }
+   ],
+   "matches": [
+    {
+     "toss": "heads",
+     "firstServer": 0,
+     "sets": [
+      3,
+      0
+     ],
+     "setScores": [
+      {
+       "games": [
+        6,
+        0
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        6,
+        0
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        6,
+        0
+       ],
+       "tiebreak": null
+      }
+     ],
+     "stats": {
+      "totalPoints": 72,
+      "aces": [
+       0,
+       0
+      ],
+      "winners": [
+       0,
+       0
+      ],
+      "returnErrors": [
+       0,
+       72
+      ],
+      "runtimeErrors": [
+       0,
+       0
+      ],
+      "totalShots": 180,
+      "maxRally": 3
+     },
+     "ending": {
+      "kind": "normal"
+     },
+     "winner": 0,
+     "loser": 7,
+     "id": "practice-main/1/round/1/bucket/1-8/pair/0",
+     "round": 1,
+     "interval": [
+      1,
+      8
+     ],
+     "pair": 0,
+     "players": [
+      0,
+      7
+     ]
+    },
+    {
+     "toss": "heads",
+     "firstServer": 0,
+     "sets": [
+      0,
+      3
+     ],
+     "setScores": [
+      {
+       "games": [
+        0,
+        6
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        0,
+        6
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        1,
+        6
+       ],
+       "tiebreak": null
+      }
+     ],
+     "stats": {
+      "totalPoints": 106,
+      "aces": [
+       0,
+       0
+      ],
+      "winners": [
+       0,
+       0
+      ],
+      "returnErrors": [
+       78,
+       28
+      ],
+      "runtimeErrors": [
+       0,
+       0
+      ],
+      "totalShots": 265,
+      "maxRally": 3
+     },
+     "ending": {
+      "kind": "normal"
+     },
+     "winner": 4,
+     "loser": 3,
+     "id": "practice-main/1/round/1/bucket/1-8/pair/1",
+     "round": 1,
+     "interval": [
+      1,
+      8
+     ],
+     "pair": 1,
+     "players": [
+      3,
+      4
+     ]
+    },
+    {
+     "toss": "heads",
+     "firstServer": 0,
+     "sets": [
+      0,
+      3
+     ],
+     "setScores": [
+      {
+       "games": [
+        0,
+        6
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        0,
+        6
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        0,
+        6
+       ],
+       "tiebreak": null
+      }
+     ],
+     "stats": {
+      "totalPoints": 72,
+      "aces": [
+       0,
+       0
+      ],
+      "winners": [
+       0,
+       0
+      ],
+      "returnErrors": [
+       72,
+       0
+      ],
+      "runtimeErrors": [
+       0,
+       0
+      ],
+      "totalShots": 180,
+      "maxRally": 3
+     },
+     "ending": {
+      "kind": "normal"
+     },
+     "winner": 6,
+     "loser": 1,
+     "id": "practice-main/1/round/1/bucket/1-8/pair/2",
+     "round": 1,
+     "interval": [
+      1,
+      8
+     ],
+     "pair": 2,
+     "players": [
+      1,
+      6
+     ]
+    },
+    {
+     "toss": "tails",
+     "firstServer": 1,
+     "sets": [
+      3,
+      0
+     ],
+     "setScores": [
+      {
+       "games": [
+        6,
+        3
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        7,
+        5
+       ],
+       "tiebreak": null
+      },
+      {
+       "games": [
+        6,
+        4
+       ],
+       "tiebreak": null
+      }
+     ],
+     "stats": {
+      "totalPoints": 202,
+      "aces": [
+       0,
+       0
+      ],
+      "winners": [
+       0,
+       0
+      ],
+      "returnErrors": [
+       95,
+       107
+      ],
+      "runtimeErrors": [
+       0,
+       0
+      ],
+      "totalShots": 509,
+      "maxRally": 3
+     },
+     "ending": {
+      "kind": "normal"
+     },
+     "winner": 2,
+     "loser": 5,
+     "id": "practice-main/1/round/1/bucket/1-8/pair/3",
+     "round": 1,
+     "interval": [
+      1,
+      8
+     ],
+     "pair": 3,
+     "players": [
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  "resultHash": "1def11812d2aa45cc062b4b4e21976eb63e9ba10a7899519ef942d4eaa9385b9",
+  "resumedHash": "1def11812d2aa45cc062b4b4e21976eb63e9ba10a7899519ef942d4eaa9385b9",
+  "identical": true,
+  "championFingerprint": "d261ccb266e192f523b5c7f15873745f2759bd3ce41ec450534a3de9ae5ef319",
+  "championIdentical": true
+ },
+ "exhibition": {
+  "result": {
+   "exhibitionVersion": "exhibition-v2",
+   "baselineVersion": "exhibition-baselines-v1",
+   "metricVersion": "absolute-error-v1",
+   "totalBalls": 3,
+   "hopperCount": 1,
+   "hoppers": [
+    {
+     "id": "e",
+     "champion": {
+      "count": 3,
+      "mae": 35.5,
+      "rmse": 38.34438246557984,
+      "exactHits": 0
+     },
+     "baselines": {
+      "lastValue": {
+       "count": 3,
+       "mae": 2,
+       "rmse": 2.160246899469287,
+       "exactHits": 0
+      },
+      "visibleMean": {
+       "count": 3,
+       "mae": 100,
+       "rmse": 108.01234497346434,
+       "exactHits": 0
+      },
+      "linearExtrapolation": {
+       "count": 3,
+       "mae": 0,
+       "rmse": 0,
+       "exactHits": 3
+      }
+     }
+    }
+   ],
+   "champion": {
+    "count": 3,
+    "mae": 35.5,
+    "rmse": 38.34438246557984,
+    "exactHits": 0
+   },
+   "baselines": {
+    "lastValue": {
+     "count": 3,
+     "mae": 2,
+     "rmse": 2.160246899469287,
+     "exactHits": 0
+    },
+    "visibleMean": {
+     "count": 3,
+     "mae": 100,
+     "rmse": 108.01234497346434,
+     "exactHits": 0
+    },
+    "linearExtrapolation": {
+     "count": 3,
+     "mae": 0,
+     "rmse": 0,
+     "exactHits": 3
+    }
+   },
+   "comparisons": {
+    "lastValue": {
+     "wins": 0,
+     "ties": 0,
+     "losses": 3,
+     "maeImprovementPct": -1675,
+     "rmseImprovementPct": -1675
+    },
+    "visibleMean": {
+     "wins": 3,
+     "ties": 0,
+     "losses": 0,
+     "maeImprovementPct": 64.5,
+     "rmseImprovementPct": 64.5
+    },
+    "linearExtrapolation": {
+     "wins": 0,
+     "ties": 0,
+     "losses": 3,
+     "maeImprovementPct": null,
+     "rmseImprovementPct": null
+    }
+   },
+   "traceHash": "817a49150c84a043c25b0853218a8de3230c12914bea266d88709e864b81aa80"
+  },
+  "championUnchanged": true
+ }
+}

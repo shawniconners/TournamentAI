@@ -1,0 +1,3082 @@
+{
+ "contract": "runner-contract-v3",
+ "gameDeadlock": {
+  "deuce": 100,
+  "coinVersion": "game-deadlock-coin-v1",
+  "coinVectors": [
+   {
+    "matchId": "m",
+    "set": 1,
+    "game": 1,
+    "path": "m/set/1/game/1/game-deadlock-coin-v1",
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "matchId": "m",
+    "set": 1,
+    "game": 2,
+    "path": "m/set/1/game/2/game-deadlock-coin-v1",
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "matchId": "m",
+    "set": 2,
+    "game": 1,
+    "path": "m/set/2/game/1/game-deadlock-coin-v1",
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "matchId": "practice-main/1/r1/b1/p1",
+    "set": 1,
+    "game": 1,
+    "path": "practice-main/1/r1/b1/p1/set/1/game/1/game-deadlock-coin-v1",
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "matchId": "practice-main/1/r1/b1/p1",
+    "set": 3,
+    "game": 7,
+    "path": "practice-main/1/r1/b1/p1/set/3/game/7/game-deadlock-coin-v1",
+    "coin": "heads",
+    "winner": 0
+   }
+  ],
+  "pathological": {
+   "totalPoints": 7140,
+   "firstResolverAfterPoint": 204,
+   "resolverCalls": 35,
+   "sets": [
+    1,
+    3
+   ],
+   "setScores": [
+    {
+     "games": [
+      3,
+      6
+     ],
+     "tiebreak": null,
+     "gameDeadlocks": [
+      {
+       "game": 1,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 2,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 3,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 4,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 5,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 6,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 7,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 8,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 9,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      }
+     ]
+    },
+    {
+     "games": [
+      6,
+      2
+     ],
+     "tiebreak": null,
+     "gameDeadlocks": [
+      {
+       "game": 1,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 2,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 3,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 4,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 5,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 6,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 7,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 8,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      }
+     ]
+    },
+    {
+     "games": [
+      3,
+      6
+     ],
+     "tiebreak": null,
+     "gameDeadlocks": [
+      {
+       "game": 1,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 2,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 3,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 4,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 5,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 6,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 7,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 8,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 9,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      }
+     ]
+    },
+    {
+     "games": [
+      3,
+      6
+     ],
+     "tiebreak": null,
+     "gameDeadlocks": [
+      {
+       "game": 1,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 2,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 3,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 4,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 5,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 6,
+       "deuceCount": 100,
+       "coin": "heads",
+       "winner": 0
+      },
+      {
+       "game": 7,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 8,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      },
+      {
+       "game": 9,
+       "deuceCount": 100,
+       "coin": "tails",
+       "winner": 1
+      }
+     ]
+    }
+   ]
+  },
+  "league": [
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 1,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 2,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 3,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 10,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 11,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 4,
+    "game": 12,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 10,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 11,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "practice-qualifier/1",
+    "matchId": "practice-qualifier/1/round/1/bucket/1-4/pair/1",
+    "set": 5,
+    "game": 12,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 1,
+    "game": 10,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 8,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 9,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 10,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 11,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 2,
+    "game": 12,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "heads",
+    "winner": 0
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 3,
+    "game": 7,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 4,
+    "game": 1,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 4,
+    "game": 2,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 4,
+    "game": 3,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 4,
+    "game": 4,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 4,
+    "game": 5,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   },
+   {
+    "tournament": "championship/1",
+    "matchId": "championship/1/round/2/bucket/1-2/pair/0",
+    "set": 4,
+    "game": 6,
+    "deuceCount": 100,
+    "coin": "tails",
+    "winner": 1
+   }
+  ]
+ },
+ "notes": [
+  "Regenerated by src/test/runner-v3-golden.ts; asserted exactly by runner-v3-golden.test.ts. Historical v1/v2 live in runner-v1-golden.* / runner-v2-golden.*.",
+  "Every *Variables array is the CURRENT persistent racket.variables at that boundary (float32 values as JS numbers)."
+ ],
+ "versions": {
+  "engine": "tai-engine-v3",
+  "random": "cyrb128-xoshiro128ss-v1",
+  "felt": "felt-v1",
+  "population": "gen0-v1",
+  "reproduction": "tai-reproduction-v1",
+  "tournament": "tai-tennis-v5",
+  "ballSchedule": "balanced-round-robin-v1",
+  "deadlockCoin": "deadlock-coin-v1",
+  "gameDeadlockCoin": "game-deadlock-coin-v1",
+  "champion": "champion-v2",
+  "exhibition": "exhibition-v2"
+ },
+ "input": {
+  "shape": {
+   "codeLines": 24,
+   "constants": 4,
+   "variables": 4
+  },
+  "birth": {
+   "constantMin": -50,
+   "constantMax": 50,
+   "variableMin": -50,
+   "variableMax": 50,
+   "diversityPasses": 3
+  },
+  "seed": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+  "playerCount": 4,
+  "practiceTournaments": 2,
+  "practiceHoppers": [
+   {
+    "id": "hopper-a",
+    "balls": [
+     {
+      "id": "practice-0",
+      "stage": "practice",
+      "values": [
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4,
+       -5,
+       6.1,
+       -5.8,
+       5.3,
+       -6.6,
+       4,
+       -7.9,
+       3.2,
+       -8.7,
+       2.4,
+       -10,
+       1.1,
+       -10.8,
+       0.3,
+       11.4,
+       -1,
+       10.1,
+       -1.8,
+       9.3,
+       -2.6
+      ]
+     },
+     {
+      "id": "practice-1",
+      "stage": "practice",
+      "values": [
+       3,
+       -8.9,
+       2.2,
+       -9.7,
+       1.4,
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4,
+       -5,
+       6.1,
+       -5.8,
+       5.3,
+       -6.6,
+       4,
+       -7.9,
+       3.2,
+       -8.7,
+       2.4,
+       -10,
+       1.1,
+       -10.8,
+       0.3,
+       11.4
+      ]
+     },
+     {
+      "id": "practice-2",
+      "stage": "practice",
+      "values": [
+       -6,
+       5.1,
+       -6.8,
+       4.3,
+       -7.6,
+       3,
+       -8.9,
+       2.2,
+       -9.7,
+       1.4,
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4,
+       -5,
+       6.1,
+       -5.8,
+       5.3,
+       -6.6,
+       4,
+       -7.9,
+       3.2,
+       -8.7,
+       2.4
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hopper-b",
+    "balls": [
+     {
+      "id": "practice-3",
+      "stage": "practice",
+      "values": [
+       8,
+       -3.9,
+       7.2,
+       -4.7,
+       6.4,
+       -6,
+       5.1,
+       -6.8,
+       4.3,
+       -7.6,
+       3,
+       -8.9,
+       2.2,
+       -9.7,
+       1.4,
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4,
+       -5,
+       6.1,
+       -5.8,
+       5.3,
+       -6.6
+      ]
+     },
+     {
+      "id": "practice-4",
+      "stage": "practice",
+      "values": [
+       -1,
+       10.1,
+       -1.8,
+       9.3,
+       -2.6,
+       8,
+       -3.9,
+       7.2,
+       -4.7,
+       6.4,
+       -6,
+       5.1,
+       -6.8,
+       4.3,
+       -7.6,
+       3,
+       -8.9,
+       2.2,
+       -9.7,
+       1.4,
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4
+      ]
+     }
+    ]
+   }
+  ],
+  "championshipHoppers": [
+   {
+    "id": "hopper-a",
+    "balls": [
+     {
+      "id": "championship-0",
+      "stage": "championship",
+      "values": [
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4,
+       -5,
+       6.1,
+       -5.8,
+       5.3,
+       -6.6,
+       4,
+       -7.9,
+       3.2,
+       -8.7,
+       2.4,
+       -10,
+       1.1,
+       -10.8,
+       0.3,
+       11.4,
+       -1,
+       10.1,
+       -1.8,
+       9.3,
+       -2.6
+      ]
+     },
+     {
+      "id": "championship-1",
+      "stage": "championship",
+      "values": [
+       3,
+       -8.9,
+       2.2,
+       -9.7,
+       1.4,
+       -11,
+       0.1,
+       11.2,
+       -0.7,
+       10.4,
+       -2,
+       9.1,
+       -2.8,
+       8.3,
+       -3.6,
+       7,
+       -4.9,
+       6.2,
+       -5.7,
+       5.4,
+       -7,
+       4.1,
+       -7.8,
+       3.3,
+       -8.6,
+       2,
+       -9.9,
+       1.2,
+       -10.7,
+       0.4,
+       11,
+       -0.9,
+       10.2,
+       -1.7,
+       9.4,
+       -3,
+       8.1,
+       -3.8,
+       7.3,
+       -4.6,
+       6,
+       -5.9,
+       5.2,
+       -6.7,
+       4.4,
+       -8,
+       3.1,
+       -8.8,
+       2.3,
+       -9.6,
+       1,
+       -10.9,
+       0.2,
+       11.3,
+       -0.6,
+       10,
+       -1.9,
+       9.2,
+       -2.7,
+       8.4,
+       -4,
+       7.1,
+       -4.8,
+       6.3,
+       -5.6,
+       5,
+       -6.9,
+       4.2,
+       -7.7,
+       3.4,
+       -9,
+       2.1,
+       -9.8,
+       1.3,
+       -10.6,
+       0,
+       11.1,
+       -0.8,
+       10.3,
+       -1.6,
+       9,
+       -2.9,
+       8.2,
+       -3.7,
+       7.4,
+       -5,
+       6.1,
+       -5.8,
+       5.3,
+       -6.6,
+       4,
+       -7.9,
+       3.2,
+       -8.7,
+       2.4,
+       -10,
+       1.1,
+       -10.8,
+       0.3,
+       11.4
+      ]
+     }
+    ]
+   }
+  ],
+  "exhibitionBalls": [
+   {
+    "id": "exhibition-5",
+    "stage": "exhibition",
+    "values": [
+     -10,
+     1.1,
+     -10.8,
+     0.3,
+     11.4,
+     -1,
+     10.1,
+     -1.8,
+     9.3,
+     -2.6,
+     8,
+     -3.9,
+     7.2,
+     -4.7,
+     6.4,
+     -6,
+     5.1,
+     -6.8,
+     4.3,
+     -7.6,
+     3,
+     -8.9,
+     2.2,
+     -9.7,
+     1.4,
+     -11,
+     0.1,
+     11.2,
+     -0.7,
+     10.4,
+     -2,
+     9.1,
+     -2.8,
+     8.3,
+     -3.6,
+     7,
+     -4.9,
+     6.2,
+     -5.7,
+     5.4,
+     -7,
+     4.1,
+     -7.8,
+     3.3,
+     -8.6,
+     2,
+     -9.9,
+     1.2,
+     -10.7,
+     0.4,
+     11,
+     -0.9,
+     10.2,
+     -1.7,
+     9.4,
+     -3,
+     8.1,
+     -3.8,
+     7.3,
+     -4.6,
+     6,
+     -5.9,
+     5.2,
+     -6.7,
+     4.4,
+     -8,
+     3.1,
+     -8.8,
+     2.3,
+     -9.6,
+     1,
+     -10.9,
+     0.2,
+     11.3,
+     -0.6,
+     10,
+     -1.9,
+     9.2,
+     -2.7,
+     8.4,
+     -4,
+     7.1,
+     -4.8,
+     6.3,
+     -5.6,
+     5,
+     -6.9,
+     4.2,
+     -7.7,
+     3.4,
+     -9,
+     2.1,
+     -9.8,
+     1.3,
+     -10.6,
+     0,
+     11.1,
+     -0.8,
+     10.3,
+     -1.6
+    ]
+   },
+   {
+    "id": "exhibition-6",
+    "stage": "exhibition",
+    "values": [
+     4,
+     -7.9,
+     3.2,
+     -8.7,
+     2.4,
+     -10,
+     1.1,
+     -10.8,
+     0.3,
+     11.4,
+     -1,
+     10.1,
+     -1.8,
+     9.3,
+     -2.6,
+     8,
+     -3.9,
+     7.2,
+     -4.7,
+     6.4,
+     -6,
+     5.1,
+     -6.8,
+     4.3,
+     -7.6,
+     3,
+     -8.9,
+     2.2,
+     -9.7,
+     1.4,
+     -11,
+     0.1,
+     11.2,
+     -0.7,
+     10.4,
+     -2,
+     9.1,
+     -2.8,
+     8.3,
+     -3.6,
+     7,
+     -4.9,
+     6.2,
+     -5.7,
+     5.4,
+     -7,
+     4.1,
+     -7.8,
+     3.3,
+     -8.6,
+     2,
+     -9.9,
+     1.2,
+     -10.7,
+     0.4,
+     11,
+     -0.9,
+     10.2,
+     -1.7,
+     9.4,
+     -3,
+     8.1,
+     -3.8,
+     7.3,
+     -4.6,
+     6,
+     -5.9,
+     5.2,
+     -6.7,
+     4.4,
+     -8,
+     3.1,
+     -8.8,
+     2.3,
+     -9.6,
+     1,
+     -10.9,
+     0.2,
+     11.3,
+     -0.6,
+     10,
+     -1.9,
+     9.2,
+     -2.7,
+     8.4,
+     -4,
+     7.1,
+     -4.8,
+     6.3,
+     -5.6,
+     5,
+     -6.9,
+     4.2,
+     -7.7,
+     3.4,
+     -9,
+     2.1,
+     -9.8,
+     1.3,
+     -10.6
+    ]
+   }
+  ]
+ },
+ "populationFingerprint": "ebfb78e2d7951068f12549fa48ab2a5fd33d449aa76530576ade4d0746b32cf5",
+ "rally": {
+  "players": [
+   0,
+   1
+  ],
+  "birthVariables": [
+   [
+    22.418567657470703,
+    20.10034942626953,
+    22.761245727539062,
+    14.000134468078613
+   ],
+   [
+    -25.450420379638672,
+    -16.243440628051758,
+    -24.531696319580078,
+    -3.7934083938598633
+   ]
+  ],
+  "points": [
+   {
+    "ball": "practice-0",
+    "server": 0,
+    "outcome": {
+     "winner": 1,
+     "reason": "return-error",
+     "shots": 3
+    },
+    "shots": [
+     {
+      "side": 0,
+      "inputVariables": [
+       22.418567657470703,
+       20.10034942626953,
+       22.761245727539062,
+       14.000134468078613
+      ],
+      "outputVariables": [
+       0,
+       0,
+       -57.77000045776367,
+       0.9062499403953552
+      ],
+      "shot": -14.215937614440918
+     },
+     {
+      "side": 1,
+      "inputVariables": [
+       -25.450420379638672,
+       -16.243440628051758,
+       -24.531696319580078,
+       -3.7934083938598633
+      ],
+      "outputVariables": [
+       7.399999618530273,
+       1.100000023841858,
+       -14.199999809265137,
+       10.199999809265137
+      ],
+      "shot": 1.1249998807907104
+     },
+     {
+      "side": 0,
+      "inputVariables": [
+       0,
+       0,
+       -57.77000045776367,
+       0.9062499403953552
+      ],
+      "outputVariables": [
+       0,
+       0,
+       -57.77000045776367,
+       0.9062499403953552
+      ],
+      "shot": -14.215937614440918
+     }
+    ],
+    "variablesAfter": [
+     [
+      0,
+      0,
+      -57.77000045776367,
+      0.9062499403953552
+     ],
+     [
+      7.399999618530273,
+      1.100000023841858,
+      -14.199999809265137,
+      10.199999809265137
+     ]
+    ]
+   },
+   {
+    "ball": "practice-1",
+    "server": 0,
+    "outcome": {
+     "winner": 1,
+     "reason": "return-error",
+     "shots": 3
+    },
+    "shots": [
+     {
+      "side": 0,
+      "inputVariables": [
+       0,
+       0,
+       -57.77000045776367,
+       0.9062499403953552
+      ],
+      "outputVariables": [
+       0.31111109256744385,
+       1,
+       -11.470000267028809,
+       1.204545497894287
+      ],
+      "shot": -2.238585948944092
+     },
+     {
+      "side": 1,
+      "inputVariables": [
+       7.399999618530273,
+       1.100000023841858,
+       -14.199999809265137,
+       10.199999809265137
+      ],
+      "outputVariables": [
+       -10.600000381469727,
+       0.9000000357627869,
+       8.799999237060547,
+       1.2000000476837158
+      ],
+      "shot": 0.07499973475933075
+     },
+     {
+      "side": 0,
+      "inputVariables": [
+       0.31111109256744385,
+       1,
+       -11.470000267028809,
+       1.204545497894287
+      ],
+      "outputVariables": [
+       0.31111109256744385,
+       1,
+       -11.470000267028809,
+       1.204545497894287
+      ],
+      "shot": -2.238585948944092
+     }
+    ],
+    "variablesAfter": [
+     [
+      0.31111109256744385,
+      1,
+      -11.470000267028809,
+      1.204545497894287
+     ],
+     [
+      -10.600000381469727,
+      0.9000000357627869,
+      8.799999237060547,
+      1.2000000476837158
+     ]
+    ]
+   }
+  ]
+ },
+ "cycles": [
+  {
+   "practiceNumber": 1,
+   "entryRefs": [
+    {
+     "kind": "original",
+     "index": 0
+    },
+    {
+     "kind": "original",
+     "index": 1
+    },
+    {
+     "kind": "original",
+     "index": 2
+    },
+    {
+     "kind": "original",
+     "index": 3
+    }
+   ],
+   "entryVariables": [
+    [
+     22.418567657470703,
+     20.10034942626953,
+     22.761245727539062,
+     14.000134468078613
+    ],
+    [
+     -25.450420379638672,
+     -16.243440628051758,
+     -24.531696319580078,
+     -3.7934083938598633
+    ],
+    [
+     -18.403059005737305,
+     15.245067596435547,
+     -13.845090866088867,
+     -35.280357360839844
+    ],
+    [
+     -39.0198974609375,
+     -26.216575622558594,
+     -16.165367126464844,
+     -33.478492736816406
+    ]
+   ],
+   "entryConstants": [
+    [
+     -45.268157958984375,
+     44.63861846923828,
+     -34.92335510253906,
+     11.857901573181152
+    ],
+    [
+     21.024839401245117,
+     3.5999133586883545,
+     26.462175369262695,
+     12.975279808044434
+    ],
+    [
+     -11.035078048706055,
+     20.667131423950195,
+     -16.71416473388672,
+     -38.09159851074219
+    ],
+    [
+     15.792208671569824,
+     40.621829986572266,
+     -37.02283477783203,
+     -16.250154495239258
+    ]
+   ],
+   "practiceMain": {
+    "identity": "practice-main/1",
+    "resultHash": "8c231ea3d41e0ed659988e1019991f6a41ccf32e298974a17316375683d098d6",
+    "variablesAfterRound": [
+     [
+      [
+       -0.6800000071525574,
+       0,
+       6.929999828338623,
+       3.249999761581421
+      ],
+      [
+       -18.599998474121094,
+       0.7666666507720947,
+       8.800000190734863,
+       -2.799999952316284
+      ],
+      [
+       6.435078144073486,
+       0,
+       0,
+       0
+      ],
+      [
+       9.300000190734863,
+       10.100000381469727,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       2.240000009536743,
+       0,
+       -60.77000045776367,
+       0.8043478727340698
+      ],
+      [
+       17.400001525878906,
+       1.350000023841858,
+       8.800000190734863,
+       -7.800000190734863
+      ],
+      [
+       6.435078144073486,
+       0,
+       0,
+       0
+      ],
+      [
+       9.300000190734863,
+       10.100000381469727,
+       1,
+       0
+      ]
+     ]
+    ],
+    "postVariables": [
+     [
+      2.240000009536743,
+      0,
+      -60.77000045776367,
+      0.8043478727340698
+     ],
+     [
+      17.400001525878906,
+      1.350000023841858,
+      8.800000190734863,
+      -7.800000190734863
+     ],
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ],
+     [
+      9.300000190734863,
+      10.100000381469727,
+      1,
+      0
+     ]
+    ],
+    "postConstants": [
+     [
+      -45.268157958984375,
+      44.63861846923828,
+      -34.92335510253906,
+      11.857901573181152
+     ],
+     [
+      21.024839401245117,
+      3.5999133586883545,
+      26.462175369262695,
+      12.975279808044434
+     ],
+     [
+      -11.035078048706055,
+      20.667131423950195,
+      -16.71416473388672,
+      -38.09159851074219
+     ],
+     [
+      15.792208671569824,
+      40.621829986572266,
+      -37.02283477783203,
+      -16.250154495239258
+     ]
+    ]
+   },
+   "resumeAfterRound1": {
+    "variables": [
+     [
+      -0.6800000071525574,
+      0,
+      6.929999828338623,
+      3.249999761581421
+     ],
+     [
+      -18.599998474121094,
+      0.7666666507720947,
+      8.800000190734863,
+      -2.799999952316284
+     ],
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ],
+     [
+      9.300000190734863,
+      10.100000381469727,
+      1,
+      0
+     ]
+    ],
+    "equalsUninterrupted": true
+   },
+   "reproduction": {
+    "parentIndices": [
+     3,
+     2
+    ],
+    "parentPostVariables": [
+     [
+      9.300000190734863,
+      10.100000381469727,
+      1,
+      0
+     ],
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ]
+    ],
+    "childKey": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a|tai-engine-v3|cyrb128-xoshiro128ss-v1|tai-reproduction-v1|8c231ea3d41e0ed659988e1019991f6a41ccf32e298974a17316375683d098d6|parents/3-2|practice-main/1/reproduction/pair/0/child/0",
+    "child": "[[[4,3,9,99],[0,2,82,91],[6,3,5,39],[7,3,13,76],[5,3,31,60],[5,0,54,61],[1,1,43,32],[3,1,49,107],[2,3,37,24],[1,3,67,104],[7,0,1,107],[4,1,70,29],[4,1,25,61],[6,1,105,77],[0,3,40,25],[2,2,13,81],[1,0,54,99],[3,0,8,34],[3,1,51,55],[3,1,61,24],[6,2,24,92],[5,1,37,105],[5,0,28,13],[5,0,3,65]],[15.792208671569824,20.667131423950195,-37.02283477783203,-16.250154495239258],[9.300000190734863,0,0,0],[2,1,1,1,0,1,2,1,2,2,1,2,1,0,1,1,3,1,1,1,1,0,1,0,1,1,1,1,0,0,0,1],[1,1,2,0,0,4,0,2,1,2,1,0,0,0,2,1,1,1,1,1,2,3,1,1,1,0,0,1,0,0,2,0],[2,1,1,2,1,1,1,1,1,1,2,2,2,0,1,1,0,0,1,2,1,2,1,1,0,1,0,0,1,1,0,1],[1,1,3,1,2,0,1,0,0,1,0,1,2,1,1,1,1,3,1,1,0,0,1,1,1,0,2,1,0,2,0,2]]",
+    "childFromBirthParentsDiffers": true
+   },
+   "descendantFingerprint": "74765bd6bd4024b7f46930ad2a5bd7b98375708137590877a46e6a0da3bff3eb",
+   "qualifier": {
+    "identity": "practice-qualifier/1",
+    "resultHash": "0249c1ca57c78be573ae74e5e9ae92f61137430228c3b77f2125973aee508989",
+    "entryVariables": [
+     [
+      17.400001525878906,
+      1.350000023841858,
+      8.800000190734863,
+      -7.800000190734863
+     ],
+     [
+      2.240000009536743,
+      0,
+      -60.77000045776367,
+      0.8043478727340698
+     ],
+     [
+      6.435078144073486,
+      0,
+      1,
+      0
+     ],
+     [
+      17.400001525878906,
+      0,
+      -60.77000045776367,
+      0.8043478727340698
+     ]
+    ],
+    "postVariables": [
+     [
+      -18.599998474121094,
+      0.7666666507720947,
+      8.800000190734863,
+      -2.799999952316284
+     ],
+     [
+      -0.6800000071525574,
+      0,
+      6.929999828338623,
+      3.249999761581421
+     ],
+     [
+      9.300000190734863,
+      0,
+      0,
+      0
+     ],
+     [
+      0.2654867172241211,
+      0,
+      8.800000190734863,
+      29.22335433959961
+     ]
+    ]
+   },
+   "nextRefs": [
+    {
+     "kind": "original",
+     "index": 3
+    },
+    {
+     "kind": "original",
+     "index": 2
+    },
+    {
+     "kind": "child",
+     "practiceNumber": 1,
+     "pairIndex": 0
+    },
+    {
+     "kind": "original",
+     "index": 1
+    }
+   ],
+   "nextVariables": [
+    [
+     9.300000190734863,
+     10.100000381469727,
+     1,
+     0
+    ],
+    [
+     6.435078144073486,
+     0,
+     0,
+     0
+    ],
+    [
+     9.300000190734863,
+     0,
+     0,
+     0
+    ],
+    [
+     -18.599998474121094,
+     0.7666666507720947,
+     8.800000190734863,
+     -2.799999952316284
+    ]
+   ],
+   "nextPopulationFingerprint": "eef03ad86164f5e46d6a4eb29b854de8df1afa0b603f65f896cc4cc0269e7527"
+  },
+  {
+   "practiceNumber": 2,
+   "entryRefs": [
+    {
+     "kind": "original",
+     "index": 3
+    },
+    {
+     "kind": "original",
+     "index": 2
+    },
+    {
+     "kind": "child",
+     "practiceNumber": 1,
+     "pairIndex": 0
+    },
+    {
+     "kind": "original",
+     "index": 1
+    }
+   ],
+   "entryVariables": [
+    [
+     9.300000190734863,
+     10.100000381469727,
+     1,
+     0
+    ],
+    [
+     6.435078144073486,
+     0,
+     0,
+     0
+    ],
+    [
+     9.300000190734863,
+     0,
+     0,
+     0
+    ],
+    [
+     -18.599998474121094,
+     0.7666666507720947,
+     8.800000190734863,
+     -2.799999952316284
+    ]
+   ],
+   "entryConstants": [
+    [
+     15.792208671569824,
+     40.621829986572266,
+     -37.02283477783203,
+     -16.250154495239258
+    ],
+    [
+     -11.035078048706055,
+     20.667131423950195,
+     -16.71416473388672,
+     -38.09159851074219
+    ],
+    [
+     15.792208671569824,
+     20.667131423950195,
+     -37.02283477783203,
+     -16.250154495239258
+    ],
+    [
+     21.024839401245117,
+     3.5999133586883545,
+     26.462175369262695,
+     12.975279808044434
+    ]
+   ],
+   "practiceMain": {
+    "identity": "practice-main/2",
+    "resultHash": "3677956dd6408d06ea82eed0b8c8038c640c1ec14561fc35ded050735353f384",
+    "variablesAfterRound": [
+     [
+      [
+       9.300000190734863,
+       10.100000381469727,
+       1,
+       0
+      ],
+      [
+       6.435078144073486,
+       0,
+       0,
+       0
+      ],
+      [
+       9.300000190734863,
+       0,
+       0,
+       0
+      ],
+      [
+       -18.599998474121094,
+       0.7666666507720947,
+       8.800000190734863,
+       -2.799999952316284
+      ]
+     ],
+     [
+      [
+       10,
+       -3.9000000953674316,
+       1,
+       18
+      ],
+      [
+       6.435078144073486,
+       0,
+       0,
+       0
+      ],
+      [
+       10,
+       1.2000000476837158,
+       1,
+       18
+      ],
+      [
+       -18.599998474121094,
+       0.7666666507720947,
+       8.800000190734863,
+       -2.799999952316284
+      ]
+     ]
+    ],
+    "postVariables": [
+     [
+      10,
+      -3.9000000953674316,
+      1,
+      18
+     ],
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      1.2000000476837158,
+      1,
+      18
+     ],
+     [
+      -18.599998474121094,
+      0.7666666507720947,
+      8.800000190734863,
+      -2.799999952316284
+     ]
+    ],
+    "postConstants": [
+     [
+      15.792208671569824,
+      40.621829986572266,
+      -37.02283477783203,
+      -16.250154495239258
+     ],
+     [
+      -11.035078048706055,
+      20.667131423950195,
+      -16.71416473388672,
+      -38.09159851074219
+     ],
+     [
+      15.792208671569824,
+      20.667131423950195,
+      -37.02283477783203,
+      -16.250154495239258
+     ],
+     [
+      21.024839401245117,
+      3.5999133586883545,
+      26.462175369262695,
+      12.975279808044434
+     ]
+    ]
+   },
+   "resumeAfterRound1": {
+    "variables": [
+     [
+      9.300000190734863,
+      10.100000381469727,
+      1,
+      0
+     ],
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ],
+     [
+      9.300000190734863,
+      0,
+      0,
+      0
+     ],
+     [
+      -18.599998474121094,
+      0.7666666507720947,
+      8.800000190734863,
+      -2.799999952316284
+     ]
+    ],
+    "equalsUninterrupted": true
+   },
+   "reproduction": {
+    "parentIndices": [
+     0,
+     2
+    ],
+    "parentPostVariables": [
+     [
+      10,
+      -3.9000000953674316,
+      1,
+      18
+     ],
+     [
+      10,
+      1.2000000476837158,
+      1,
+      18
+     ]
+    ],
+    "childKey": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a|tai-engine-v3|cyrb128-xoshiro128ss-v1|tai-reproduction-v1|3677956dd6408d06ea82eed0b8c8038c640c1ec14561fc35ded050735353f384|entry/eef03ad86164f5e46d6a4eb29b854de8df1afa0b603f65f896cc4cc0269e7527|parents/o3-c1.0|practice-main/2/reproduction/pair/0/child/0",
+    "child": "[[[4,3,9,99],[0,2,82,91],[6,3,5,39],[7,3,13,76],[5,3,31,60],[5,0,54,61],[1,1,43,32],[3,1,49,107],[2,3,37,24],[4,0,101,0],[7,0,1,107],[3,1,51,55],[5,0,32,0],[0,2,90,82],[0,3,40,25],[2,2,13,81],[1,0,54,99],[3,0,8,34],[3,1,51,55],[3,1,61,24],[6,2,24,92],[5,1,55,1],[6,3,88,28],[5,0,3,65]],[15.792208671569824,40.621829986572266,-37.02283477783203,-16.250154495239258],[9.300000190734863,10.100000381469727,0,1],[1,1,1,1,0,1,3,1,3,1,1,2,1,0,1,1,2,1,1,1,1,0,1,0,1,1,1,1,0,0,1,1],[1,1,2,2,0,3,0,2,1,2,1,0,0,0,3,1,1,1,1,1,1,2,1,1,1,0,1,1,0,0,1,0],[2,1,1,2,1,2,1,1,1,1,2,2,2,0,1,1,0,0,1,1,1,2,1,1,0,1,0,0,1,1,0,1],[1,1,2,1,2,0,1,0,0,1,0,1,2,1,1,1,1,4,1,1,0,0,1,1,1,0,1,1,1,1,1,2]]",
+    "childFromBirthParentsDiffers": true
+   },
+   "descendantFingerprint": "ad9f333bc0dfaf0c64f7b0b88a7248bd5b3d85f971e224237d84272ec5c504ec",
+   "qualifier": {
+    "identity": "practice-qualifier/2",
+    "resultHash": "5172378c6453b58481ea81b8286308010a4f5e01db13574787a0d786610f7d54",
+    "entryVariables": [
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ],
+     [
+      -18.599998474121094,
+      0.7666666507720947,
+      8.800000190734863,
+      -2.799999952316284
+     ],
+     [
+      10,
+      -3.9000000953674316,
+      1,
+      18
+     ],
+     [
+      -18.599998474121094,
+      0,
+      8.800000190734863,
+      0
+     ]
+    ],
+    "postVariables": [
+     [
+      6.435078144073486,
+      0,
+      0,
+      0
+     ],
+     [
+      -18.599998474121094,
+      0.7666666507720947,
+      8.800000190734863,
+      -2.799999952316284
+     ],
+     [
+      9.300000190734863,
+      10.100000381469727,
+      0,
+      1
+     ],
+     [
+      -18.599998474121094,
+      0.29807692766189575,
+      8.800000190734863,
+      -5.699999809265137
+     ]
+    ]
+   },
+   "nextRefs": [
+    {
+     "kind": "original",
+     "index": 3
+    },
+    {
+     "kind": "child",
+     "practiceNumber": 1,
+     "pairIndex": 0
+    },
+    {
+     "kind": "child",
+     "practiceNumber": 2,
+     "pairIndex": 0
+    },
+    {
+     "kind": "original",
+     "index": 2
+    }
+   ],
+   "nextVariables": [
+    [
+     10,
+     -3.9000000953674316,
+     1,
+     18
+    ],
+    [
+     10,
+     1.2000000476837158,
+     1,
+     18
+    ],
+    [
+     9.300000190734863,
+     10.100000381469727,
+     0,
+     1
+    ],
+    [
+     6.435078144073486,
+     0,
+     0,
+     0
+    ]
+   ],
+   "nextPopulationFingerprint": "ace83a2b66d07ca7035e4921d212aa8d64ec612a66c357e29bedd176cba3c567"
+  }
+ ],
+ "championship": {
+  "identity": "championship/1",
+  "entryVariables": [
+   [
+    10,
+    -3.9000000953674316,
+    1,
+    18
+   ],
+   [
+    10,
+    1.2000000476837158,
+    1,
+    18
+   ],
+   [
+    9.300000190734863,
+    10.100000381469727,
+    0,
+    1
+   ],
+   [
+    6.435078144073486,
+    0,
+    0,
+    0
+   ]
+  ],
+  "variablesAfterRound": [
+   [
+    [
+     5,
+     10,
+     1,
+     8
+    ],
+    [
+     5,
+     1,
+     1,
+     8
+    ],
+    [
+     5,
+     10,
+     1,
+     0
+    ],
+    [
+     10.435077667236328,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     5,
+     10,
+     1,
+     8
+    ],
+    [
+     5,
+     1,
+     1,
+     8
+    ],
+    [
+     5,
+     10,
+     1,
+     0
+    ],
+    [
+     10.435077667236328,
+     1,
+     1,
+     0
+    ]
+   ]
+  ],
+  "resultHash": "4e1fd5a4bb4f85a675b6c770a030fa812ed93411793b5751714bf11a144bfc3b",
+  "winnerIndex": 2,
+  "winnerRef": {
+   "kind": "child",
+   "practiceNumber": 2,
+   "pairIndex": 0
+  },
+  "championVariables": [
+   5,
+   10,
+   1,
+   0
+  ],
+  "championCanonical": "[[[4,3,9,99],[0,2,82,91],[6,3,5,39],[7,3,13,76],[5,3,31,60],[5,0,54,61],[1,1,43,32],[3,1,49,107],[2,3,37,24],[4,0,101,0],[7,0,1,107],[3,1,51,55],[5,0,32,0],[0,2,90,82],[0,3,40,25],[2,2,13,81],[1,0,54,99],[3,0,8,34],[3,1,51,55],[3,1,61,24],[6,2,24,92],[5,1,55,1],[6,3,88,28],[5,0,3,65]],[15.792208671569824,40.621829986572266,-37.02283477783203,-16.250154495239258],[5,10,1,0],[1,1,1,1,0,1,3,1,3,1,1,2,1,0,1,1,2,1,1,1,1,0,1,0,1,1,1,1,0,0,1,1],[1,1,2,2,0,3,0,2,1,2,1,0,0,0,3,1,1,1,1,1,1,2,1,1,1,0,1,1,0,0,1,0],[2,1,1,2,1,2,1,1,1,1,2,2,2,0,1,1,0,0,1,1,1,2,1,1,0,1,0,0,1,1,0,1],[1,1,2,1,2,0,1,0,0,1,0,1,2,1,1,1,1,4,1,1,0,0,1,1,1,0,1,1,1,1,1,2]]",
+  "championFingerprint": "00a73cce93c1849fe1bead047af10725da5743a4161c0d29037c1e7b9f43ac9e",
+  "resumedFingerprint": "00a73cce93c1849fe1bead047af10725da5743a4161c0d29037c1e7b9f43ac9e",
+  "preChampionshipWinnerVariables": [
+   9.300000190734863,
+   10.100000381469727,
+   0,
+   1
+  ]
+ },
+ "exhibition": {
+  "balls": [
+   "exhibition-5",
+   "exhibition-6"
+  ],
+  "predictions": [
+   0.6000000238418579,
+   4.5
+  ],
+  "onlyBPrediction": 4.5,
+  "reversedPredictions": [
+   4.5,
+   0.6000000238418579
+  ],
+  "resultHash": "35d26c471b955a48cff6fe575bf96affa846f403e811c1524220472bba5f0f36",
+  "directFromFrozen": [
+   {
+    "shot": 0.6000000238418579,
+    "discardedVariables": [
+     0.30000001192092896,
+     1.100000023841858,
+     0,
+     1
+    ]
+   },
+   {
+    "shot": 4.5,
+    "discardedVariables": [
+     6,
+     11,
+     1,
+     0
+    ]
+   }
+  ],
+  "championUnchanged": true
+ }
+}

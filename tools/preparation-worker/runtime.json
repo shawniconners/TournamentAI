@@ -1,0 +1,12 @@
+{
+  "format": "tournamentai-preparation-runtime-v1",
+  "nodeVersion": "26.13.1",
+  "platform": "win32",
+  "architecture": "x64",
+  "nodeSha256": "f5109dc868ec38703ad8f305e0aceece717cb60d4889873f434017af4e96cccb",
+  "download": "https://nodejs.org/dist/v26.13.1/win-x64/node.exe",
+  "checksums": "https://nodejs.org/dist/v26.13.1/SHASUMS256.txt",
+  "dependencies": { "papaparse": "5.7.0", "zod": "3.25.76" },
+  "buildDependencies": { "typescript": "5.8.3", "rolldown": "1.2.1" },
+  "contract": "predictive-preparation-v2"
+}

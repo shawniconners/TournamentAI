@@ -1,0 +1,14 @@
+[package]
+name = "tournamentai-science-desktop-client"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+
+[dependencies]
+tournamentai-science-host = { path = "../science-host" }
+tournamentai-gen0-v2 = { path = "../gen0-v2" }
+tournamentai-micro-league-v2 = { path = "../micro-league-v2" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tokio = { version = "1", features = ["rt", "net", "time", "sync", "io-util", "macros"] }

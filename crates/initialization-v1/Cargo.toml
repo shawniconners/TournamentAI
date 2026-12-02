@@ -1,0 +1,16 @@
+[package]
+name = "tournamentai-initialization-v1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Isolated reference-exact multi-scale-v1 Practice initialization"
+
+[dependencies]
+tournamentai-felt-v1 = { path = "../felt-v1" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ryu-js = "=1.0.3"
+
+[dev-dependencies]
+tournamentai-random-v1 = { path = "../random-v1" }

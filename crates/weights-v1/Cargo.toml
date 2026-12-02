@@ -1,0 +1,14 @@
+[package]
+name = "tournamentai-weights-v1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Isolated reference-exact integer weight and Hamilton operations"
+
+[dependencies]
+tournamentai-random-v1 = { path = "../random-v1" }
+ryu-js = "=1.0.3"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

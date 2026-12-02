@@ -1,0 +1,12 @@
+[package]
+name = "tournamentai-felt-v1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Pure Felt v1 numerical kernel, isolated from the TournamentAI process host"
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

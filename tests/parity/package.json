@@ -1,0 +1,21 @@
+{
+  "name": "tournamentai-reference-parity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/run.mjs test",
+    "generate": "node scripts/run.mjs generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.16.5",
+    "@types/papaparse": "5.5.2",
+    "papaparse": "5.7.0",
+    "typescript": "5.8.3",
+    "vite": "8.1.5",
+    "vitest": "4.1.11",
+    "zod": "3.25.76"
+  },
+  "overrides": { "rolldown": "1.2.1" }
+}

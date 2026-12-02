@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "resolveJsonModule": true,
+    "esModuleInterop": true, "types": ["node"], "baseUrl": ".",
+    "paths": { "zod": ["node_modules/zod"], "papaparse": ["node_modules/@types/papaparse"], "vitest": ["node_modules/vitest"] }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "setup.ts", "vitest.config.ts"]
+}

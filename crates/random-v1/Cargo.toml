@@ -1,0 +1,12 @@
+[package]
+name = "tournamentai-random-v1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Isolated exact cyrb128-xoshiro128ss-v1 randomness contract"
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

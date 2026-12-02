@@ -1,0 +1,31 @@
+[package]
+name = "tournament-ai"
+version = "0.2.2-dev.1"
+description = "TournamentAI runtime launcher and Desktop Monitor"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+default-run = "tournament-ai"
+
+[workspace]
+resolver = "2"
+
+[lib]
+name = "tournament_ai_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tournamentai-science-host = { path = "../crates/science-host" }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+tournamentai-science-desktop-client = { path = "../crates/science-desktop-client" }
+tournamentai-application-api = { path = "../crates/application-api" }
+tokio = { version = "1", features = ["rt", "time", "net"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_System_Registry", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_Security"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

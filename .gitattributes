@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png -text
+*.ico -text
+/reference/** -text
+/tests/reference-fixtures/** -text
+/crates/**/tests/data/** -text
+/tests/parity/** -text
+/licenses/** -text

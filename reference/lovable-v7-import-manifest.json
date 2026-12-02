@@ -1,0 +1,370 @@
+{
+  "archiveSha256": "88128c4f5cf40c1ea82f6421fb6757a6851702726bb8948b80583992075af593",
+  "verifiedSourceCommit": null,
+  "commitVerification": "Original export is hash-verified; its claimed upstream commit was not authenticated.",
+  "sourceBytesUnmodified": true,
+  "included": [
+    {
+      "path": "docs/micro-league-v2.md",
+      "bytes": 8249,
+      "sha256": "88696d7f0eb9a29f643c3a7f7a439e43665dbd6efb624f25cefc41bd018f8df8"
+    },
+    {
+      "path": "docs/runner-contract-v7.md",
+      "bytes": 4574,
+      "sha256": "3c77e9c9d0fe72a51dd6ff7a0e86e54408eef686cfd02c09f834910e575d2dab"
+    },
+    {
+      "path": "src/lib/ballhopper/analysis.ts",
+      "bytes": 4593,
+      "sha256": "11f3c3aa85da615be7e0ae5ff5be0c3631195a73327c7d1dd747f545e5641602"
+    },
+    {
+      "path": "src/lib/ballhopper/dataplan.ts",
+      "bytes": 24102,
+      "sha256": "681026b51b7be274f3e394ac08fc909e88523236fe7388ffe24b741d01b1b455"
+    },
+    {
+      "path": "src/lib/ballhopper/engine.ts",
+      "bytes": 11257,
+      "sha256": "ac9969a35c403b5a0e879c9363d4301c7958dc71f0c5f337811ddf1d5a6fc210"
+    },
+    {
+      "path": "src/lib/ballhopper/investigation.ts",
+      "bytes": 7087,
+      "sha256": "9ac22122c5989b3d1a0071315e2f9a6bab3921a34711aef45654409d38994e50"
+    },
+    {
+      "path": "src/lib/ballhopper/lineage.ts",
+      "bytes": 5559,
+      "sha256": "c5dac0dbcb1149a977c0d499e380ab7a025d6f03d551fe6410775eb2d334bb5b"
+    },
+    {
+      "path": "src/lib/ballhopper/parse.ts",
+      "bytes": 4507,
+      "sha256": "3f4b6348e3bdd4a3ec0d9a66ef7f22926ec6793b897e244de74654e1950c83f1"
+    },
+    {
+      "path": "src/lib/ballhopper/practice-profile.ts",
+      "bytes": 6244,
+      "sha256": "9c67eb8c8c203a3036b9dc739b65993f52cbd479663ef3d9fabb583309a6cdfd"
+    },
+    {
+      "path": "src/lib/ballhopper/profile.ts",
+      "bytes": 3560,
+      "sha256": "3d133385b230283ae1f93eea6f181984601f0b909642b5500ffc79fc123fa620"
+    },
+    {
+      "path": "src/lib/ballhopper/recipe.ts",
+      "bytes": 5201,
+      "sha256": "0e780804ead856c27223f158895099404cd9a82c8c0ee21b71232c874369d862"
+    },
+    {
+      "path": "src/lib/ballhopper/scientific-integrity.ts",
+      "bytes": 3173,
+      "sha256": "a48f52da092f4d81983ecb97f480d257dcc15e4f7710ca2acd9c0c39f6ab528a"
+    },
+    {
+      "path": "src/lib/ballhopper/stages.ts",
+      "bytes": 1051,
+      "sha256": "1c1ffe9ffccf9a07c6fcad25e51d5fe71c8b0aa2caa8d71d759ca3dba5d8b73c"
+    },
+    {
+      "path": "src/lib/ballhopper/types.ts",
+      "bytes": 3875,
+      "sha256": "8ac3ffaa9fc429b127e1aa18365c0d8d2a0c4d5de6aec2e95eac9a11c18cd775"
+    },
+    {
+      "path": "src/lib/ballhopper/values.ts",
+      "bytes": 1451,
+      "sha256": "d04feca71ff4d3df0a05a6dd7e989c7eb1d5cf4dd5bf7fadb02faf15bbc534b6"
+    },
+    {
+      "path": "src/lib/engine/initialization.ts",
+      "bytes": 9036,
+      "sha256": "a1a7ae2cd84d3b2e34e6cae1167bf7e56ea4250f2562d0f37724cb03f3438b75"
+    },
+    {
+      "path": "src/lib/engine/player.ts",
+      "bytes": 5815,
+      "sha256": "877466396d32818128b8ec9fd70d6628673f3779c5c4e346daf01f5c926ecac0"
+    },
+    {
+      "path": "src/lib/engine/population.ts",
+      "bytes": 3637,
+      "sha256": "403eccb39a2bae2508169c0e3ca0ddc73e28eaf79cfd3dc3f66b2e3c572792fc"
+    },
+    {
+      "path": "src/lib/engine/random.ts",
+      "bytes": 3326,
+      "sha256": "87dd9e54f886900d4d517f0f98e43ba97209beb2060d34ca2c5d3f5505659457"
+    },
+    {
+      "path": "src/lib/engine/reproduction.ts",
+      "bytes": 7846,
+      "sha256": "9bbf33caa46913e5ede5aa098b6e29a46bbe169de92e44cd7b6ade176174fe3d"
+    },
+    {
+      "path": "src/lib/engine/version.ts",
+      "bytes": 4261,
+      "sha256": "b1b58941b0103546737b9808ab444672d3d8dbace2fc4cf257617984a6005ec9"
+    },
+    {
+      "path": "src/lib/engine/weights.ts",
+      "bytes": 3750,
+      "sha256": "7123ffda03265586c79bf6c434843cc6f35fb136650252e3ec6e76f39c94f7f5"
+    },
+    {
+      "path": "src/lib/exhibition/evaluator.ts",
+      "bytes": 10021,
+      "sha256": "a08fb14ea4452a34d1e208f14eaef6a668ad07efa14204c404353aa5d5a78fc8"
+    },
+    {
+      "path": "src/lib/lab/league-workflow.ts",
+      "bytes": 11456,
+      "sha256": "89b341860f01ed62d4ab534b22233e091fcc99f5673f7edd6be31270771be2c9"
+    },
+    {
+      "path": "src/lib/lab/micro-preparation.ts",
+      "bytes": 2781,
+      "sha256": "56384383a5ce599c06a4e6093b6cc21d0588a84adb6b16b05a365cb4f705a1db"
+    },
+    {
+      "path": "src/lib/lab/stage-file-workflow.ts",
+      "bytes": 3023,
+      "sha256": "6736aa29bcb9d3ca1fa46d122aaa2fc01e193f4145e0d65a7fb3ced1a83b2158"
+    },
+    {
+      "path": "src/lib/lab/stage-files.ts",
+      "bytes": 4080,
+      "sha256": "3faa217d353a4af47869ad34d70a89e045988514d40d4e50658eeb2836e23c6a"
+    },
+    {
+      "path": "src/lib/lab/types.ts",
+      "bytes": 4810,
+      "sha256": "0c569cc1931d78c087c80961b73ec8d1730bc603ddf95433866844985fde78d6"
+    },
+    {
+      "path": "src/lib/lab/workflow.ts",
+      "bytes": 30130,
+      "sha256": "9a021c6b3c4f071fce8b3d4118ef7c340b9200c4b277d6f9584dedd47469e09a"
+    },
+    {
+      "path": "src/lib/micro-league/config.ts",
+      "bytes": 1943,
+      "sha256": "2d5bdaa02e280a1719d2c8f33fb470664d3fd1efa543fc90621032f490ff47e6"
+    },
+    {
+      "path": "src/lib/micro-league/diagnostics.ts",
+      "bytes": 6725,
+      "sha256": "2778dfab3c04f833ebbcca7fbdca104a7842cf8e99d0b22705ee7adb2deff73d"
+    },
+    {
+      "path": "src/lib/micro-league/engine.ts",
+      "bytes": 5947,
+      "sha256": "25b7eb3101814799b67be2802cac6d50767ef1dde9dfc3b820e95842435bee6b"
+    },
+    {
+      "path": "src/lib/micro-league/exhibition.ts",
+      "bytes": 5581,
+      "sha256": "e6ab1c51d134da0b08defba78dc59d03d73a809d7cfbf7a092d32a240f3d3bcf"
+    },
+    {
+      "path": "src/lib/racket/felt.ts",
+      "bytes": 7098,
+      "sha256": "599133f1d047d7e245c51ce4fb5d4f98d34c434ac0569e418d318bef42f6f614"
+    },
+    {
+      "path": "src/lib/tournament/chain.ts",
+      "bytes": 19678,
+      "sha256": "047f6eea6b00dc7efea5227d7d181d74d00485bc55056197a24c969440783644"
+    },
+    {
+      "path": "src/lib/tournament/championship.ts",
+      "bytes": 5138,
+      "sha256": "84d563743dec3e61ec07c4c2dc7440cdbc0fd951d5f499120b73dac7b7d3bd69"
+    },
+    {
+      "path": "src/lib/tournament/live-session.ts",
+      "bytes": 22553,
+      "sha256": "f003d7d74f9c3c8cd74eb9012d36d6c7ed29692fa1bacdcf5ec20c0fdf4afe12"
+    },
+    {
+      "path": "src/lib/tournament/placement.ts",
+      "bytes": 13427,
+      "sha256": "f25c128cdab493f77b7538c4f3917ddfbf286d01bde81ce8ec0f5cf0f233f72d"
+    },
+    {
+      "path": "src/lib/tournament/practice-diagnostics.ts",
+      "bytes": 5892,
+      "sha256": "5a970936f6e2b6c1ed28185a89f5a056dbdb42b55cd4a6c8ad53e2ad5f239684"
+    },
+    {
+      "path": "src/lib/tournament/session.ts",
+      "bytes": 6586,
+      "sha256": "0a63c361b9eb4b69b94bd72a792e5379479fd7a1aa0bafa13e071d066c68fb0c"
+    },
+    {
+      "path": "src/lib/tournament/tennis.ts",
+      "bytes": 15063,
+      "sha256": "b4cb5b7d6d55210e21ba5ff226b593fef956a47e7aeb3b1c55b5e527404b6840"
+    },
+    {
+      "path": "src/lib/tournament/types.ts",
+      "bytes": 7633,
+      "sha256": "a53e8f73dd4b00b88bb11f2057ad35ef43270e32820b76e3defcc095e3aa7990"
+    },
+    {
+      "path": "src/lib/tournament/validation.ts",
+      "bytes": 14726,
+      "sha256": "39eb4d0c93b15574d3be34d6da18d36dc937626c9b23eaf2023346f582d2e53c"
+    },
+    {
+      "path": "src/lib/universe/spec.ts",
+      "bytes": 3581,
+      "sha256": "3f84f6ed8f8602eade53aaa27ccf51bd9c2218a487726154c09dc32a7f89d769"
+    },
+    {
+      "path": "src/test/engine-v2-state.test.ts",
+      "bytes": 3970,
+      "sha256": "bffee734f9470ec03c1567c5cf1820c3eecce273ae367d51e3b83e009d912595"
+    },
+    {
+      "path": "src/test/engine-v3-game-deadlock.test.ts",
+      "bytes": 10082,
+      "sha256": "c66e09cae4b91d587cbc7b8dc9558c3a2b8ce406f95453d58330448c9fd2199a"
+    },
+    {
+      "path": "src/test/engine-v4-initialization.test.ts",
+      "bytes": 8510,
+      "sha256": "67099889f019a5f77cd40c37c44afcdbb330fbaa5d79a0d5754a02b379b1d771"
+    },
+    {
+      "path": "src/test/engine-v5-point-selection.test.ts",
+      "bytes": 6799,
+      "sha256": "338f3a9e285d0f3720caf6c9bdf6efa9e4dcd9dcbacd2dad10779ca14ae0a3df"
+    },
+    {
+      "path": "src/test/engine-v6-tiebreak-coin.test.ts",
+      "bytes": 5961,
+      "sha256": "997e96a0923e3e0feda4f41ad7d40a2bb9add007595c7f9a9c28a713dbb146a4"
+    },
+    {
+      "path": "src/test/engine-v7-scoring.test.ts",
+      "bytes": 6346,
+      "sha256": "ccf99a1579da1244fe997d0566f2c6d257046b9fb738f065b90df5c7fefa91ff"
+    },
+    {
+      "path": "src/test/engine.test.ts",
+      "bytes": 18235,
+      "sha256": "125edc801d02344737f26aab52855ed5502f34c8ee53998ddd4f1d4ae38943f2"
+    },
+    {
+      "path": "src/test/fixtures/runner-v1-golden.json",
+      "bytes": 65289,
+      "sha256": "5b332a2c99afcbed3a93ae3ea2c602b0392b8c5679a752fd82169bd74655193b"
+    },
+    {
+      "path": "src/test/fixtures/runner-v2-golden.json",
+      "bytes": 31755,
+      "sha256": "027287e78002d7e3f0126b4a0c5381766de2b2c6241410eca5ef3445b025ec69"
+    },
+    {
+      "path": "src/test/fixtures/runner-v3-golden.json",
+      "bytes": 53852,
+      "sha256": "ccec9d3e1a3250b714bdd81f28e23d07e68b52f2b121d666769803f46116c0f0"
+    },
+    {
+      "path": "src/test/fixtures/runner-v4-golden.json",
+      "bytes": 11318,
+      "sha256": "2f95173744b20e3006dc4d5d9d96647ee955a349d9e56955e27654857fad26cb"
+    },
+    {
+      "path": "src/test/fixtures/runner-v5-golden.json",
+      "bytes": 167965,
+      "sha256": "99697b2941db134f14b2a63b45a8dd73c56d32d77b49cda9188634912fed3fc8"
+    },
+    {
+      "path": "src/test/fixtures/runner-v6-golden.json",
+      "bytes": 176983,
+      "sha256": "06e4c84492148fef6d9a0c185c36eb8473164cce66ac19edefa8eb47231f9df6"
+    },
+    {
+      "path": "src/test/fixtures/runner-v7-golden.json",
+      "bytes": 160073,
+      "sha256": "e05678dca552f986a845947e4d89a1abf54604bdcfc786d0f4a5bf08b88abf9d"
+    },
+    {
+      "path": "src/test/fixtures/test-league-5-final-chain.json",
+      "bytes": 98838,
+      "sha256": "7881b60d604abb71c16d9efa0fd3139961f2f15ebf72701a19d98dac9cd2e404"
+    },
+    {
+      "path": "src/test/micro-diagnostics.test.ts",
+      "bytes": 6507,
+      "sha256": "517afd3781c88110e8d98faab876e58a061f5d5ed363c77844e13639cd97b8f4"
+    },
+    {
+      "path": "src/test/micro-league.test.ts",
+      "bytes": 12601,
+      "sha256": "ca5b7c0f0c837fdd02c05a832d9bdd27a574d8fae9802d5cd4bf6544aa3c45a4"
+    },
+    {
+      "path": "src/test/population.test.ts",
+      "bytes": 4948,
+      "sha256": "59ad061a056de85463eb24d1e881c1c08b36bced859e7a2ea482faf6f2facfa3"
+    },
+    {
+      "path": "src/test/practice-session-sim.ts",
+      "bytes": 7734,
+      "sha256": "88894f1faed51ad76aacf60bc44ea6320a9a3f379ea676502639a15509ecd8b2"
+    },
+    {
+      "path": "src/test/reproduction-v1.test.ts",
+      "bytes": 4107,
+      "sha256": "9041066eedadf1895a6e55d7454809d4fc4506e97acd9c72ae270175a5b07fc0"
+    },
+    {
+      "path": "src/test/runner-v4-golden.ts",
+      "bytes": 3291,
+      "sha256": "fc3bf937721a64547a422b37b27e969beeda77a00fc46318298e55c83e0bdf1a"
+    },
+    {
+      "path": "src/test/runner-v5-golden.ts",
+      "bytes": 4382,
+      "sha256": "12e311c6713eb80a941e27285cb506ce82f6a3014de4d3c0f279639c3b1abc12"
+    },
+    {
+      "path": "src/test/runner-v7-golden.test.ts",
+      "bytes": 1140,
+      "sha256": "b66aedc4bf78dbba8782922a8482c6b3ea36fcaeb97cae239847210110112e23"
+    },
+    {
+      "path": "src/test/runner-v7-golden.ts",
+      "bytes": 5451,
+      "sha256": "d2b34f20c55e01b423a019f3798c74dff97f3445ab1337845d527c52bba45431"
+    },
+    {
+      "path": "src/test/tournament-deadlock.test.ts",
+      "bytes": 10490,
+      "sha256": "a0f5f8cf2b2fb53ca3c23a0bf1db5647ed5ae0e7b3c9eb3c5d68f70e6fe8181a"
+    },
+    {
+      "path": "src/test/tournament.test.ts",
+      "bytes": 12338,
+      "sha256": "7438454336f5801c4b0eff1addcbb788239de785e98847ea6510325940e6cbb2"
+    },
+    {
+      "path": "src/test/v2-history.ts",
+      "bytes": 6033,
+      "sha256": "1537fd9b97672ea1fc549be4d31692d71990290bc6fea84ec373d488b9799d5a"
+    },
+    {
+      "path": "src/test/v4-league.ts",
+      "bytes": 1245,
+      "sha256": "69c89991dea79aab157adf710377262d57f8398a368eae15f7577354026b15f6"
+    }
+  ],
+  "scope": "Unmodified scientific reference subset of the owner-provided original TournamentAI export, licensed under MIT by owner authorization. The claimed upstream commit remains unauthenticated.",
+  "expectedSourceCommit": "051166e426a6bbad89fe85367f192d4197d007a0"
+}

@@ -1,0 +1,20 @@
+[package]
+name = "tournamentai-micro-league-v2"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Shawn Conners"]
+description = "Isolated bounded Micro League v2 scientific engine"
+
+[dependencies]
+tournamentai-gen0-v2 = { path = "../gen0-v2" }
+tournamentai-initialization-v1 = { path = "../initialization-v1" }
+tournamentai-reproduction-v2 = { path = "../reproduction-v2" }
+tournamentai-tennis-v8 = { path = "../tennis-v8" }
+tournamentai-tennis-v9 = { path = "../tennis-v9" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ryu-js = "=1.0.3"
+
+[dev-dependencies]
+tournamentai-random-v1 = { path = "../random-v1" }
