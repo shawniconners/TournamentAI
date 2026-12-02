@@ -67,7 +67,7 @@ TournamentAI is free and open source. No TournamentAI account is required.
 
 The initial release targets Windows, with Desktop Codex as the first supported AI client. Desktop Codex must be installed and authenticated separately.
 
-1. Download and install TournamentAI.
+1. [Download TournamentAI 0.2.2-dev.2 for Windows x64](https://github.com/shawniconners/TournamentAI/releases/download/v0.2.2-dev.2/TournamentAI-0.2.2-dev.2-windows-x64-setup.exe) and install it.
 2. Establish your computational preferences and permissions in the Desktop Monitor.
 3. Follow the Monitor's instructions to connect Desktop Codex.
 4. Start a conversation about something you would like to investigate.
