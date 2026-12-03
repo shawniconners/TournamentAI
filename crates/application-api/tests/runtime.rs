@@ -1,4 +1,7 @@
 #![cfg(windows)]
+// Legacy synthetic bulk-admission fixtures. The normal v2 product workflow is
+// verified by tools/phase8b/workflow.mjs without a local-import endpoint.
+#![cfg(feature="verification-fixtures")]
 use serde_json::{json, Value};
 use std::{
     path::{Path, PathBuf},
