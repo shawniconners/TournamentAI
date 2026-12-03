@@ -164,6 +164,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "tournamentai-execution-control"
+version = "0.1.0"
+
+[[package]]
 name = "tournamentai-felt-v1"
 version = "0.1.0"
 
@@ -174,6 +178,7 @@ dependencies = [
  "ryu-js",
  "serde_json",
  "sha2",
+ "tournamentai-execution-control",
  "tournamentai-felt-v1",
  "tournamentai-initialization-v1",
  "tournamentai-random-v1",
@@ -197,6 +202,7 @@ dependencies = [
  "ryu-js",
  "serde",
  "serde_json",
+ "tournamentai-execution-control",
  "tournamentai-gen0-v2",
  "tournamentai-initialization-v1",
  "tournamentai-random-v1",
@@ -213,6 +219,7 @@ version = "0.1.0"
 name = "tournamentai-reproduction-v2"
 version = "0.1.0"
 dependencies = [
+ "tournamentai-execution-control",
  "tournamentai-felt-v1",
  "tournamentai-gen0-v2",
  "tournamentai-initialization-v1",
@@ -234,6 +241,7 @@ dependencies = [
 name = "tournamentai-tennis-v9"
 version = "0.1.0"
 dependencies = [
+ "tournamentai-execution-control",
  "tournamentai-felt-v1",
  "tournamentai-tennis-v8",
 ]
@@ -243,6 +251,7 @@ name = "tournamentai-weights-v1"
 version = "0.1.0"
 dependencies = [
  "ryu-js",
+ "tournamentai-execution-control",
  "tournamentai-random-v1",
 ]
 

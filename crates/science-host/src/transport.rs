@@ -1,7 +1,8 @@
+#[cfg(feature = "verification-fixtures")]
+use crate::package::MAX_PACKAGE;
 use crate::{
     core::{Host, Phase, Shared},
-    digest, nonce,
-    package::{self, MAX_PACKAGE},
+    digest, nonce, package,
     protocol::{self, BulkHeader, Offer, Request},
     windows::Endpoint,
 };
@@ -94,7 +95,7 @@ pub async fn upload(offer: &Offer, body: &[u8]) -> io::Result<Value> {
         protocol::write(
             &mut s,
             &BulkHeader {
-                protocol: 1,
+                protocol: protocol::VERSION,
                 token: offer.token.clone(),
             },
         )
@@ -111,7 +112,7 @@ pub async fn download(offer: &Offer) -> io::Result<Vec<u8>> {
         protocol::write(
             &mut s,
             &BulkHeader {
-                protocol: 1,
+                protocol: protocol::VERSION,
                 token: offer.token.clone(),
             },
         )
@@ -134,7 +135,7 @@ async fn accept_bulk(pipe: &NamedPipeServer, cancel: &AtomicBool) -> io::Result<
 }
 async fn header(pipe: &mut NamedPipeServer, token: &str) -> io::Result<()> {
     let h: BulkHeader = protocol::read(pipe).await?;
-    if h.protocol != 1 || h.token != token {
+    if h.protocol != protocol::VERSION || h.token != token {
         return Err(io::Error::other("bulk_identity"));
     }
     Ok(())
@@ -157,6 +158,7 @@ fn offer(
         pipe,
     ))
 }
+#[cfg(feature = "verification-fixtures")]
 async fn preparation(host: Shared, mut pipe: NamedPipeServer, offer: Offer) {
     let cancel = host.state.lock().unwrap().cancel.clone();
     let transfer = async {
@@ -202,6 +204,7 @@ async fn preparation(host: Shared, mut pipe: NamedPipeServer, offer: Offer) {
 fn error(code: &str) -> Value {
     json!({"ok":false,"error":code})
 }
+#[cfg(feature = "verification-fixtures")]
 async fn batch_preparation(
     host: Shared,
     mut pipe: NamedPipeServer,
@@ -263,6 +266,7 @@ async fn batch_preparation(
     )
     .await;
 }
+#[cfg(feature = "verification-fixtures")]
 fn batch_prepare(
     host: &Shared,
     endpoint: &Endpoint,
@@ -378,6 +382,7 @@ fn action(r: Result<(), &'static str>) -> Value {
         Err(e) => error(e),
     }
 }
+#[cfg(feature = "verification-fixtures")]
 fn prepare(
     host: &Shared,
     endpoint: &Endpoint,
@@ -529,22 +534,6 @@ async fn dispatch(
                 Err(code) => error(code),
             }
         }
-        Request::PreparationOwner {
-            instance,
-            action,
-            arguments,
-        } => {
-            let h = host.clone();
-            match tokio::task::spawn_blocking(move || {
-                h.preparation_owner(&instance, &action, arguments)
-            })
-            .await
-            .unwrap_or(Err("preparation_owner_worker"))
-            {
-                Ok(v) => json!({"ok":true,"preparation":v}),
-                Err(e) => error(e),
-            }
-        }
         Request::OwnerShutdown { instance } => {
             if let Err(code) = host.owner_shutdown(&instance) {
                 return error(code);
@@ -566,16 +555,7 @@ async fn dispatch(
                 Err(code) => error(code),
             }
         }
-        Request::OwnerAuthority { instance, policy } => {
-            let h = host.clone();
-            match tokio::task::spawn_blocking(move || h.owner_authority(&instance, policy))
-                .await
-                .unwrap_or(Err("authority_worker_failed"))
-            {
-                Ok(value) => json!({"ok":true,"authority":value}),
-                Err(code) => error(code),
-            }
-        }
+
         archive @ (Request::RuntimeSessions { .. }
         | Request::ImplementationList { .. }
         | Request::ImplementationGet { .. }
@@ -587,14 +567,15 @@ async fn dispatch(
         | Request::ArchiveResult { .. }
         | Request::ArchiveChampion { .. }
         | Request::ArchiveOperation { .. }
-        | Request::ArchiveImportPrepare { .. }
-        | Request::ArchiveSubmitDataset { .. }
         | Request::ArchiveRun { .. }
         | Request::ArchiveCancelPaused { .. }
-        | Request::ArchiveLimit { .. }
         | Request::ArchiveVerify
         | Request::ArchiveBackup { .. }
         | Request::ArchiveRestore { .. }) => archive_api::dispatch(host, endpoint, archive).await,
+        #[cfg(feature = "verification-fixtures")]
+        archive @ (Request::ArchiveImportPrepare { .. } | Request::ArchiveSubmitDataset { .. }) => {
+            archive_api::dispatch(host, endpoint, archive).await
+        }
         Request::ApplicationCapabilities => {
             let h = host.clone();
             tokio::task::spawn_blocking(move || json!({"ok":true,"capabilities":h.capabilities()}))
@@ -608,6 +589,7 @@ async fn dispatch(
                 .await
                 .unwrap_or_else(|_| error("snapshot_failed"))
         }
+        #[cfg(feature = "verification-fixtures")]
         Request::ApplicationBatchPrepare {
             instance,
             batch,
@@ -622,6 +604,7 @@ async fn dispatch(
             sha256,
             Some((instance, workers)),
         ),
+        #[cfg(feature = "verification-fixtures")]
         Request::PrepareChecked {
             instance,
             expected_job,
@@ -665,6 +648,7 @@ async fn dispatch(
             Ok(v) => json!({"ok":true,"instance":host.instance,"batch":v}),
             Err(e) => error(e),
         },
+        #[cfg(feature = "verification-fixtures")]
         Request::ManagerConfigure { workers } => {
             let pending = host.batch_upload.lock().unwrap();
             if pending.is_some() {
@@ -673,6 +657,7 @@ async fn dispatch(
                 action(host.manager.configure(workers))
             }
         }
+        #[cfg(feature = "verification-fixtures")]
         Request::BatchPrepare {
             batch,
             length,
@@ -724,6 +709,7 @@ async fn dispatch(
                 .await
                 .unwrap_or_else(|_| error("status_failed"))
         }
+        #[cfg(feature = "verification-fixtures")]
         Request::Prepare {
             job,
             length,

@@ -7,6 +7,7 @@ authors = ["Shawn Conners"]
 description = "Isolated bounded Micro League v2 scientific engine"
 
 [dependencies]
+tournamentai-execution-control = { path = "../execution-control" }
 tournamentai-gen0-v2 = { path = "../gen0-v2" }
 tournamentai-initialization-v1 = { path = "../initialization-v1" }
 tournamentai-reproduction-v2 = { path = "../reproduction-v2" }

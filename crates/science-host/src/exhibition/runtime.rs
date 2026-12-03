@@ -14,7 +14,7 @@ fn decode<T: serde::de::DeserializeOwned>(v: &Value) -> Result<T> {
 impl Host {
     pub fn evaluation_research(
         self: &Arc<Self>,
-        access: &Access,
+        _access: &Access,
         tool: &str,
         args: &Value,
     ) -> Result<Value> {
@@ -32,16 +32,13 @@ impl Host {
         };
         if tool == "tournamentai_evaluation_inspect" {
             let q: Inspect = decode(args)?;
-            return reply(a.evaluation_inspect(&q, access.evaluation_results)?);
+            return reply(a.evaluation_inspect(&q)?);
         }
         if tool == "tournamentai_evaluation_check" {
             let q: Check = decode(args)?;
             let mut checked = a.evaluation_check(&q.spec)?;
             checked.as_object_mut().unwrap().remove("definition");
             return reply(checked);
-        }
-        if !access.operate {
-            return Err("observe_only");
         }
         let op = PublicOperation::new(
             args["operationId"].as_str().ok_or("operation_identity")?,

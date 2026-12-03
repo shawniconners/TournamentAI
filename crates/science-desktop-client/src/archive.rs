@@ -1,5 +1,6 @@
 //! Durable archive methods use the same authenticated native boundary.
 use super::*;
+#[cfg(feature = "verification-fixtures")]
 use serde_json::json;
 
 #[derive(serde::Deserialize)]
@@ -69,6 +70,7 @@ impl Client {
         })
         .await
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn import_stages(
         &self,
         path: &Path,
@@ -118,6 +120,7 @@ impl Client {
         }
         Ok(ack["import"].clone())
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn submit_dataset(
         &self,
         path: &Path,
@@ -146,13 +149,7 @@ impl Client {
             .identity
             .instance)
     }
-    pub async fn archive_limit(&self, bytes: u64) -> Result<Value> {
-        self.archive_json(Request::ArchiveLimit {
-            instance: self.archive_instance().await?,
-            bytes,
-        })
-        .await
-    }
+
     async fn archive_long(&self, request: Request) -> Result<Value> {
         let _guard = self.actions.lock().await;
         self.check_workspace().await?;

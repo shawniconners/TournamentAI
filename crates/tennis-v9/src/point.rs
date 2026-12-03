@@ -51,6 +51,9 @@ where
     // Fewer than 2^32 distinct predictions can be accepted; u64 cannot overflow.
     let mut shots = 0u64;
     loop {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         shots += 1;
         let k = side.index();
         let result = runner(&rackets[k], shape, &visible, previous, &vars[k]);
@@ -95,5 +98,50 @@ where
         previous = shot;
         previous_error = error;
         side = side.other();
+    }
+}
+
+#[cfg(test)]
+mod cancellation_tests {
+    use super::*;
+    #[test]
+    fn cancellation_mid_rally_is_an_operational_error_not_a_point() {
+        use std::sync::{
+            atomic::{AtomicBool, Ordering},
+            Arc,
+        };
+        let cancel = Arc::new(AtomicBool::new(false));
+        let flag = cancel.clone();
+        let empty = Racket {
+            instructions: vec![],
+            constants: vec![],
+            variables: vec![0.],
+        };
+        let mut rackets = [empty.clone(), empty];
+        let mut shots = 0;
+        let result = tournamentai_execution_control::scoped(cancel, || {
+            play_point_with(
+                &mut rackets,
+                Shape {
+                    code_lines: 1,
+                    constants: 1,
+                    variables: 1,
+                },
+                &[0.; 100],
+                Side::Zero,
+                &mut |_, _, _, _, _| {
+                    shots += 1;
+                    if shots == 3 {
+                        flag.store(true, Ordering::Release);
+                    }
+                    Ok(Shot {
+                        shot: 100. - shots as f64,
+                        variables: vec![0.],
+                    })
+                },
+            )
+        });
+        assert!(result.is_err());
+        assert_eq!(shots, 3);
     }
 }

@@ -5,11 +5,12 @@ use serde_json::json;
 pub(super) fn supported(host: &WireStatus) -> bool {
     matches!(
         host.build.as_ref().and_then(|b| b["version"].as_str()),
-        Some("0.7.0" | "0.8.0" | "0.9.0")
+        Some("0.10.0")
     )
 }
+#[cfg(feature = "verification-fixtures")]
 pub(super) fn durable(host: &WireStatus) -> bool {
-    host.build.as_ref().and_then(|b| b["version"].as_str()) == Some("0.9.0")
+    host.build.as_ref().and_then(|b| b["version"].as_str()) == Some("0.10.0")
 }
 
 impl Client {

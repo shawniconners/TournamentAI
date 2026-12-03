@@ -1,17 +1,23 @@
 [package]
 name = "tournamentai-science-host"
-version = "0.9.0"
+version = "0.10.0"
 edition = "2021"
 license = "MIT"
 authors = ["Shawn Conners"]
 description = "Isolated offline synthetic Micro League process host"
 
 [features]
+verification-fixtures = []
 alloc-count = []
 durability-test = []
 
+[[example]]
+name = "probe"
+required-features = ["verification-fixtures"]
+
 [dependencies]
-tournamentai-acquisition-v1 = { path = "../acquisition-v1" }
+tournamentai-execution-control = { path = "../execution-control" }
+tournamentai-file-acquisition = { path = "../file-acquisition" }
 tournamentai-exhibition-v1 = { path = "../exhibition-v1" }
 tournamentai-gen0-v2 = { path = "../gen0-v2" }
 tournamentai-initialization-v1 = { path = "../initialization-v1" }

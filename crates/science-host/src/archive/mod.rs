@@ -1,12 +1,12 @@
 //! Durable local research. Scientific artifacts retain their exact original bytes.
 mod acquisition;
-mod authority;
 mod backup;
 mod catalog;
 mod catalogue;
 mod exhibition;
 mod implementations;
 mod migration;
+mod operations;
 pub(crate) mod preparation;
 mod sessions;
 pub use backup::Maintenance;
@@ -26,7 +26,7 @@ use std::{
 };
 
 pub type Result<T> = std::result::Result<T, &'static str>;
-pub const SCHEMA: u32 = 6;
+pub const SCHEMA: u32 = 7;
 pub const ARTIFACT_FORMAT: u32 = 1;
 pub const MAX_PAGE: usize = 100;
 /// Conservative tested root budget leaves room for immutable keys, migration
@@ -154,7 +154,7 @@ fn catalog_schema(path: &Path) -> Result<u32> {
     let mut header = [0u8; 100];
     io(File::open(path).and_then(|mut f| f.read_exact(&mut header)))?;
     let version = u32::from_be_bytes(header[60..64].try_into().unwrap());
-    if &header[..16] != b"SQLite format 3\0" || ![1, 2, 3, 4, 5, SCHEMA].contains(&version) {
+    if &header[..16] != b"SQLite format 3\0" || ![1, 2, 3, 4, 5, 6, SCHEMA].contains(&version) {
         return Err("unsupported_storage_schema");
     }
     Ok(version)
@@ -250,7 +250,7 @@ impl Archive {
         if header.as_ref().is_some_and(|h| {
             h["workspaceFormat"] != 1
                 || h["artifactFormat"] != ARTIFACT_FORMAT
-                || (h["catalogSchema"] != SCHEMA && !migration::header_pending(&root, h))
+                || h["catalogSchema"] != SCHEMA
         }) {
             return Err("unsupported_workspace_format");
         }
@@ -263,14 +263,8 @@ impl Archive {
         let db = open_catalog(&database, flags)?;
         sql(db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA synchronous=EXTRA; PRAGMA journal_mode=DELETE; PRAGMA busy_timeout=5000;"))?;
         if !existing {
-            let initial = include_str!("schema.sql").replace("COMMIT;", "")
-                + include_str!("schema2.sql")
-                + include_str!("schema3.sql")
-                + include_str!("schema4.sql")
-                + include_str!("schema5.sql")
-                + include_str!("schema6.sql")
-                + "\nCOMMIT;";
-            sql(db.execute_batch(&initial))?;
+            let initial = include_str!("schema7.sql");
+            sql(db.execute_batch(initial))?;
             sql(db.execute(
                 "INSERT INTO workspace(id,artifact_limit) VALUES(?1,0)",
                 [uid()?],
@@ -281,12 +275,6 @@ impl Archive {
             return Err("workspace_identity");
         }
         let identity = platform::identity_lock(&id).map_err(|_| "workspace_identity_owned")?;
-        if header
-            .as_ref()
-            .is_some_and(|h| h["catalogSchema"] != SCHEMA)
-        {
-            migration::finish_header(&root, &id)?;
-        }
         if header.is_none() {
             let mut file = io(platform::create(&header_path))?;
             io(file.write_all(&encoded(&json!({"workspaceFormat":1,"artifactFormat":ARTIFACT_FORMAT,"catalogSchema":SCHEMA,"id":id}))?))?;
@@ -367,16 +355,6 @@ impl Archive {
         Ok(self.root.join("artifacts").join(&hash[..2]).join(hash))
     }
     fn capacity(&self, db: &Connection, additional: u64, reserve: i64) -> Result<()> {
-        let used: u64 = sql(db.query_row(
-            "SELECT COALESCE(SUM(bytes),0) FROM artifacts",
-            [],
-            |r| r.get::<_, i64>(0).map(|v| v as u64),
-        ))?;
-        let limit: u64 = sql(
-            db.query_row("SELECT artifact_limit FROM workspace", [], |r| {
-                r.get::<_, i64>(0).map(|v| v as u64)
-            }),
-        )?;
         let pending:u64=sql(db.query_row("SELECT COUNT(*) FROM attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get::<_,i64>(0).map(|v|v as u64)))?;
         let reservation = pending
             .saturating_mul((2 * package::MAX_RESULT) as u64)
@@ -384,9 +362,6 @@ impl Archive {
             .saturating_add(sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0) FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get::<_,u64>(0)))?)
             .saturating_add(sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0) FROM acquisition_attempts",[],|r|r.get::<_,u64>(0)))?)
             .saturating_add_signed(reserve);
-        if limit > 0 && used.saturating_add(additional).saturating_add(reservation) > limit {
-            return Err("insufficient_storage");
-        }
         let temporary:u64=sql(db.query_row("SELECT COALESCE(SUM(temporary_reserved_bytes),0) FROM (SELECT temporary_reserved_bytes FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM acquisition_attempts)",[],|r|r.get(0)))?;
         let preparation_headroom:u64=sql(db.query_row("SELECT COALESCE(MAX(COALESCE(json_extract(policy,'$.physicalHeadroomBytes'),json_extract(policy,'$.limits.physicalHeadroomBytes'))),0) FROM (SELECT policy FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT policy FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT policy FROM acquisition_attempts WHERE reserved_bytes+temporary_reserved_bytes>0)",[],|r|r.get(0)))?;
         if io(platform::free(&self.root))?
@@ -400,14 +375,14 @@ impl Archive {
         Ok(())
     }
     fn put(&self, db: &Connection, bytes: &[u8], kind: &str) -> Result<String> {
-        self.put_with_credit(db, bytes, kind, 0)
+        self.put_reserved(db, bytes, kind, 0)
     }
-    fn put_with_credit(
+    fn put_reserved(
         &self,
         db: &Connection,
         bytes: &[u8],
         kind: &str,
-        credit: i64,
+        reservation_delta: i64,
     ) -> Result<String> {
         if bytes.is_empty() || bytes.len() > package::MAX_PACKAGE {
             return Err("artifact_limit");
@@ -425,11 +400,11 @@ impl Archive {
             ))?;
             if !registered {
                 // An interrupted publication can leave correct bytes outside
-                // the catalog. Registering them still consumes artifact quota.
-                self.capacity(db, bytes.len() as u64, credit)?;
+                // the catalog. Registering them still requires physical storage availability.
+                self.capacity(db, bytes.len() as u64, reservation_delta)?;
             }
         } else {
-            self.capacity(db, bytes.len() as u64, credit)?;
+            self.capacity(db, bytes.len() as u64, reservation_delta)?;
             self.fault("before_artifact")?;
             io(std::fs::create_dir_all(path.parent().unwrap()))?;
             let staging = self.root.join("staging").join(uid()?);
@@ -495,32 +470,5 @@ impl Archive {
     }
     pub fn info(&self) -> Value {
         json!({"workspaceId":self.id,"path":self.root,"catalogSchema":SCHEMA,"artifactFormat":ARTIFACT_FORMAT,"maintenance":self.maintenance.load(Ordering::Acquire),"durable":true})
-    }
-    pub fn set_limit(&self, bytes: u64) -> Result<()> {
-        self.check_available()?;
-        let db = self.db.lock().unwrap();
-        self.capacity(&db, 0, 0)?;
-        if bytes > i64::MAX as u64 {
-            return Err("storage_limit");
-        }
-        let used: u64 = sql(db.query_row(
-            "SELECT COALESCE(SUM(bytes),0) FROM artifacts",
-            [],
-            |r| r.get::<_, i64>(0).map(|v| v as u64),
-        ))?;
-        let pending:i64=sql(db.query_row("SELECT COUNT(*) FROM attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get(0)))?;
-        let other_reserved:u64=sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0) FROM (SELECT reserved_bytes FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT reserved_bytes FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT reserved_bytes FROM acquisition_attempts)",[],|r|r.get(0)))?;
-        if bytes != 0
-            && bytes
-                < used.saturating_add(
-                    (pending as u64)
-                        .saturating_mul((2 * package::MAX_RESULT) as u64)
-                        .saturating_add(other_reserved),
-                )
-        {
-            return Err("storage_limit_below_reservations");
-        }
-        sql(db.execute("UPDATE workspace SET artifact_limit=?1", [bytes as i64]))?;
-        Ok(())
     }
 }

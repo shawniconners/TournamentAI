@@ -11,48 +11,9 @@ fn decode<T: serde::de::DeserializeOwned>(v: &Value) -> std::result::Result<T, &
     serde_json::from_value(v.clone()).map_err(|_| "acquisition_schema")
 }
 impl Host {
-    pub fn acquisition_owner(
-        self: &Arc<Self>,
-        action: &str,
-        mut args: Value,
-    ) -> std::result::Result<Value, &'static str> {
-        let a = self.archive.as_ref().ok_or("archive_unavailable")?;
-        let _state = self.state.lock().unwrap();
-        if self.shutting_down.load(Ordering::Acquire) || a.maintenance.load(Ordering::Acquire) {
-            return Err("runtime_busy");
-        }
-        match action {
-            "acquisition_grant" => a.acquisition_grant(&decode::<Grant>(&args)?),
-            "acquisition_status" => a.acquisition_status(),
-            "acquisition_credential_set" => {
-                crate::archive::preparation::object_keys(&args, &["bindingId", "secret"])?;
-                let value = args["secret"].take();
-                let Value::String(text) = value else {
-                    return Err("acquisition_credential_invalid");
-                };
-                let secret = acquisition_secret(text)?;
-                a.acquisition_credential(
-                    args["bindingId"]
-                        .as_str()
-                        .ok_or("acquisition_credential_binding")?,
-                    Some(&secret),
-                )
-            }
-            "acquisition_credential_remove" => {
-                crate::archive::preparation::object_keys(&args, &["bindingId"])?;
-                a.acquisition_credential(
-                    args["bindingId"]
-                        .as_str()
-                        .ok_or("acquisition_credential_binding")?,
-                    None,
-                )
-            }
-            _ => Err("acquisition_owner_action"),
-        }
-    }
     pub fn acquisition_research(
         self: &Arc<Self>,
-        access: &Access,
+        _access: &Access,
         tool: &str,
         args: &Value,
     ) -> std::result::Result<Value, &'static str> {
@@ -70,12 +31,6 @@ impl Host {
         };
         if tool == "tournamentai_acquisition_inspect" {
             return reply(a.acquisition_inspect(&decode::<Inspect>(args)?)?);
-        }
-        if tool == "tournamentai_acquisition_check" {
-            return reply(a.acquisition_check(&decode::<Check>(args)?.definition)?);
-        }
-        if !access.operate || !access.remote_acquisition {
-            return Err("remote_acquisition_permission_required");
         }
         let op = PublicOperation::new(
             args["operationId"].as_str().ok_or("operation_identity")?,
@@ -97,7 +52,7 @@ impl Host {
         match tool {
             "tournamentai_acquisition_submit" => {
                 let q: Submit = decode(args)?;
-                let job = a.acquisition_admit(&op, &q.definition, &q.expected_check_digest)?;
+                let job = a.acquisition_admit(&op, &q.definition)?;
                 self.spawn_acquisition(job);
             }
             "tournamentai_acquisition_control" => {
@@ -157,10 +112,6 @@ impl Host {
                     Ok(Err(code)) => (None, Value::Null, Some(code)),
                     Err(_) => (None, Value::Null, Some("acquisition_worker_panic")),
                 };
-                if measurement.is_object() {
-                    let progress = &measurement["observedProgress"];
-                    let _ = a.acquisition_measure(&job.id, &measurement, progress);
-                }
                 let publication_failed = a
                     .acquisition_finish(&job, manifest, measurement, error)
                     .is_err();
@@ -190,7 +141,4 @@ impl Host {
                 .remove(&fallback.id);
         }
     }
-}
-fn acquisition_secret(s: String) -> std::result::Result<vault::Secret, &'static str> {
-    vault::Secret::new(s)
 }

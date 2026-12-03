@@ -90,6 +90,7 @@ impl Archive {
             json!({"datasetId":dataset,"datasetVersionId":version,"commitment":commitment,"legacySnapshotId":legacy}),
         )
     }
+    #[cfg(any(test, feature = "verification-fixtures"))]
     pub fn import(&self, request: &str, bytes: &[u8]) -> Result<Value> {
         self.check_available()?;
         if !crate::manager::valid_id(request) || !bytes.starts_with(crate::local_input::MAGIC) {
@@ -222,17 +223,12 @@ impl Archive {
                 replay: true,
             });
         }
-        let configs = metadata
-            .iter()
-            .map(|(_, m)| parse(m).map(|v| v["config"].clone()))
-            .collect::<Result<Vec<_>>>()?;
-        Self::funding_check(&db, &configs, workers, operation.is_some())?;
         self.capacity(
             &db,
             bytes.len() as u64,
             (spec.jobs.len() * 2 * package::MAX_RESULT) as i64,
         )?;
-        // Preservation is an admission prerequisite, charged to storage rather
+        // Preservation is an admission prerequisite, subject to actual storage checks rather
         // than work credits. Replays above bypass it and all current conditions.
         self.preserve_current(&db)?;
         let version = self.dataset(&db, bytes)?;
@@ -290,16 +286,6 @@ impl Archive {
             });
         }
         let outcome = json!({"experimentId":experiment,"batch":spec.batch,"attemptIds":jobs.iter().map(|j|&j.attempt).collect::<Vec<_>>()});
-        self.fund(
-            &tx,
-            &jobs
-                .iter()
-                .zip(configs)
-                .map(|(job, config)| (job.attempt.clone(), config))
-                .collect::<Vec<_>>(),
-            workers,
-            operation.is_some(),
-        )?;
         if let Some(op) = operation {
             Self::public_commit(&tx, op, &outcome)?;
         }
@@ -394,13 +380,14 @@ impl Archive {
         let setup = parse(&self.read_hash(&setup)?)?;
         let result = self.validate_result(&setup, bytes)?;
         self.fault("before_result_publish")?;
-        let credit = -((2 * package::MAX_RESULT) as i64);
-        let result_hash = self.put_with_credit(&db, bytes, "micro-league-result-v1", credit)?;
-        let player_hash = self.put_with_credit(
+        let reservation_release = -((2 * package::MAX_RESULT) as i64);
+        let result_hash =
+            self.put_reserved(&db, bytes, "micro-league-result-v1", reservation_release)?;
+        let player_hash = self.put_reserved(
             &db,
             &encoded(&result["champion"])?,
             "frozen-player-v1",
-            credit,
+            reservation_release,
         )?;
         self.fault("after_result_publish")?;
         let champion = uid()?;
@@ -517,7 +504,7 @@ impl Archive {
         request: &str,
         source: &str,
         retry: bool,
-        workers: usize,
+        _workers: usize,
         operation: Option<&crate::research::PublicOperation>,
     ) -> Result<RecoveredJob> {
         self.check_available()?;
@@ -600,12 +587,6 @@ impl Archive {
             "INSERT INTO operations VALUES(?1,'recovery',?2,'accepted',?3)",
             params![key, commitment, outcome.to_string()],
         ))?;
-        self.fund(
-            &tx,
-            &[(attempt.clone(), meta["config"].clone())],
-            workers,
-            operation.is_some(),
-        )?;
         if let Some(op) = operation {
             Self::public_commit(&tx, op, &outcome)?;
         }

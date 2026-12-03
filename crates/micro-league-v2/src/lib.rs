@@ -532,6 +532,9 @@ impl MicroEngine {
         let [ra, rb] = rackets;
         a.player.racket = ra;
         b.player.racket = rb;
+        if tournamentai_execution_control::cancelled() {
+            return Err(err(ErrorKind::Interrupted, "execution interrupted"));
+        }
         if let Some(e) = interruption {
             return Err(e);
         }

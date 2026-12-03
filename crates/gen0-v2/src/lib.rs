@@ -122,6 +122,9 @@ fn draw(n: f64, rng: &mut Rng) -> Result<u32, PlayerError> {
     })
 }
 pub fn generate_instruction(s: Shape, rng: &mut Rng) -> Result<Instruction, PlayerError> {
+    if tournamentai_execution_control::cancelled() {
+        return Err(error("execution interrupted"));
+    }
     let dst = draw(s.variables as f64, rng)? as usize;
     let op = draw(8., rng)? as u8;
     let count = source_count(s).map_err(error)? as f64;
@@ -130,6 +133,9 @@ pub fn generate_instruction(s: Shape, rng: &mut Rng) -> Result<Instruction, Play
     Ok(Instruction { op, dst, a, b })
 }
 pub fn uniform_felt(min: f64, max: f64, rng: &mut Rng) -> Result<f64, PlayerError> {
+    if tournamentai_execution_control::cancelled() {
+        return Err(error("execution interrupted"));
+    }
     let lo = felt_num(min);
     let hi = felt_num(max);
     if lo > hi {

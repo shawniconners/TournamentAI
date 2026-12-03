@@ -164,6 +164,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "tournamentai-execution-control"
+version = "0.1.0"
+
+[[package]]
 name = "tournamentai-felt-v1"
 version = "0.1.0"
 
@@ -174,6 +178,7 @@ dependencies = [
  "ryu-js",
  "serde_json",
  "sha2",
+ "tournamentai-execution-control",
  "tournamentai-felt-v1",
  "tournamentai-initialization-v1",
  "tournamentai-random-v1",
@@ -199,6 +204,7 @@ name = "tournamentai-weights-v1"
 version = "0.1.0"
 dependencies = [
  "ryu-js",
+ "tournamentai-execution-control",
  "tournamentai-random-v1",
 ]
 

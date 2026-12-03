@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
-pub const INTERFACE_VERSION: u32 = 1;
+pub const INTERFACE_VERSION: u32 = 2;
 pub const MAX_REPLY: usize = 24 * 1024;
 pub const MAX_PAGE: usize = 25;
 pub const MAX_CHUNK: usize = 8 * 1024;
@@ -10,17 +10,6 @@ pub const MAX_CHUNK: usize = 8 * 1024;
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Access {
     pub workspace_path: String,
-    pub operate: bool,
-    pub artifacts: bool,
-    #[serde(default, skip_serializing_if = "permission_false")]
-    pub practice: bool,
-    #[serde(default, skip_serializing_if = "permission_false")]
-    pub evaluation_results: bool,
-    #[serde(default, skip_serializing_if = "permission_false")]
-    pub remote_acquisition: bool,
-}
-fn permission_false(value: &bool) -> bool {
-    !*value
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -45,13 +34,12 @@ pub struct ExperimentSpec {
     pub cycles: u64,
     pub shape: Shape,
     pub diversity_passes: u64,
-    pub workers: usize,
 }
 impl ExperimentSpec {
     pub fn config(&self) -> Value {
         json!({"seed":self.seeds.first(),"cycles":self.cycles,"shape":self.shape,"diversityPasses":self.diversity_passes})
     }
-    pub fn validate(&self, cpu: usize) -> Result<(), &'static str> {
+    pub fn validate(&self, _cpu: usize) -> Result<(), &'static str> {
         if self.scientific_versions.micro != "micro-league-v2"
             || self.scientific_versions.engine != "tai-engine-v8"
             || self.scientific_versions.tennis != "tai-tennis-v9"
@@ -75,70 +63,7 @@ impl ExperimentSpec {
                 return Err("experiment_seeds");
             }
         }
-        if !crate::application::valid_workers(self.workers, cpu) {
-            return Err("worker_limit");
-        }
         crate::local_input::validate_config(&self.config())
-    }
-}
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct Authority {
-    pub grant_id: String,
-    pub max_attempts: u64,
-    pub max_cycle_units: u64,
-    pub max_cycles_per_league: u64,
-    pub max_leagues_per_experiment: usize,
-    pub max_workers: usize,
-    pub max_code_lines: u64,
-    pub max_constants: u64,
-    pub max_variables: u64,
-    pub max_diversity_passes: u64,
-}
-impl Authority {
-    pub fn validate(&self) -> Result<(), &'static str> {
-        if !operation_id(&self.grant_id)
-            || self.max_attempts > 1_000_000
-            || self.max_cycle_units > 1_000_000_000_000
-            || self.max_cycles_per_league == 0
-            || self.max_cycles_per_league > 1_000_000
-            || self.max_leagues_per_experiment == 0
-            || self.max_leagues_per_experiment > 256
-            || self.max_workers == 0
-            || self.max_workers > crate::owner_settings::MAX_WORKER_VALUE
-            || self.max_code_lines == 0
-            || self.max_code_lines > 10_000
-            || self.max_constants == 0
-            || self.max_constants > 1000
-            || self.max_variables == 0
-            || self.max_variables > 1000
-            || self.max_diversity_passes > 100_000
-        {
-            return Err("authority_schema");
-        }
-        Ok(())
-    }
-    pub fn workload(&self, configs: &[Value], workers: usize) -> Result<u64, &'static str> {
-        if workers > self.max_workers {
-            return Err("authority_workers");
-        }
-        if configs.len() > self.max_leagues_per_experiment {
-            return Err("authority_leagues");
-        }
-        let mut cycles = 0;
-        for c in configs {
-            let n = c["cycles"].as_u64().ok_or("job_config")?;
-            if n > self.max_cycles_per_league
-                || c["shape"]["codeLines"].as_u64().ok_or("job_config")? > self.max_code_lines
-                || c["shape"]["constants"].as_u64().ok_or("job_config")? > self.max_constants
-                || c["shape"]["variables"].as_u64().ok_or("job_config")? > self.max_variables
-                || c["diversityPasses"].as_u64().ok_or("job_config")? > self.max_diversity_passes
-            {
-                return Err("authority_workload");
-            }
-            cycles += n;
-        }
-        Ok(cycles)
     }
 }
 pub fn operation_id(id: &str) -> bool {

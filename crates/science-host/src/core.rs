@@ -157,7 +157,7 @@ impl Host {
             .unwrap_or_else(Instant::now)
             .duration_since(s.since)
             .as_millis() as u64;
-        json!({"protocol":1,"build":crate::build_info(),"hostContract":3,"engineVersion":"tai-engine-v8","tennisVersion":"tai-tennis-v9","localLeague":s.details,"scientificVersion":"micro-league-v2","instance":self.instance,"pid":std::process::id(),"job":s.job,"state":s.phase.name(),"progress":s.progress,"elapsedMs":elapsed,"resultAvailable":s.result.is_some(),"resultSha256":s.result_digest,"resultBytes":s.result.as_ref().map_or(0,|r|r.len()),"error":s.error,"retainedHistory":0,"preparedInputs":usize::from(s.input.is_some()),"activeWorkers":usize::from(s.active)})
+        json!({"protocol":crate::protocol::VERSION,"build":crate::build_info(),"hostContract":3,"engineVersion":"tai-engine-v8","tennisVersion":"tai-tennis-v9","localLeague":s.details,"scientificVersion":"micro-league-v2","instance":self.instance,"pid":std::process::id(),"job":s.job,"state":s.phase.name(),"progress":s.progress,"elapsedMs":elapsed,"resultAvailable":s.result.is_some(),"resultSha256":s.result_digest,"resultBytes":s.result.as_ref().map_or(0,|r|r.len()),"error":s.error,"retainedHistory":0,"preparedInputs":usize::from(s.input.is_some()),"activeWorkers":usize::from(s.active)})
     }
     pub fn reserve(&self, job: &str, length: usize, sha: &str) -> Result<bool, &'static str> {
         self.reserve_inner(job, length, sha, None)
@@ -379,7 +379,9 @@ impl Host {
                 .spawn(move || {
                     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                         let _lease = host.compute.scientific_for(&cancel, Some(&activity))?;
-                        run(&host, input, &cancel)
+                        tournamentai_execution_control::scoped(cancel.clone(), || {
+                            run(&host, input, &cancel)
+                        })
                     }));
                     let outcome = outcome.map(|r| {
                         r.map(|bytes| {

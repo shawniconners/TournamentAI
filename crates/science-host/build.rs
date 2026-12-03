@@ -27,7 +27,8 @@ fn main() {
     let mut files = Vec::new();
     for name in [
         "science-host",
-        "acquisition-v1",
+        "file-acquisition",
+        "execution-control",
         "exhibition-v1",
         "micro-league-v2",
         "felt-v1",

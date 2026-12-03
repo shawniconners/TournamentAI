@@ -126,7 +126,7 @@ pub fn execute(
     let started = Instant::now();
     let request = a.evaluation_request(job)?;
     let bytes = canonical(&request).into_bytes();
-    if bytes.len() as u64 > job.policy.max_input_bytes {
+    if bytes.len() as u64 > job.limits.max_input_bytes {
         return Err("evaluation_input_limit".into());
     }
     let executable = std::env::current_exe().map_err(|_| "evaluation_executable")?;
@@ -139,11 +139,11 @@ pub fn execute(
     let memory = crate::preparation::worker::physical_memory()["availablePhysicalBytes"]
         .as_u64()
         .ok_or("evaluation_memory_measurement")?;
-    if job.policy.memory_mib * 1024 * 1024 > memory * 3 / 4 {
+    if job.limits.memory_mib * 1024 * 1024 > memory * 3 / 4 {
         return Err("insufficient_available_memory".into());
     }
     let args = format!("\"{}\" --exhibition-worker", executable.display());
-    let mut child = Process::spawn_command(&executable, &args, job.policy.memory_mib, slot)?;
+    let mut child = Process::spawn_command(&executable, &args, job.limits.memory_mib, slot)?;
     let mut input = child
         .input
         .try_clone()
@@ -188,8 +188,21 @@ pub fn execute(
     let mut checkpoint = Instant::now();
     let mut failure = None;
     let mut answer = None;
+    let mut last_progress = Instant::now();
+    let mut last_cpu = 0;
     loop {
         let sample = child.sample();
+        if sample["childCpu100ns"]
+            .as_u64()
+            .is_some_and(|n| n > last_cpu)
+        {
+            last_cpu = sample["childCpu100ns"].as_u64().unwrap();
+            last_progress = Instant::now();
+        }
+        if last_progress.elapsed() > Duration::from_secs(90) {
+            failure = Some("evaluation_worker_stalled");
+            break;
+        }
         if sample["childCpu100ns"].is_null() {
             failure = Some("evaluation_cpu_measurement_unavailable");
             break;
@@ -198,21 +211,11 @@ pub fn execute(
             failure = Some("cancelled");
             break;
         }
-        if sample["childCpu100ns"]
-            .as_u64()
-            .is_some_and(|n| n > job.policy.cpu_seconds * 10_000_000)
-        {
-            failure = Some("evaluation_cpu_limit");
-            break;
-        }
-        if started.elapsed().as_secs() >= job.policy.wall_seconds {
-            failure = Some("evaluation_duration_limit");
-            break;
-        }
+
         if checkpoint.elapsed() >= Duration::from_secs(5) {
             let mut v = sample.clone();
             v["scope"]=json!("one native Rust evaluation child; CPU includes user/kernel, excludes runtime and clients");
-            v["configuredCommittedBytes"] = json!(job.policy.memory_mib * 1024 * 1024);
+            v["configuredCommittedBytes"] = json!(job.limits.memory_mib * 1024 * 1024);
             v["elapsedMs"] = json!(started.elapsed().as_millis() as u64);
             v["final"] = json!(false);
             v["crashTail"] = json!("Consumption after this checkpoint is unknown.");
@@ -260,18 +263,9 @@ pub fn execute(
     measurement["final"] = json!(true);
     measurement["stderrBytes"] = json!(stderr_bytes);
     measurement["cpuPollMs"] = json!(50);
-    measurement["configuredCommittedBytes"] = json!(job.policy.memory_mib * 1024 * 1024);
-    if failure.is_none() {
-        if measurement["childCpu100ns"]
-            .as_u64()
-            .is_some_and(|n| n > job.policy.cpu_seconds * 10_000_000)
-        {
-            failure = Some("evaluation_cpu_limit");
-        } else if started.elapsed().as_secs() >= job.policy.wall_seconds {
-            failure = Some("evaluation_duration_limit");
-        } else if measurement["exitCode"] != 0 {
-            failure = Some("evaluation_worker_terminated");
-        }
+    measurement["configuredCommittedBytes"] = json!(job.limits.memory_mib * 1024 * 1024);
+    if failure.is_none() && measurement["exitCode"] != 0 {
+        failure = Some("evaluation_worker_terminated");
     }
     if let Some(code) = failure {
         return Err(Failure {

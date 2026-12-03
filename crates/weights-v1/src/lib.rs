@@ -111,6 +111,9 @@ pub fn apply_diversity_passes(
     let mut result = weights.to_vec();
     let mut pass = 0.0;
     while pass < passes {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error(ErrorKind::Allocation, "execution interrupted"));
+        }
         let order = fisher_yates(result.len() as f64, rng)?;
         for &[i, j] in order.as_chunks::<2>().0 {
             let [a, b] = redistribute_pair(result[i], result[j], rng)?;

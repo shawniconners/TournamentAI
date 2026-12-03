@@ -12,18 +12,10 @@ fn run() -> std::io::Result<()> {
     use tournamentai_science_host::{transport, windows::Endpoint};
     let args: Vec<_> = std::env::args().collect();
     if args.len() == 2 && args[1] == "--acquisition-worker" {
-        return tournamentai_acquisition_v1::worker::child_main();
+        return tournamentai_file_acquisition::child_main();
     }
     if args.len() == 2 && args[1] == "--exhibition-worker" {
         return tournamentai_science_host::exhibition::worker::child_main();
-    }
-    if args.len() == 4 && args[1] == "--migrate-workspace" && args[2] == "--workspace" {
-        let result = tournamentai_science_host::archive::Archive::migrate(
-            std::path::PathBuf::from(&args[3]),
-        )
-        .map_err(std::io::Error::other)?;
-        println!("{result}");
-        return Ok(());
     }
     if args.len() == 4 && args[1] == "--client-start" {
         // Developer lifecycle probe: only an isolated per-user endpoint is accepted.

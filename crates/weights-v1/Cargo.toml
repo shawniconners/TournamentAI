@@ -7,6 +7,7 @@ authors = ["Shawn Conners"]
 description = "Isolated reference-exact integer weight and Hamilton operations"
 
 [dependencies]
+tournamentai-execution-control = { path = "../execution-control" }
 tournamentai-random-v1 = { path = "../random-v1" }
 ryu-js = "=1.0.3"
 

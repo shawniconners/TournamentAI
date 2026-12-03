@@ -11,7 +11,10 @@ fn executable() -> PathBuf {
     artifact("release")
 }
 fn artifact(profile: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/native").join(profile).join("tournamentai-science-host.exe")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../target/native")
+        .join(profile)
+        .join("tournamentai-science-host.exe")
 }
 
 fn args(preset: Preset, expected: Option<Identity>) -> Start {

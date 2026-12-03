@@ -8,6 +8,7 @@ description = "tai-tennis-v9: persistent Felt rallies with natural termination"
 [features]
 alloc-count = []
 [dependencies]
+tournamentai-execution-control = { path = "../execution-control" }
 tournamentai-tennis-v8 = { path = "../tennis-v8" }
 tournamentai-felt-v1 = { path = "../felt-v1" }
 [dev-dependencies]

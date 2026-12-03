@@ -104,11 +104,6 @@ impl crate::core::Host {
                 );
                 let access = crate::research::Access {
                     workspace_path: a.root.to_string_lossy().into_owned(),
-                    operate: true,
-                    artifacts: false,
-                    practice: false,
-                    evaluation_results: false,
-                    remote_acquisition: true,
                 };
                 self.research(&access,tool,&json!({"workspaceId":a.id,"operationId":operation,"attemptId":id,"action":if kind=="acquisition"||kind=="exhibition"{Some("cancel")}else{None}}).as_object().map(|m|Value::Object(m.iter().filter(|(_,v)|!v.is_null()).map(|(k,v)|(k.clone(),v.clone())).collect())).unwrap())
             }
@@ -116,16 +111,6 @@ impl crate::core::Host {
                 self.compute.activity.clear_problems();
                 Ok(json!({"cleared":true}))
             }
-            "grant_science" => self.owner_authority(
-                instance,
-                serde_json::from_value(args).map_err(|_| "authority_invalid")?,
-            ),
-            "grant_preparation" => self.preparation_owner(instance, "policy", args),
-            "grant_exhibition" => self.preparation_owner(instance, "evaluation_policy", args),
-            "grant_acquisition" => self.preparation_owner(instance, "acquisition_grant", args),
-            "permissions" => Ok(
-                json!({"scientific":a.authority()?,"preparation":a.preparation_status()?,"exhibition":a.evaluation_status()?,"acquisition":a.acquisition_status()?,"advancedConfiguration":"Owner CLI retains archive maintenance, preparation, Exhibition, source and credential controls. MCP connection flags are separate client permissions."}),
-            ),
             _ => Err("monitor_action"),
         }
     }

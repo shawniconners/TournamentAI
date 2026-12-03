@@ -140,20 +140,13 @@ impl Manager {
         compute: Arc<crate::resources::Computation>,
     ) -> std::io::Result<Self> {
         let cpu_limit = crate::resources::supported_capacity();
-        let authority_limit = archive
-            .as_ref()
-            .map(|a| a.authority())
-            .transpose()
-            .map_err(std::io::Error::other)?
-            .flatten()
-            .map_or(cpu_limit, |p| p.max_workers);
         let inner = Arc::new(Inner {
             compute,
             state: Mutex::new(State {
                 jobs: BTreeMap::new(),
                 batches: BTreeMap::new(),
                 queue: VecDeque::new(),
-                limit: cpu_limit.min(2).min(authority_limit),
+                limit: cpu_limit,
                 active: 0,
                 peak_active: 0,
                 pool_threads: 1,
@@ -207,6 +200,7 @@ impl Manager {
     }
     pub fn capacity_changed(&self) {
         let mut s = self.inner.state.lock().unwrap();
+        reap_archived(&self.inner, &mut s);
         self.grow_locked(&mut s);
         self.inner.ready.notify_all();
     }
@@ -233,17 +227,6 @@ impl Manager {
         self.inner.state.lock().unwrap().active > 0
     }
     pub fn configure(&self, workers: usize) -> Result<(), &'static str> {
-        if self
-            .inner
-            .archive
-            .as_ref()
-            .map(|a| a.authority())
-            .transpose()?
-            .flatten()
-            .is_some_and(|p| workers > p.max_workers)
-        {
-            return Err("authority_workers");
-        }
         let mut s = self.inner.state.lock().unwrap();
         if workers == 0 || workers > self.cpu_limit {
             return Err("worker_limit");
@@ -251,7 +234,7 @@ impl Manager {
         if s.active > 0 || !s.queue.is_empty() || s.stopping {
             return Err("busy");
         }
-        s.limit = workers;
+        s.limit = self.cpu_limit;
         self.inner.ready.notify_all();
         Ok(())
     }
@@ -420,9 +403,6 @@ impl Manager {
             if !crate::application::valid_workers(workers, self.cpu_limit) {
                 return Err("worker_limit");
             }
-            if (s.active > 0 || !s.queue.is_empty()) && workers != s.limit {
-                return Err("worker_conflict");
-            }
             if self.inner.archive.is_none() && s.requests.len() >= crate::application::MAX_REQUESTS
             {
                 return Err("request_capacity");
@@ -466,7 +446,11 @@ impl Manager {
             }
         }
         if let Some(workers) = workers {
-            s.limit = workers;
+            s.limit = if self.inner.archive.is_some() {
+                self.cpu_limit
+            } else {
+                workers
+            };
             if self.inner.archive.is_none() {
                 s.requests.insert(spec.batch.clone(), commitment.into());
             }
@@ -866,7 +850,10 @@ fn worker(inner: Arc<Inner>) {
             if let (Some(archive), Some(attempt)) = (&inner.archive, &attempt) {
                 archive.state(attempt, "running", None)?;
             }
-            run(&inner, &id, input, &cancel).map(|bytes| {
+            tournamentai_execution_control::scoped(cancel.clone(), || {
+                run(&inner, &id, input, &cancel)
+            })
+            .map(|bytes| {
                 let sha = digest(&bytes);
                 (bytes, sha)
             })
@@ -917,6 +904,7 @@ fn worker(inner: Arc<Inner>) {
         j.terminal = Some(Instant::now());
         s.active -= 1;
         update_terminals(&mut s);
+        reap_archived(&inner, &mut s);
         inner.ready.notify_all();
     }
 }
@@ -1006,6 +994,59 @@ fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn eighty_archived_leagues_release_terminal_memory_without_unload() {
+        let path =
+            std::env::temp_dir().join(format!("TournamentAI-phase8b-{}", crate::nonce().unwrap()));
+        let archive = crate::archive::Archive::open(path).unwrap();
+        let m = Manager::with_archive(Some(archive.clone())).unwrap();
+        let v: Value = serde_json::from_str(include_str!(
+            "../../../tests/reference-fixtures/micro-v2-1-cycle.json"
+        ))
+        .unwrap();
+        let bytes = crate::package::encode(v["input"].clone());
+        for batch in 0..20 {
+            let spec = BatchSpec {
+                batch: format!("b-{batch}"),
+                jobs: (0..4)
+                    .map(|i| JobSpec {
+                        id: format!("b-{batch}-{i}"),
+                        seed: format!("{i:032x}"),
+                        cycles: 1,
+                    })
+                    .collect(),
+            };
+            m.submit_package(
+                spec,
+                crate::package::admit_job(&bytes).unwrap(),
+                &crate::digest(&bytes),
+                Some(1),
+                &bytes,
+            )
+            .unwrap();
+            let deadline = Instant::now() + Duration::from_secs(30);
+            loop {
+                let s = m.snapshot();
+                if s["active"] == 0 && s["queued"] == 0 {
+                    break;
+                }
+                assert!(Instant::now() < deadline);
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            let s = m.snapshot();
+            assert_eq!(s["retainedResults"], 0);
+            assert!(s["jobs"].as_array().unwrap().is_empty());
+            assert!(s["batches"].as_array().unwrap().is_empty());
+            let all = archive.list(0, None, 100).unwrap();
+            for a in all["attempts"].as_array().unwrap() {
+                assert_eq!(a["state"], "completed");
+                archive.result(a["attemptId"].as_str().unwrap()).unwrap();
+            }
+            assert_eq!(all["attempts"].as_array().unwrap().len(), (batch + 1) * 4);
+        }
+        assert_eq!(archive.verify().unwrap()["complete"], true);
+    }
+
     #[test]
     fn surplus_idle_threads_retire_despite_frequent_notifications() {
         let m = Manager::new().unwrap();
@@ -1124,4 +1165,33 @@ mod tests {
         }
         assert_eq!(m.status("unit-panic").unwrap()["error"], "worker_panic");
     }
+}
+
+fn reap_archived(inner: &Inner, s: &mut State) {
+    let Some(a) = &inner.archive else { return };
+    let removable = s
+        .jobs
+        .iter()
+        .filter(|(_, j)| j.phase.terminal())
+        .filter_map(|(id, j)| {
+            let attempt = j.archive_attempt.as_deref()?;
+            let saved = a.attempt(attempt).ok()?;
+            if saved["state"] != j.phase.name() {
+                return None;
+            }
+            if j.phase == Phase::Completed && a.result(attempt).is_err() {
+                return None;
+            }
+            Some(id.clone())
+        })
+        .collect::<Vec<_>>();
+    for id in removable {
+        s.jobs.remove(&id);
+    }
+    let live = s
+        .jobs
+        .values()
+        .map(|j| j.batch.clone())
+        .collect::<std::collections::BTreeSet<_>>();
+    s.batches.retain(|id, _| live.contains(id));
 }

@@ -14,7 +14,8 @@ fn rt() -> tokio::runtime::Runtime {
         .unwrap()
 }
 fn exe() -> std::path::PathBuf {
-    std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/native/release/tournamentai-science-host.exe")
+    std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../target/native/release/tournamentai-science-host.exe")
 }
 
 fn input() -> Value {

@@ -2,34 +2,19 @@ use super::*;
 use crate::manager::{BatchSpec, JobSpec};
 use tournamentai_micro_league_v2::{MicroEngine, ScientificVersion};
 #[test]
-fn orphan_registration_obeys_quota_even_when_bytes_already_exist() {
+fn orphan_registration_ignores_retired_quota_and_verifies_exact_bytes() {
     let archive = Archive::open(root()).unwrap();
     let bytes = b"unregistered synthetic artifact";
     let hash = digest(bytes);
     let path = archive.path(&hash).unwrap();
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    std::fs::write(path, bytes).unwrap();
-    archive.set_limit(1).unwrap();
-    {
-        let db = archive.db.lock().unwrap();
-        assert_eq!(
-            archive.put(&db, bytes, "test-artifact"),
-            Err("insufficient_storage")
-        );
-        assert_eq!(
-            db.query_row("SELECT COUNT(*) FROM artifacts", [], |r| r.get::<_, i64>(0))
-                .unwrap(),
-            0
-        );
-    }
-    archive.set_limit(0).unwrap();
-    {
-        let db = archive.db.lock().unwrap();
-        assert_eq!(archive.put(&db, bytes, "test-artifact").unwrap(), hash);
-    }
-    archive.set_limit(bytes.len() as u64).unwrap();
+    std::fs::write(&path, bytes).unwrap();
     let db = archive.db.lock().unwrap();
+    db.execute("UPDATE workspace SET artifact_limit=1", [])
+        .unwrap();
     assert_eq!(archive.put(&db, bytes, "test-artifact").unwrap(), hash);
+    drop(db);
+    assert_eq!(archive.read_hash(&hash).unwrap(), bytes);
 }
 fn root() -> PathBuf {
     std::env::temp_dir().join(format!("TournamentAI-phase3-unit-{}", uid().unwrap()))
@@ -122,16 +107,7 @@ fn paused_cancellation_releases_reservations_without_executing_or_deleting_resea
         archive.activate(&"r".repeat(58), &attempt, false),
         Err("request_identity")
     ));
-    let used: i64 = archive
-        .db
-        .lock()
-        .unwrap()
-        .query_row("SELECT SUM(bytes) FROM artifacts", [], |r| r.get(0))
-        .unwrap();
-    assert_eq!(
-        archive.set_limit(used as u64 + 1).unwrap_err(),
-        "storage_limit_below_reservations"
-    );
+
     let outcome = archive.cancel_paused(&attempt).unwrap();
     assert_eq!(outcome["state"], "stopped");
     assert_eq!(archive.cancel_paused(&attempt).unwrap(), outcome);
@@ -143,7 +119,6 @@ fn paused_cancellation_releases_reservations_without_executing_or_deleting_resea
             .len(),
         1
     );
-    archive.set_limit(used as u64 + 1).unwrap();
     assert_eq!(archive.verify().unwrap()["complete"], true);
 }
 fn submission() -> Submission {
@@ -283,13 +258,7 @@ fn publication_failure_never_claims_completed_champion() {
 fn corruption_missing_artifacts_and_insufficient_space_are_explicit() {
     let path = root();
     let archive = Archive::open(path).unwrap();
-    archive.set_limit(1).unwrap();
     let (spec, body, metadata, result) = submission();
-    assert!(matches!(
-        archive.accept_batch(&spec, &body, &digest(&body), 1, &metadata),
-        Err("insufficient_storage")
-    ));
-    archive.set_limit(0).unwrap();
     let attempt = archive
         .accept_batch(&spec, &body, &digest(&body), 1, &metadata)
         .unwrap()
@@ -409,26 +378,13 @@ fn consistent_backup_restore_relocation_and_exclusive_identity_ownership() {
     assert_eq!(relocated.verify().unwrap()["complete"], true);
 }
 #[test]
-fn authority_transaction_paused_funding_and_retry_are_durable() {
-    use crate::research::{Authority, PublicOperation};
+fn public_operation_replay_and_retry_need_no_grant() {
+    use crate::research::PublicOperation;
     let path = root();
     let archive = Archive::open(path.clone()).unwrap();
     let (spec, body, metadata, _) = submission();
-    let policy = Authority {
-        grant_id: "10000000-0000-0000-0000-000000000001".into(),
-        max_attempts: 1,
-        max_cycle_units: 1,
-        max_cycles_per_league: 1,
-        max_leagues_per_experiment: 1,
-        max_workers: 1,
-        max_code_lines: 100,
-        max_constants: 100,
-        max_variables: 100,
-        max_diversity_passes: 100,
-    };
-    archive.set_authority(&policy).unwrap();
     let op = PublicOperation::new(
-        "20000000-0000-0000-0000-000000000001",
+        "10000000-0000-4000-8000-000000000001",
         "tournamentai_experiment_submit",
         &json!({"test":1}),
     )
@@ -436,81 +392,47 @@ fn authority_transaction_paused_funding_and_retry_are_durable() {
     let accepted = archive
         .accept_batch_public(&spec, &body, &digest(&body), 1, &metadata, &op)
         .unwrap();
-    let attempt = accepted.jobs[0].attempt.clone();
-    assert_eq!(archive.authority_info().unwrap()["attemptsUsed"], 1);
-    assert_eq!(archive.authority_info().unwrap()["cycleUnitsUsed"], 1);
     assert!(
         archive
             .accept_batch_public(&spec, &body, &digest(&body), 8, &metadata, &op)
             .unwrap()
             .replay
     );
+    let id = accepted.jobs[0].attempt.clone();
     drop(archive);
     let archive = Archive::open(path).unwrap();
-    assert_eq!(archive.attempt(&attempt).unwrap()["state"], "paused");
-    let mut revoked = policy.clone();
-    revoked.grant_id = "10000000-0000-0000-0000-000000000002".into();
-    revoked.max_attempts = 0;
-    revoked.max_cycle_units = 0;
-    archive.set_authority(&revoked).unwrap();
-    let activate = PublicOperation::new(
-        "30000000-0000-0000-0000-000000000001",
-        "tournamentai_attempt_recover",
-        &json!({"action":"start_paused"}),
-    )
-    .unwrap();
+    assert_eq!(archive.attempt(&id).unwrap()["state"], "paused");
     archive
-        .activate_public("funded-start", &attempt, false, 1, Some(&activate))
+        .activate_public("start", &id, false, 1, None)
         .unwrap();
-    assert_eq!(archive.authority_info().unwrap()["attemptsUsed"], 0);
-    archive.state(&attempt, "stopped", None).unwrap();
-    assert!(matches!(
-        archive.activate_public("new-retry", &attempt, true, 1, None),
-        Err("authority_exhausted")
-    ));
+    archive.state(&id, "interrupted", Some("test")).unwrap();
+    let retry = archive
+        .activate_public("retry", &id, true, 1, None)
+        .unwrap();
+    assert_ne!(retry.attempt, id);
+    let db = archive.db.lock().unwrap();
     assert_eq!(
-        archive.list(0, None, 100).unwrap()["attempts"]
-            .as_array()
-            .unwrap()
-            .len(),
-        1
+        db.query_row("SELECT COUNT(*) FROM attempt_funding", [], |r| r
+            .get::<_, u64>(0))
+            .unwrap(),
+        0
     );
-    assert!(archive.public_lookup(&op).unwrap().is_some());
-    assert!(matches!(
-        archive.set_authority(&policy),
-        Err("grant_already_used")
-    ));
 }
 #[test]
-fn failed_admission_rolls_back_budget_and_legacy_paused_work_requires_funding() {
-    use crate::research::{Authority, PublicOperation};
-    let path = root();
-    let mut archive = Archive::open(path.clone()).unwrap();
+fn failed_public_admission_rolls_back_operation_and_attempt() {
+    use crate::research::PublicOperation;
+    let mut archive = Archive::open(root()).unwrap();
     let (spec, body, metadata, _) = submission();
-    let policy = Authority {
-        grant_id: "10000000-0000-0000-0000-000000000003".into(),
-        max_attempts: 1,
-        max_cycle_units: 1,
-        max_cycles_per_league: 1,
-        max_leagues_per_experiment: 1,
-        max_workers: 1,
-        max_code_lines: 100,
-        max_constants: 100,
-        max_variables: 100,
-        max_diversity_passes: 100,
-    };
-    archive.set_authority(&policy).unwrap();
     Arc::get_mut(&mut archive).unwrap().fault = Some("error:before_acceptance_commit".into());
     let op = PublicOperation::new(
-        "20000000-0000-0000-0000-000000000003",
+        "10000000-0000-4000-8000-000000000002",
         "tournamentai_experiment_submit",
-        &json!({"test":3}),
+        &json!({"test":2}),
     )
     .unwrap();
     assert!(archive
         .accept_batch_public(&spec, &body, &digest(&body), 1, &metadata, &op)
         .is_err());
-    assert_eq!(archive.authority_info().unwrap()["attemptsUsed"], 0);
     assert!(archive.public_lookup(&op).unwrap().is_none());
     assert!(archive.list(0, None, 100).unwrap()["attempts"]
         .as_array()
@@ -520,54 +442,17 @@ fn failed_admission_rolls_back_budget_and_legacy_paused_work_requires_funding() 
     archive
         .accept_batch_public(&spec, &body, &digest(&body), 1, &metadata, &op)
         .unwrap();
-    assert_eq!(archive.authority_info().unwrap()["attemptsUsed"], 1);
-    drop(archive);
-    let archive = Archive::open(root()).unwrap();
-    let accepted = archive
-        .accept_batch(&spec, &body, &digest(&body), 1, &metadata)
-        .unwrap();
-    let attempt = accepted.jobs[0].attempt.clone();
-    let path = archive.root.clone();
-    drop(archive);
-    let archive = Archive::open(path).unwrap();
-    let mut zero = policy.clone();
-    zero.max_attempts = 0;
-    zero.max_cycle_units = 0;
-    archive.set_authority(&zero).unwrap();
-    assert!(matches!(
-        archive.activate_public("unfunded", &attempt, false, 1, None),
-        Err("authority_exhausted")
-    ));
-    assert_eq!(archive.attempt(&attempt).unwrap()["state"], "paused");
-    let mut funded = policy;
-    funded.grant_id = "10000000-0000-0000-0000-000000000004".into();
-    archive.set_authority(&funded).unwrap();
-    archive
-        .activate_public("funded", &attempt, false, 1, None)
-        .unwrap();
-    assert_eq!(archive.authority_info().unwrap()["cycleUnitsUsed"], 1);
 }
 #[test]
-fn explicit_migration_refuses_unknown_headers_and_is_idempotent_when_current() {
+fn phase8b_refuses_migration_without_writes() {
     let path = root();
-    let archive = Archive::open(path.clone()).unwrap();
-    drop(archive);
-    let original = std::fs::read(path.join("workspace.json")).unwrap();
-    assert_eq!(
-        Archive::migrate(path.clone()).unwrap()["alreadyCurrent"],
-        true
-    );
-    assert_eq!(
-        std::fs::read(path.join("workspace.json")).unwrap(),
-        original
-    );
-    let mut invalid: Value = parse(&original).unwrap();
-    invalid["workspaceFormat"] = json!(123);
-    let invalid = encoded(&invalid).unwrap();
-    std::fs::write(path.join("workspace.json"), &invalid).unwrap();
+    drop(Archive::open(path.clone()).unwrap());
+    let header = std::fs::read(path.join("workspace.json")).unwrap();
+    let catalog = std::fs::read(path.join("catalog.sqlite")).unwrap();
     assert!(matches!(
         Archive::migrate(path.clone()),
-        Err("workspace_header")
+        Err("phase8c_migration_required")
     ));
-    assert_eq!(std::fs::read(path.join("workspace.json")).unwrap(), invalid);
+    assert_eq!(std::fs::read(path.join("workspace.json")).unwrap(), header);
+    assert_eq!(std::fs::read(path.join("catalog.sqlite")).unwrap(), catalog);
 }

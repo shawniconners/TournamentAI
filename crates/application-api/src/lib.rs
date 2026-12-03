@@ -3,12 +3,17 @@
 pub mod cached_input;
 pub mod paths;
 pub mod runtime;
+#[cfg(feature = "verification-fixtures")]
 use cached_input::Store;
 use serde::Deserialize;
 use serde_json::Value;
-use std::{ops::Deref, path::Path, sync::Arc};
+use std::ops::Deref;
+#[cfg(feature = "verification-fixtures")]
+use std::path::Path;
+#[cfg(feature = "verification-fixtures")]
+use std::sync::Arc;
 pub use tournamentai_science_desktop_client::{
-    experiments::Submission, research::ResearchPermissions, Client, Identity, Snapshot, Start,
+    experiments::Submission, Client, Identity, Snapshot, Start,
 };
 
 pub struct Application(Client);
@@ -52,6 +57,7 @@ impl Application {
             .map(|s| s[..32].into())
             .map_err(|_| "OS random seed generation failed.".into())
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn submit(
         &self,
         cache: Arc<Store>,
@@ -80,6 +86,7 @@ impl Application {
             )
             .await
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn start_league(
         &self,
         cache: Arc<Store>,
@@ -106,6 +113,7 @@ impl Application {
     }
 }
 
+#[cfg(feature = "verification-fixtures")]
 async fn snapshot_package(cache: Arc<Store>, id: String, config: Value) -> Result<Vec<u8>, String> {
     tournamentai_science_host::local_input::validate_config(&config)
         .map_err(|_| "Invalid League settings. Nothing started.")?;

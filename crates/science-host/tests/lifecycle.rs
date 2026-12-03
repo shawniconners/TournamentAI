@@ -1,3 +1,5 @@
+// Legacy bulk dataset transport is a controlled verification fixture only.
+#![cfg(feature = "verification-fixtures")]
 #![cfg(windows)]
 use serde_json::{json, Value};
 use std::{
@@ -263,7 +265,7 @@ fn bulk_tamper_interruption_limits_and_responsiveness() {
     let r=s.prepare_bytes("interrupted",&body).await;let o:Offer=serde_json::from_value(r["upload"].clone()).unwrap();
     let duplicate=s.prepare_bytes("interrupted",&body).await;assert!(duplicate["upload"].is_null(), "checked retries must not share a one-use upload token");
     assert_eq!(s.req(Request::Prepare{job:"interrupted".into(),length:body.len(),sha256:digest(b"different")}).await["error"],"request_conflict");
-    let mut pipe=ClientOptions::new().open(&o.pipe).unwrap();protocol::write(&mut pipe,&BulkHeader{protocol:1,token:o.token.clone()}).await.unwrap();pipe.write_u64(body.len() as u64).await.unwrap();pipe.write_u32(100).await.unwrap();pipe.write_all(&body[..5]).await.unwrap();drop(pipe);
+    let mut pipe=ClientOptions::new().open(&o.pipe).unwrap();protocol::write(&mut pipe,&BulkHeader{protocol:protocol::VERSION,token:o.token.clone()}).await.unwrap();pipe.write_u64(body.len() as u64).await.unwrap();pipe.write_u32(100).await.unwrap();pipe.write_all(&body[..5]).await.unwrap();drop(pipe);
     s.phase("failed").await;assert_eq!(s.req(Request::Status).await["status"]["preparedInputs"],0);
     assert!(ClientOptions::new().open(&o.pipe).is_err());
     let r=s.prepare_bytes("wrong-hash",&body).await;let o:Offer=serde_json::from_value(r["upload"].clone()).unwrap();let mut wrong=body.clone();wrong[0]=b'!';let _=transport::upload(&o,&wrong).await;s.phase("failed").await;

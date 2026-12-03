@@ -120,11 +120,3 @@ pub async fn monitor_installation(
     }
     Ok(result)
 }
-#[tauri::command]
-pub fn monitor_owner_tools(window: tauri::WebviewWindow) -> Result<Value, String> {
-    allowed(&window)?;
-    let exe = host()?;
-    Ok(
-        serde_json::json!({"cli":exe.with_file_name("tournamentai-science-cli.exe"),"commands":["authority","preparation-owner","evaluation-owner","acquisition-owner","acquisition-credential","archive-verify","archive-backup","archive-restore","implementations","implementation-export"]}),
-    )
-}

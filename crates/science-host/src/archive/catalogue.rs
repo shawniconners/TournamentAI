@@ -273,8 +273,6 @@ impl Archive {
             [],
             |r| r.get(0),
         ))?;
-        let limit: i64 =
-            sql(db.query_row("SELECT artifact_limit FROM workspace", [], |r| r.get(0)))?;
         let pending:i64=sql(db.query_row("SELECT COUNT(*) FROM attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get(0)))?;
         let implementation_bytes:i64=sql(db.query_row("SELECT COALESCE(SUM(bytes),0) FROM artifacts WHERE kind IN ('implementation-file-v1','implementation-manifest-v1','implementation-file-v2','implementation-manifest-v2')",[],|r|r.get(0)))?;
         let prep_reserved:u64=sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0) FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get(0)))?;
@@ -283,7 +281,7 @@ impl Archive {
         let prep_temporary:u64=sql(db.query_row("SELECT COALESCE(SUM(temporary_reserved_bytes),0) FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get(0)))?;
         let (acq_reserved,acq_temporary):(u64,u64)=sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0), COALESCE(SUM(temporary_reserved_bytes),0) FROM acquisition_attempts",[],|r|Ok((r.get(0)?,r.get(1)?))))?;
         Ok(
-            json!({"registeredArtifactBytes":used,"artifactLimit":limit,"reservedResultBytes":pending as u64*crate::resources::RESULT_RESERVATION_BYTES,"reservedPreparationBytes":prep_reserved,"reservedEvaluationBytes":eval_reserved,"reservedEvaluationTemporaryBytes":eval_temporary,"reservedPreparationTemporaryBytes":prep_temporary,"reservedAcquisitionBytes":acq_reserved,"reservedAcquisitionTemporaryBytes":acq_temporary,"implementationRegisteredBytes":implementation_bytes,"quotaExcludesCatalogAndOrphans":true,"physicalFreeBytes":io(platform::free(&self.root))?,"minimumPhysicalHeadroomBytes":HEADROOM,"units":"bytes; reservations are requirements, not current disk usage"}),
+            json!({"registeredArtifactBytes":used,"reservedResultBytes":pending as u64*crate::resources::RESULT_RESERVATION_BYTES,"reservedPreparationBytes":prep_reserved,"reservedEvaluationBytes":eval_reserved,"reservedEvaluationTemporaryBytes":eval_temporary,"reservedPreparationTemporaryBytes":prep_temporary,"reservedAcquisitionBytes":acq_reserved,"reservedAcquisitionTemporaryBytes":acq_temporary,"implementationRegisteredBytes":implementation_bytes,"quotaExcludesCatalogAndOrphans":true,"physicalFreeBytes":io(platform::free(&self.root))?,"minimumPhysicalHeadroomBytes":HEADROOM,"units":"bytes; reservations are requirements, not current disk usage"}),
         )
     }
 }

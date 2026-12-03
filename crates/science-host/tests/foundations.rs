@@ -258,9 +258,19 @@ fn old_catalog(schema: u32) -> PathBuf {
     let db = rusqlite::Connection::open(root.join("catalog.sqlite")).unwrap();
     db.execute_batch(include_str!("../src/archive/schema.sql"))
         .unwrap();
-    if schema == 2 {
+    if schema >= 2 {
         db.execute_batch(include_str!("../src/archive/schema2.sql"))
             .unwrap();
+    }
+    for (version, sql) in [
+        (3, include_str!("../src/archive/schema3.sql")),
+        (4, include_str!("../src/archive/schema4.sql")),
+        (5, include_str!("../src/archive/schema5.sql")),
+        (6, include_str!("../src/archive/schema6.sql")),
+    ] {
+        if schema >= version {
+            db.execute_batch(sql).unwrap();
+        }
     }
     let id = nonce().unwrap();
     db.execute("INSERT INTO workspace VALUES(?1,0)", [&id])
@@ -277,45 +287,20 @@ fn old_catalog(schema: u32) -> PathBuf {
     root
 }
 #[test]
-fn explicit_schema1_and_schema2_migrations_backup_and_recover() {
-    for schema in [1, 2] {
+fn old_catalogs_are_preserved_until_phase8c_migration() {
+    for schema in 1..=6 {
         let root = old_catalog(schema);
-        let old = std::fs::read(root.join("workspace.json")).unwrap();
+        let header = std::fs::read(root.join("workspace.json")).unwrap();
+        let catalog = std::fs::read(root.join("catalog.sqlite")).unwrap();
         assert!(matches!(
             Archive::open(root.clone()),
             Err("storage_migration_required")
         ));
-        let receipt = Archive::migrate(root.clone()).unwrap();
-        assert_eq!(receipt["migratedFrom"], schema);
-        assert_eq!(receipt["catalogSchema"], SCHEMA);
-        let backup = PathBuf::from(receipt["backup"].as_str().unwrap());
-        assert_eq!(std::fs::read(backup.join("workspace.json")).unwrap(), old);
-        std::fs::write(root.join("workspace.json"), old).unwrap();
-        let archive = Archive::open(root.clone()).unwrap();
-        assert_eq!(archive.info()["catalogSchema"], SCHEMA);
-        drop(archive);
-        assert_eq!(Archive::migrate(root).unwrap()["alreadyCurrent"], true);
-    }
-}
-
-#[test]
-#[cfg(feature = "durability-test")]
-fn migration_failure_rolls_back_or_recovers_committed_catalog() {
-    for point in ["before_commit", "after_commit"] {
-        let root = old_catalog(2);
-        std::fs::write(root.join("schema3-migration.json"), b"{torn").unwrap();
-        let header = std::fs::read(root.join("workspace.json")).unwrap();
-        assert_eq!(
-            Archive::migrate_with_fault(root.clone(), Some(point)),
-            Err("injected_migration_failure")
-        );
+        assert!(matches!(
+            Archive::migrate(root.clone()),
+            Err("phase8c_migration_required")
+        ));
         assert_eq!(std::fs::read(root.join("workspace.json")).unwrap(), header);
-        let db = rusqlite::Connection::open(root.join("catalog.sqlite")).unwrap();
-        let schema: u32 = db
-            .query_row("PRAGMA user_version", [], |r| r.get(0))
-            .unwrap();
-        drop(db);
-        assert_eq!(schema, if point == "before_commit" { 2 } else { SCHEMA });
-        Archive::migrate(root).unwrap();
+        assert_eq!(std::fs::read(root.join("catalog.sqlite")).unwrap(), catalog);
     }
 }

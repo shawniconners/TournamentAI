@@ -1,7 +1,9 @@
 //! Native, bounded manager bridge. Only bulk offers carry scientific payloads.
 use super::*;
 use serde_json::json;
-use tournamentai_science_host::manager::{self, BatchSpec, JobSpec};
+use tournamentai_science_host::manager;
+#[cfg(feature = "verification-fixtures")]
+use tournamentai_science_host::manager::{BatchSpec, JobSpec};
 #[derive(Clone, serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Submission {
@@ -117,6 +119,7 @@ impl Client {
             || v["manager"]["active"].as_u64().unwrap_or(1) > 0
             || v["manager"]["queued"].as_u64().unwrap_or(1) > 0)
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn submit_experiment(
         &self,
         path: &Path,
@@ -149,7 +152,7 @@ impl Client {
         check_profile(&host, profile)?;
         if !matches!(
             host.build.as_ref().and_then(|v| v["version"].as_str()),
-            Some("0.9.0")
+            Some("0.10.0")
         ) {
             return Err(err("This older host can be monitored, canceled and released, but new experiments require the current host. Explicitly release terminal jobs and restart an idle host in Engine Diagnostics; no active League was replaced."));
         }

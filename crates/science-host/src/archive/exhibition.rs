@@ -1,6 +1,6 @@
-//! Immutable evaluation definitions, atomic authority and append-only disclosure.
+//! Immutable evaluation definitions, atomic commitment and append-only disclosure.
 use super::*;
-use crate::exhibition::{self, Job, Policy, Spec, DEFINITION_LIMIT, RESULT_LIMIT};
+use crate::exhibition::{self, ExecutionLimits, Job, Spec, DEFINITION_LIMIT, RESULT_LIMIT};
 use crate::research::PublicOperation;
 use tournamentai_exhibition_v1::{canonical as scientific_json, fingerprint};
 #[cfg(test)]
@@ -16,10 +16,8 @@ type AttemptRow = (
     Option<String>,
     Option<String>,
 );
-fn policy(db: &Connection) -> Result<Policy> {
-    let s:Option<String>=sql(db.query_row("SELECT policy FROM evaluation_grants g JOIN evaluation_owner o ON o.grant_id=g.id WHERE o.singleton=1",[],|r|r.get(0)).optional())?;
-    serde_json::from_str(&s.ok_or("evaluation_authority_required")?)
-        .map_err(|_| "evaluation_policy_corrupt")
+fn limits() -> ExecutionLimits {
+    ExecutionLimits::default()
 }
 fn history_unknown(db: &Connection) -> Result<bool> {
     sql(db.query_row("SELECT EXISTS(SELECT 1 FROM observation_history_gaps) OR EXISTS(SELECT 1 FROM preparation_exposure_state x WHERE NOT EXISTS(SELECT 1 FROM observation_coverage c WHERE c.snapshot_id=x.snapshot_id)) OR EXISTS(SELECT 1 FROM experiments e WHERE NOT EXISTS(SELECT 1 FROM preparation_hoppers h JOIN preparation_studies s ON s.id=h.study_id JOIN observation_coverage c ON c.snapshot_id=s.snapshot_id WHERE h.dataset_version_id=e.dataset_version_id))",[],|r|r.get(0)))
@@ -179,62 +177,9 @@ impl Archive {
         )
     }
     pub fn evaluation_status(&self) -> Result<Value> {
-        self.check_available()?;
-        let db = self.db.lock().unwrap();
-        let p = policy(&db).ok();
-        let history_complete = !history_unknown(&db)?;
-        let mut used = 0u64;
-        let mut work = 0u64;
-        if let Some(p) = &p {
-            (used, work) = sql(db.query_row(
-                "SELECT attempts_used,work_used FROM evaluation_grants WHERE id=?1",
-                [&p.grant_id],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            ))?;
-        }
-        let pending:u64=sql(db.query_row("SELECT COUNT(*) FROM evaluation_attempts WHERE state IN ('queued','running','stop_requested')",[],|r|r.get(0)))?;
-        Ok(
-            json!({"supported":true,"historyCoverageComplete":history_complete,"evaluationApi":1,"contract":exhibition::VERSION,"configured":p.is_some(),"ownerPolicy":p,"defaultPolicy":Policy::default(),"attemptsUsed":used,"workUnitsUsed":work,"attemptsRemaining":p.as_ref().map(|p|p.max_attempts.saturating_sub(used)),"workUnitsRemaining":p.as_ref().map(|p|p.max_work_units.saturating_sub(work)),"pending":pending,"implementationLimits":{"artifactObjectBytes":package::MAX_PACKAGE,"definitionBytes":DEFINITION_LIMIT,"resultBytes":RESULT_LIMIT,"maxCandidates":64,"inputBytes":128*1024*1024,"concurrentEvaluations":1,"verifiedPlatforms":["windows-x64"]},"replenishment":"Owner CLI only; new immutable grants preserve consumption. Replay and funded paused activation are free; fresh retries spend; no refunds."}),
-        )
+        Ok(json!({"supported":true,"version":exhibition::VERSION,"executionLimits":limits()}))
     }
-    pub fn set_evaluation_policy(&self, p: &Policy) -> Result<Value> {
-        self.check_available()?;
-        p.validate()?;
-        if self.preparation_busy()? {
-            return Err("runtime_busy");
-        }
-        let mut db = self.db.lock().unwrap();
-        let text = serde_json::to_string(p).map_err(|_| "evaluation_schema")?;
-        let old: Option<String> = sql(db
-            .query_row(
-                "SELECT policy FROM evaluation_grants WHERE id=?1",
-                [&p.grant_id],
-                |r| r.get(0),
-            )
-            .optional())?;
-        if old.as_ref().is_some_and(|v| v != &text) {
-            return Err("grant_conflict");
-        }
-        let current: Option<String> = sql(db
-            .query_row(
-                "SELECT grant_id FROM evaluation_owner WHERE singleton=1",
-                [],
-                |r| r.get(0),
-            )
-            .optional())?;
-        if old.is_some() && current.as_deref() != Some(&p.grant_id) {
-            return Err("grant_already_used");
-        }
-        let tx = sql(db.transaction())?;
-        sql(tx.execute(
-            "INSERT OR IGNORE INTO evaluation_grants(id,policy) VALUES(?1,?2)",
-            params![p.grant_id, text],
-        ))?;
-        sql(tx.execute("INSERT INTO evaluation_owner VALUES(1,?1) ON CONFLICT(singleton) DO UPDATE SET grant_id=excluded.grant_id",[&p.grant_id]))?;
-        sql(tx.commit())?;
-        drop(db);
-        self.evaluation_status()
-    }
+
     /// Separate operational keys. They never replace original scientific artifacts.
     pub(super) fn record_observation_keys(
         &self,
@@ -401,7 +346,7 @@ impl Archive {
         }
         let evaluation_id = digest(&encoded);
         let db = self.db.lock().unwrap();
-        let p = policy(&db)?;
+        let p = limits();
         let prior: Option<String> = sql(db
             .query_row(
                 "SELECT id FROM evaluations WHERE id=?1",
@@ -422,9 +367,8 @@ impl Archive {
             || balls > p.max_balls
             || bytes > p.max_stage_bytes
             || input > p.max_input_bytes
-            || work > p.max_work_per_attempt
         {
-            reason = Some("evaluation_workload_policy");
+            reason = Some("evaluation_implementation_limit");
         }
         if exposure == "repeated" {
             if spec.research_use != "repeated" {
@@ -434,59 +378,20 @@ impl Archive {
             reason = Some("evaluation_holdout_not_first_use");
         } else if spec.research_use == "repeated" {
             reason = Some("evaluation_no_prior_definition");
-        } else if spec.research_use != "first-use" && !p.allow_exploratory {
-            reason = Some("evaluation_exploratory_authority_required");
-        }
-        let (used, used_work): (u64, u64) = sql(db.query_row(
-            "SELECT attempts_used,work_used FROM evaluation_grants WHERE id=?1",
-            [&p.grant_id],
-            |r| Ok((r.get(0)?, r.get(1)?)),
-        ))?;
-        if exposure != "repeated"
-            && (used >= p.max_attempts || used_work.saturating_add(work) > p.max_work_units)
-        {
-            reason = Some("evaluation_credit_limit");
         }
         let check_digest = fingerprint(
             &json!({"definitionHash":evaluation_id,"researchUse":spec.research_use,"exposure":exposure}),
         );
         Ok(
-            json!({"valid":true,"checkDigest":check_digest,"evaluationId":evaluation_id,"definition":definition,"exposure":exposure,"plannedWorkUnits":work,"workUnitsChargedAtAcceptance":if exposure=="repeated"{0}else{work},"candidateCount":spec.candidates.len(),"totalBalls":balls,"exhibitionBytes":bytes,"inputBytesUpperBound":input,"externalExposure":"unknown","admissionAllowedByBudgetAndExposureNow":reason.is_none(),"admissionReason":reason,"capacityReserved":false,"ownerPolicy":p,"contentValidation":"No sealed observations are read, scored or disclosed by this check. Exact stage schema/order validation occurs in contained execution."}),
+            json!({"valid":true,"checkDigest":check_digest,"evaluationId":evaluation_id,"definition":definition,"exposure":exposure,"plannedWorkUnits":work,"candidateCount":spec.candidates.len(),"totalBalls":balls,"exhibitionBytes":bytes,"inputBytesUpperBound":input,"externalExposure":"unknown","scientificallyEligible":reason.is_none(),"admissionReason":reason,"capacityReserved":false,"executionLimits":p,"contentValidation":"No sealed observations are read, scored or disclosed by this check. Exact stage schema/order validation occurs in contained execution."}),
         )
     }
-    fn evaluation_capacity(&self, db: &Connection, p: &Policy, input: u64) -> Result<()> {
+    fn evaluation_capacity(&self, db: &Connection, p: &ExecutionLimits, input: u64) -> Result<()> {
         let pending:u64=sql(db.query_row("SELECT COUNT(*) FROM evaluation_attempts WHERE state IN ('queued','running','stop_requested')",[],|r|r.get(0)))?;
         if pending >= p.max_pending {
             return Err("evaluation_queue_limit");
         }
-        let reserved:u64=sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0) FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested')",[],|r|r.get(0)))?;
-        let temporary:u64=sql(db.query_row("SELECT COALESCE(SUM(temporary_reserved_bytes),0) FROM (SELECT temporary_reserved_bytes FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM acquisition_attempts)",[],|r|r.get(0)))?;
-        let used: u64 = sql(db.query_row(
-            "SELECT COALESCE(SUM(bytes),0) FROM artifacts WHERE kind LIKE 'evaluation-%'",
-            [],
-            |r| r.get(0),
-        ))?;
-        if used
-            .saturating_add(reserved)
-            .saturating_add(RESULT_LIMIT + DEFINITION_LIMIT)
-            > p.storage_bytes
-        {
-            return Err("evaluation_storage_limit");
-        }
-        if temporary.saturating_add(input) > p.temporary_storage_bytes {
-            return Err("evaluation_temporary_limit");
-        }
-        self.capacity(db, RESULT_LIMIT + DEFINITION_LIMIT + input, 0)?;
-        if io(platform::free(&self.root))?
-            < reserved
-                .saturating_add(temporary)
-                .saturating_add(input)
-                .saturating_add(RESULT_LIMIT + DEFINITION_LIMIT)
-                .saturating_add(p.physical_headroom_bytes)
-        {
-            return Err("insufficient_storage");
-        }
-        Ok(())
+        self.capacity(db, RESULT_LIMIT + DEFINITION_LIMIT + input, 0)
     }
     pub fn evaluation_admit(
         &self,
@@ -500,23 +405,20 @@ impl Archive {
         }
         if let Some(e) = checked["admissionReason"].as_str() {
             return Err(match e {
-                "evaluation_workload_policy" => "evaluation_workload_policy",
+                "evaluation_implementation_limit" => "evaluation_implementation_limit",
                 "evaluation_already_committed_use_repeated" => {
                     "evaluation_already_committed_use_repeated"
                 }
                 "evaluation_holdout_not_first_use" => "evaluation_holdout_not_first_use",
                 "evaluation_no_prior_definition" => "evaluation_no_prior_definition",
-                "evaluation_exploratory_authority_required" => {
-                    "evaluation_exploratory_authority_required"
-                }
-                _ => "evaluation_credit_limit",
+                _ => "evaluation_scientific_contract",
             });
         }
         let evaluation = checked["evaluationId"].as_str().unwrap();
         let definition = &checked["definition"];
         let source = definition["sourceSnapshotId"].as_str().unwrap();
         let mut db = self.db.lock().unwrap();
-        let p = policy(&db)?;
+        let p = limits();
         if checked["exposure"] == "repeated" {
             let tx = sql(db.transaction())?;
             let receipt = json!({"evaluationId":evaluation,"exposure":"repeated","reused":true,"completionEstablished":false});
@@ -566,8 +468,7 @@ impl Archive {
             op,
             &json!({"evaluationId":evaluation,"attemptId":id,"exposure":exposure,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![id,evaluation,op.key(),p.grant_id,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,definition["inputBytesUpperBound"].as_u64()]))?;
-        self.evaluation_charge(&tx, &p, definition["workUnits"].as_u64().unwrap())?;
+        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![id,evaluation,op.key(),Option::<String>::None,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,definition["inputBytesUpperBound"].as_u64()]))?;
         event(
             &tx,
             evaluation,
@@ -579,17 +480,11 @@ impl Archive {
         Ok(Some(Job {
             id,
             evaluation_id: evaluation.into(),
-            policy: p,
+            limits: p,
             implementation,
         }))
     }
-    fn evaluation_charge(&self, db: &Connection, p: &Policy, work: u64) -> Result<()> {
-        let changed=sql(db.execute("UPDATE evaluation_grants SET attempts_used=attempts_used+1,work_used=work_used+?2 WHERE id=?1 AND attempts_used<?3 AND work_used<=?4",params![p.grant_id,work,p.max_attempts,p.max_work_units.checked_sub(work).ok_or("evaluation_credit_limit")?]))?;
-        if changed != 1 {
-            return Err("evaluation_credit_limit");
-        }
-        Ok(())
-    }
+
     pub fn evaluation_job(&self, id: &str) -> Result<Job> {
         let db = self.db.lock().unwrap();
         let (evaluation, p, implementation): (String, String, String) = sql(db.query_row(
@@ -600,7 +495,7 @@ impl Archive {
         Ok(Job {
             id: id.into(),
             evaluation_id: evaluation,
-            policy: serde_json::from_str(&p).map_err(|_| "evaluation_policy_corrupt")?,
+            limits: serde_json::from_str(&p).map_err(|_| "evaluation_policy_corrupt")?,
             implementation,
         })
     }
@@ -663,7 +558,7 @@ impl Archive {
             candidates.push(json!({"championId":c["championId"],"shape":c["controls"]["shape"],"champion":p["player"],"birth":c["controls"]["birth"],"seed":c["controls"]["seed"]}));
         }
         let result = json!({"protocol":1,"evaluationId":job.evaluation_id,"definition":definition,"balls":balls,"candidates":candidates,"targetUnits":m["plan"]["expectedOutput"]["valueColumn"]});
-        if encoded(&result)?.len() as u64 > job.policy.max_input_bytes {
+        if encoded(&result)?.len() as u64 > job.limits.max_input_bytes {
             return Err("evaluation_input_limit");
         }
         Ok(result)
@@ -703,12 +598,8 @@ impl Archive {
                 if bytes.len() as u64 > RESULT_LIMIT {
                     return Err("evaluation_result_limit");
                 }
-                let hash = self.put_with_credit(
-                    &db,
-                    &bytes,
-                    "evaluation-result-v1",
-                    -(RESULT_LIMIT as i64),
-                )?;
+                let hash =
+                    self.put_reserved(&db, &bytes, "evaluation-result-v1", -(RESULT_LIMIT as i64))?;
                 ("completed", None, None, Some(hash))
             }
             Err(e) => (
@@ -785,7 +676,7 @@ impl Archive {
             sql(tx.commit())?;
             return Ok(None);
         }
-        let p = policy(&db)?;
+        let p = limits();
         let input = definition["inputBytesUpperBound"].as_u64().unwrap();
         if input > p.max_input_bytes
             || definition["exhibition"]["bytes"]
@@ -793,9 +684,8 @@ impl Archive {
                 .is_some_and(|n| n > p.max_stage_bytes)
             || definition["exhibition"]["count"].as_u64().unwrap() > p.max_balls
             || definition["candidates"].as_array().unwrap().len() as u64 > p.max_candidates
-            || definition["workUnits"].as_u64().unwrap() > p.max_work_per_attempt
         {
-            return Err("evaluation_workload_policy");
+            return Err("evaluation_implementation_limit");
         }
         if action == "start_paused" {
             if state != "paused" {
@@ -815,22 +705,14 @@ impl Archive {
                 params![id, serde_json::to_string(&p).unwrap()],
             ))?;
             self.capacity(&tx, 0, 0)?;
-            let storage:u64=sql(tx.query_row("SELECT (SELECT COALESCE(SUM(bytes),0) FROM artifacts WHERE kind LIKE 'evaluation-%')+(SELECT COALESCE(SUM(reserved_bytes),0) FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested'))",[],|r|r.get(0)))?;
-            let temporary:u64=sql(tx.query_row("SELECT COALESCE(SUM(temporary_reserved_bytes),0) FROM (SELECT temporary_reserved_bytes FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM acquisition_attempts)",[],|r|r.get(0)))?;
-            if storage > p.storage_bytes {
-                return Err("evaluation_storage_limit");
-            }
-            if temporary > p.temporary_storage_bytes {
-                return Err("evaluation_temporary_limit");
-            }
             Self::public_commit(
                 &tx,
                 op,
-                &json!({"attemptId":id,"evaluationId":job.evaluation_id,"fundedPausedActivation":true}),
+                &json!({"attemptId":id,"evaluationId":job.evaluation_id,"activated":true}),
             )?;
             event(&tx, &job.evaluation_id, Some(id), "activated", json!({}))?;
             sql(tx.commit())?;
-            job.policy = p;
+            job.limits = p;
             return Ok(Some(job));
         }
         if action != "retry"
@@ -846,13 +728,12 @@ impl Archive {
         }
         let fresh = uid()?;
         let tx = sql(db.transaction())?;
-        self.evaluation_charge(&tx, &p, definition["workUnits"].as_u64().unwrap())?;
         Self::public_commit(
             &tx,
             op,
             &json!({"evaluationId":job.evaluation_id,"attemptId":fresh,"retryOf":id,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,retry_of,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![fresh,job.evaluation_id,op.key(),id,p.grant_id,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,input]))?;
+        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,retry_of,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![fresh,job.evaluation_id,op.key(),id,Option::<String>::None,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,input]))?;
         event(
             &tx,
             &job.evaluation_id,
@@ -864,7 +745,7 @@ impl Archive {
         Ok(Some(Job {
             id: fresh,
             evaluation_id: job.evaluation_id,
-            policy: p,
+            limits: p,
             implementation,
         }))
     }
@@ -877,10 +758,10 @@ impl Archive {
             |r| r.get(0),
         ))?;
         Ok(
-            json!({"attemptId":id,"evaluationId":row.0,"state":row.1,"policy":parse(row.2.as_bytes())?,"implementationId":row.3,"operationKey":row.4,"retryOf":row.5,"error":row.6,"errorClass":row.7,"measurement":row.8.map(|s|parse(s.as_bytes())).transpose()?,"exposure":exposure,"externalExposure":"unknown","resultAvailable":row.1=="completed","partialMetricsAvailable":false}),
+            json!({"attemptId":id,"evaluationId":row.0,"state":row.1,"executionLimits":parse(row.2.as_bytes())?,"implementationId":row.3,"operationKey":row.4,"retryOf":row.5,"error":row.6,"errorClass":row.7,"measurement":row.8.map(|s|parse(s.as_bytes())).transpose()?,"exposure":exposure,"externalExposure":"unknown","resultAvailable":row.1=="completed","partialMetricsAvailable":false}),
         )
     }
-    pub fn evaluation_inspect(&self, q: &exhibition::Inspect, results: bool) -> Result<Value> {
+    pub fn evaluation_inspect(&self, q: &exhibition::Inspect) -> Result<Value> {
         self.check_available()?;
         let id = q.id.as_deref().unwrap_or("");
         match q.view.as_str() {
@@ -913,9 +794,6 @@ impl Archive {
                 )
             }
             "result" => {
-                if !results {
-                    return Err("evaluation_results_permission_required");
-                }
                 let mut db = self.db.lock().unwrap();
                 let (evaluation, state, hash): (String, String, Option<String>) = sql(db
                     .query_row(
@@ -949,7 +827,7 @@ impl Archive {
                     &evaluation,
                     Some(id),
                     "delivered",
-                    json!({"offset":offset,"through":end,"permission":"evaluation-results"}),
+                    json!({"offset":offset,"through":end,"surface":"evaluation-results"}),
                 )?;
                 sql(tx.commit())?;
                 Ok(result)

@@ -7,6 +7,7 @@ authors = ["Shawn Conners"]
 description = "Isolated reference-exact tai-reproduction-v2 inheritance and mutation"
 
 [dependencies]
+tournamentai-execution-control = { path = "../execution-control" }
 tournamentai-felt-v1 = { path = "../felt-v1" }
 tournamentai-random-v1 = { path = "../random-v1" }
 tournamentai-weights-v1 = { path = "../weights-v1" }

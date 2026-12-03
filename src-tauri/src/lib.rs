@@ -62,7 +62,6 @@ pub fn run() {
             monitor::monitor_observe,
             monitor::monitor_control,
             monitor::monitor_launch,
-            monitor::monitor_owner_tools,
             monitor::monitor_installation
         ])
         .run(tauri::generate_context!())

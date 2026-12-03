@@ -134,6 +134,9 @@ fn inherit_max(
     let mut values = Vec::with_capacity(a.len());
     let mut from_a = Vec::with_capacity(a.len());
     for (i, &av) in a.iter().enumerate() {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         let bv = *b.get(i).ok_or_else(missing)?;
         let take_a = if av > bv {
             true
@@ -212,6 +215,9 @@ fn inherit_impl(
         },
     };
     for i in 0..n {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         let parent = if from_a.get(i).copied().unwrap_or(false) {
             a
         } else {
@@ -221,6 +227,9 @@ fn inherit_impl(
         set(&mut child, s, i, element)?;
     }
     for m in ARRAYS {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         let (values, _) = inherit_max(
             m.get(a),
             m.get(b),
@@ -257,6 +266,9 @@ fn mutate_impl(
         triggers(Array::Swap.get(&p), rng).map_err(error)
     })?;
     for i in fired {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         let k = position_kind(s, i as f64);
         if k.group_size < 2 {
             continue;
@@ -280,6 +292,9 @@ fn mutate_impl(
     })?;
     let init = birth.initialization.as_ref().unwrap();
     for i in fired {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         let k = position_kind(s, i as f64);
         ctx.run(&format!("mutate/racketReplace/position/{i}"), |rng| {
             let value = if k.kind == "instruction" {
@@ -304,12 +319,18 @@ fn mutate_impl(
         }
     })?;
     for i in fired {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         ctx.run(&format!("mutate/dnaRedistribute/position/{i}"), |rng| {
             let j = other_index(n, i, rng)?;
             pair(&mut p.dna, i, j, rng)
         })?;
     }
     for m in ARRAYS {
+        if tournamentai_execution_control::cancelled() {
+            return Err(error("execution interrupted"));
+        }
         let path = format!("self/{}", m.name());
         let fired = ctx.run(&path, |rng| {
             if n > 1 {
@@ -319,6 +340,9 @@ fn mutate_impl(
             }
         })?;
         for i in fired {
+            if tournamentai_execution_control::cancelled() {
+                return Err(error("execution interrupted"));
+            }
             ctx.run(&format!("{path}/position/{i}"), |rng| {
                 let j = other_index(n, i, rng)?;
                 pair(m.get_mut(&mut p), i, j, rng)

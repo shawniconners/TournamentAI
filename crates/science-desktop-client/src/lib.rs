@@ -179,6 +179,7 @@ struct WireStatus {
 struct Reply {
     ok: bool,
     status: Option<WireStatus>,
+    #[allow(dead_code)] // Historical wire DTO; fixture builds still use bulk uploads.
     upload: Option<Offer>,
     download: Option<Offer>,
     error: Option<String>,
@@ -282,7 +283,7 @@ fn checked(v: Value) -> Result<Reply> {
                 return Err(err("Invalid local League metadata."));
             }
         }
-        if s.protocol != 1
+        if s.protocol != protocol::VERSION
             || (s.host_contract == 3
                 && (s.engine_version.as_deref()
                     != Some(tournamentai_micro_league_v2::CURRENT_ENGINE_VERSION)
@@ -572,12 +573,15 @@ impl Client {
             "Scientific host startup failed. Only this launch was cleaned up.",
         ))
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn start(&self, path: &Path, args: Start) -> Result<Snapshot> {
         self.start_internal(path, args, None).await
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn start_profile(&self, path: &Path, args: Start, profile: &str) -> Result<Snapshot> {
         self.start_internal(path, args, Some(profile)).await
     }
+    #[cfg(feature = "verification-fixtures")]
     async fn start_internal(
         &self,
         path: &Path,
@@ -598,6 +602,7 @@ impl Client {
         )
         .await
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn start_local(
         &self,
         path: &Path,
@@ -608,6 +613,7 @@ impl Client {
         self.start_local_internal(path, request_id, expected, bytes, None)
             .await
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn start_local_profile(
         &self,
         path: &Path,
@@ -619,6 +625,7 @@ impl Client {
         self.start_local_internal(path, request_id, expected, bytes, Some(profile))
             .await
     }
+    #[cfg(feature = "verification-fixtures")]
     async fn start_local_internal(
         &self,
         path: &Path,
@@ -643,6 +650,7 @@ impl Client {
         )
         .await
     }
+    #[cfg(feature = "verification-fixtures")]
     async fn start_bytes(
         &self,
         path: &Path,
@@ -762,6 +770,7 @@ impl Client {
         })?;
         Ok(())
     }
+    #[cfg(feature = "verification-fixtures")]
     pub async fn restart_profile(
         &self,
         expected: Identity,

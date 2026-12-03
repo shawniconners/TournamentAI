@@ -1,5 +1,10 @@
 # Installation and Desktop Codex
 
+This page describes the published `v0.2.2-dev.2` baseline, including its superseded
+grant-based setup. It is retained for that installer. The Phase 8B development
+checkout has no installation/upgrade release; its [new contract](phase8/README.md)
+removes that setup. Do not apply old grants or permission flags to the v2 adapter.
+
 Use the versioned Windows x64 installer supplied with the approved release. Verify
 its SHA-256 against that release's SHA256SUMS.txt using `Get-FileHash -Algorithm SHA256`.
 The developer preview is unsigned; Windows/browser reputation warnings or policy

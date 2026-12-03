@@ -50,4 +50,17 @@ check('finite target cannot be excluded through a date-like key alias',()=>{
 });
 check('unused target derivation cannot exclude otherwise valid original targets',()=>{const unsafe=structuredClone(plan);unsafe.operations.push({type:'sequenceTransform',groupBy:[],orderColumn:'date',valueColumn:'value',transform:'percent-change',as:'unusedChange'},{type:'dropInvalid',columns:['unusedChange'],reason:'unjustified exclusion'});assert.equal(run({task:'practice',plan:unsafe}).status,1);});
 check('missing worker input is operational and never a sealed scientific verdict',()=>{const moved=sourcePath+'.moved';fs.renameSync(sourcePath,moved);try{const r=run({task:'finalize'});assert.deepEqual(r.frames.at(-1),{type:'error',class:'operational',code:'preparation_worker_io_failure'});}finally{fs.renameSync(moved,sourcePath);}});
+
+check('column, cell, input, cell-byte and artifact boundaries fail without truncation',()=>{
+ const cases=[['maxColumns',3,'preparation_shape_limit'],['maxCells',3600,'preparation_shape_limit'],['maxInputBytes',Buffer.byteLength(source),'materialized_input_limit_snapshot_preserved'],['maxCellBytes',10,'cell_byte_limit'],['maxMaterializedCells',3600,'preparation_expansion_limit']];
+ const baseStructure=run({task:'structure'});cases.push(['maxArtifactBytes',Buffer.byteLength(JSON.stringify(baseStructure.artifacts.structure)),'preparation_artifact_limit']);
+ for(const [key,n,code] of cases){assert.equal(run({task:'structure',limits:{...limits,[key]:n}}).status,0,key);const failed=run({task:'structure',limits:{...limits,[key]:n-1}});assert.equal(failed.status,1,key);assert.equal(failed.frames.at(-1).code,code,key);assert(!failed.artifacts.structure,key);}
+});
+check('new public JSON is flat records; historical envelopes retain their parsing contract',()=>{
+ const records=[{date:'2000-01-01',value:1},{date:'2000-01-02',value:2}];
+ const jsonRun=(value,publicFileFormat)=>{const text=JSON.stringify(value);fs.writeFileSync(sourcePath,text);return run({task:'structure',filename:'acquired.json',sha256:crypto.createHash('sha256').update(text).digest('hex'),publicFileFormat});};
+ try {assert.equal(jsonRun(records,'json-records').status,0);for(const bad of [{rows:records},[1,2],[{date:'2000-01-01',value:{nested:1}}]]){const r=jsonRun(bad,'json-records');assert.equal(r.status,1);assert(!r.artifacts.structure);}
+ assert.equal(jsonRun({rows:records},undefined).status,0);
+ }finally{fs.writeFileSync(sourcePath,source);}
+});
 report.passed=report.checks.every(c=>c.passed);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,evidence:path.join(out,'results.json')}));process.exitCode=report.passed?0:1;

@@ -1,3 +1,5 @@
+// Legacy bulk dataset transport is a controlled verification fixture only.
+#![cfg(feature = "verification-fixtures")]
 #![cfg(windows)]
 use serde_json::{json, Value};
 use std::{

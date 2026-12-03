@@ -1,6 +1,6 @@
 //! Catalog and immutable artifacts for local preparation; no computation rules.
 use super::*;
-use crate::preparation::{Check, Define, Job, Policy, CHUNK};
+use crate::preparation::{Check, Define, ExecutionLimits, Job};
 use crate::research::PublicOperation;
 use sha2::{Digest, Sha256};
 type JobRow = (Option<String>, String, String, String, Option<String>);
@@ -129,7 +129,7 @@ impl Archive {
     fn prep_space(
         &self,
         db: &Connection,
-        p: &Policy,
+        p: &ExecutionLimits,
         permanent: u64,
         temporary: u64,
     ) -> Result<()> {
@@ -145,32 +145,23 @@ impl Archive {
         }
         Ok(())
     }
-    fn prep_temporary(&self, db: &Connection, p: &Policy, bytes: u64) -> Result<()> {
+    fn prep_temporary(&self, db: &Connection, p: &ExecutionLimits, bytes: u64) -> Result<()> {
         if bytes > p.temporary_bytes {
-            return Err("preparation_temporary_reservation_limit");
+            return Err("preparation_materialization_envelope");
         }
-        let held:u64=sql(db.query_row("SELECT COALESCE(SUM(temporary_reserved_bytes),0) FROM (SELECT temporary_reserved_bytes FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM evaluation_attempts WHERE state IN ('queued','paused','running','stop_requested') UNION ALL SELECT temporary_reserved_bytes FROM acquisition_attempts)",[],|r|r.get(0)))?;
-        if held.saturating_add(bytes) > p.temporary_storage_bytes {
-            return Err("preparation_temporary_pool_limit");
-        }
-        Ok(())
+        self.capacity(db, bytes, 0)
     }
     pub fn preparation_recover(&self, op: &PublicOperation, id: &str, action: &str) -> Result<Job> {
         self.check_available()?;
         let prior = self.preparation_attempt(id)?;
         let mut job = self.preparation_job(id)?;
         if job.task == "ingest" {
-            return Err("raw_import_retry_requires_owner_selected_file");
+            return Err("retired_local_import_protocol");
         }
         if job.task == "finalize" && prior["errorClass"] == "scientific" {
             return Err("sealed_scientific_failure_is_final");
         }
-        let p = self
-            .preparation_policy()?
-            .ok_or("preparation_authority_required")?;
-        if job.arguments["partition"]["researchUse"] == "exploratory" && !p.allow_exploratory {
-            return Err("exploratory_authority_required");
-        }
+        let p = ExecutionLimits::default();
         let mut db = self.db.lock().unwrap();
         let raw_bytes: u64 = sql(db.query_row(
             "SELECT bytes FROM raw_snapshots WHERE id=?1",
@@ -188,24 +179,6 @@ impl Archive {
         if action == "start_paused" {
             if prior["state"] != "paused" {
                 return Err("preparation_not_paused");
-            }
-            if job.policy.memory_mib > p.memory_mib
-                || job.policy.concurrency > p.concurrency
-                || job.policy.cpu_seconds > p.cpu_seconds
-                || job.policy.wall_seconds > p.wall_seconds
-                || job.policy.max_rows > p.max_rows
-                || job.policy.max_columns > p.max_columns
-                || job.policy.max_cells > p.max_cells
-                || job.policy.max_generated_rows > p.max_generated_rows
-                || job.policy.max_periods > p.max_periods
-                || job.policy.max_series > p.max_series
-                || job.policy.max_balls > p.max_balls
-                || job.policy.max_materialized_cells > p.max_materialized_cells
-                || job.policy.max_cell_bytes > p.max_cell_bytes
-                || job.policy.max_artifact_bytes > p.max_artifact_bytes
-                || job.policy.physical_headroom_bytes > p.physical_headroom_bytes
-            {
-                return Err("paused_work_exceeds_current_policy");
             }
             self.prep_temporary(&db, &p, temporary)?;
             self.prep_space(&db, &p, 0, temporary)?;
@@ -226,7 +199,7 @@ impl Archive {
             Self::public_commit(
                 &tx,
                 op,
-                &json!({"attemptId":id,"fundedActivation":true,"completionEstablished":false}),
+                &json!({"attemptId":id,"completionEstablished":false}),
             )?;
             sql(tx.execute(
                 "UPDATE preparation_attempts SET state='queued',temporary_reserved_bytes=?2 WHERE id=?1",
@@ -240,14 +213,6 @@ impl Archive {
                 .contains(&prior["state"].as_str().unwrap_or(""))
         {
             return Err("preparation_retry_state");
-        }
-        let used: u64 = sql(db.query_row(
-            "SELECT attempts_used FROM preparation_grants WHERE id=?1",
-            [&p.grant_id],
-            |r| r.get(0),
-        ))?;
-        if used >= p.max_attempts {
-            return Err("preparation_admission_budget");
         }
         let reserved = p.max_artifact_bytes * if job.task == "finalize" { 16 } else { 4 };
         self.prep_capacity(&db, reserved, false, &p)?;
@@ -270,18 +235,14 @@ impl Archive {
             op,
             &json!({"attemptId":fresh,"retryOf":id,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,retry_of,grant_id,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,'queued',?9,?10)",params![fresh,job.study,job.task,op.key(),id,p.grant_id,serde_json::to_string(&p).unwrap(),job.arguments.to_string(),reserved,implementation]))?;
+        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,retry_of,grant_id,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,'queued',?9,?10)",params![fresh,job.study,job.task,op.key(),id,Option::<String>::None,serde_json::to_string(&p).unwrap(),job.arguments.to_string(),reserved,implementation]))?;
         sql(tx.execute(
             "UPDATE preparation_attempts SET temporary_reserved_bytes=?2 WHERE id=?1",
             params![fresh, temporary],
         ))?;
-        sql(tx.execute(
-            "UPDATE preparation_grants SET attempts_used=attempts_used+1 WHERE id=?1",
-            [&p.grant_id],
-        ))?;
         sql(tx.commit())?;
         job.id = fresh;
-        job.policy = p;
+        job.limits = p;
         job.implementation = implementation;
         Ok(job)
     }
@@ -302,7 +263,7 @@ impl Archive {
         } else {
             &state
         };
-        let receipt = json!({"attemptId":id,"state":new,"cancellationRequested":new=="stop_requested","completedResultPreserved":new=="completed","refund":false});
+        let receipt = json!({"attemptId":id,"state":new,"cancellationRequested":new=="stop_requested","completedResultPreserved":new=="completed"});
         let tx = sql(db.transaction())?;
         sql(tx.execute("UPDATE preparation_attempts SET state=?2,reserved_bytes=CASE WHEN ?2='stopped' THEN 0 ELSE reserved_bytes END,temporary_reserved_bytes=CASE WHEN ?2='stopped' THEN 0 ELSE temporary_reserved_bytes END WHERE id=?1",params![id,new]))?;
         Self::public_commit(&tx, op, &receipt)?;
@@ -320,9 +281,7 @@ impl Archive {
             return Err("preparation_frozen_intent");
         }
         let info = self.preparation_snapshot(study["snapshotId"].as_str().unwrap())?;
-        let p = self
-            .preparation_policy()?
-            .ok_or("preparation_authority_required")?;
+        let p = ExecutionLimits::default();
         if info["bytes"].as_u64().unwrap() > p.max_input_bytes {
             return Err("materialized_input_limit_snapshot_preserved");
         }
@@ -378,7 +337,7 @@ impl Archive {
         let spec = json!({"contract":crate::preparation::CONTRACT,"studyId":q.study_id,"definitionId":study["definitionId"],"partitionId":study["partitionId"],"snapshotId":study["snapshotId"],"task":q.task,"options":q.options,"worker":crate::preparation::worker::identity()});
         let check_digest = digest(&encoded(&spec)?);
         Ok(
-            json!({"valid":true,"checkDigest":check_digest,"spec":spec,"planDigest":plan_digest,"contentValidation":"Deferred to bounded trusted worker; this check does not parse, execute, disclose, reserve or admit.","capacityReserved":false,"ownerPolicy":p,"nativeExecutionBoundaryBytes":crate::local_input::MAX_STAGES}),
+            json!({"valid":true,"checkDigest":check_digest,"spec":spec,"planDigest":plan_digest,"contentValidation":"Deferred to bounded trusted worker; this check does not parse, execute, disclose, reserve or admit.","capacityReserved":false,"executionLimits":p,"nativeExecutionBoundaryBytes":crate::local_input::MAX_STAGES}),
         )
     }
     pub fn preparation_admit(
@@ -393,7 +352,7 @@ impl Archive {
             return Err("preparation_specification_changed");
         }
         let mut db = self.db.lock().unwrap();
-        let p = Self::prep_policy_db(&db)?.ok_or("preparation_authority_required")?;
+        let p = ExecutionLimits::default();
         let study = self.prep_study_db(&db, &q.study_id)?;
         if study["definitionId"] != checked["spec"]["definitionId"] {
             return Err("preparation_revision_conflict");
@@ -406,14 +365,6 @@ impl Archive {
         if pending >= p.max_pending as u64 {
             return Err("preparation_queue_limit");
         }
-        let used: u64 = sql(db.query_row(
-            "SELECT attempts_used FROM preparation_grants WHERE id=?1",
-            [&p.grant_id],
-            |r| r.get(0),
-        ))?;
-        if used >= p.max_attempts {
-            return Err("preparation_admission_budget");
-        }
         let reserve = p.max_artifact_bytes * if q.task == "finalize" { 16 } else { 4 };
         self.prep_capacity(&db, reserve, false, &p)?;
         self.capacity(&db, 0, reserve as i64)?;
@@ -425,9 +376,6 @@ impl Archive {
         let temp = raw_bytes + p.max_artifact_bytes;
         self.prep_temporary(&db, &p, temp)?;
         self.prep_space(&db, &p, reserve, temp)?;
-        if study["definition"]["researchUse"] == "exploratory" && !p.allow_exploratory {
-            return Err("exploratory_authority_required");
-        }
         if ["profile", "practice", "finalize"].contains(&q.task.as_str()) {
             let index = self.preparation_read(
                 study["partitionId"]
@@ -460,11 +408,11 @@ impl Archive {
         let id = uid()?;
         let hopper = uid()?;
         let hopper_id = format!(
-            "{}-{}-{}-{}-{}",
+            "{}-{}-4{}-8{}-{}",
             &hopper[..8],
             &hopper[8..12],
-            &hopper[12..16],
-            &hopper[16..20],
+            &hopper[12..15],
+            &hopper[16..19],
             &hopper[20..32]
         );
         let created: String = sql(db.query_row(
@@ -511,14 +459,10 @@ impl Archive {
             op,
             &json!({"attemptId":id,"studyId":q.study_id,"task":q.task,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,grant_id,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![id,q.study_id,q.task,op.key(),p.grant_id,serde_json::to_string(&p).unwrap(),args.to_string(),reserve,implementation]))?;
+        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,grant_id,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![id,q.study_id,q.task,op.key(),Option::<String>::None,serde_json::to_string(&p).unwrap(),args.to_string(),reserve,implementation]))?;
         sql(tx.execute(
             "UPDATE preparation_attempts SET temporary_reserved_bytes=?2 WHERE id=?1",
             params![id, temp],
-        ))?;
-        sql(tx.execute(
-            "UPDATE preparation_grants SET attempts_used=attempts_used+1 WHERE id=?1",
-            [&p.grant_id],
         ))?;
         if ["profile", "practice", "finalize"].contains(&q.task.as_str()) {
             self.observation_development(&tx, study["snapshotId"].as_str().unwrap(), "practice")?;
@@ -529,7 +473,7 @@ impl Archive {
                 study: Some(q.study_id.clone()),
                 task: q.task.clone(),
                 arguments: args.clone(),
-                policy: p.clone(),
+                limits: p.clone(),
                 implementation: implementation.clone(),
             };
             self.prep_record_exposure(
@@ -545,7 +489,7 @@ impl Archive {
             study: Some(q.study_id.clone()),
             task: q.task.clone(),
             arguments: args,
-            policy: p,
+            limits: p,
             implementation,
         })
     }
@@ -558,7 +502,7 @@ impl Archive {
             study,
             task,
             arguments: parse(args.as_bytes())?,
-            policy: serde_json::from_str(&p).map_err(|_| "preparation_policy_corrupt")?,
+            limits: serde_json::from_str(&p).map_err(|_| "preparation_policy_corrupt")?,
             implementation: implementation.unwrap_or_default(),
         })
     }
@@ -585,11 +529,11 @@ impl Archive {
         Ok(())
     }
     pub fn preparation_artifact(&self, job: &Job, bytes: &[u8], name: &str) -> Result<String> {
-        if bytes.len() as u64 > job.policy.max_artifact_bytes {
+        if bytes.len() as u64 > job.limits.max_artifact_bytes {
             return Err("preparation_artifact_limit");
         }
         let db = self.db.lock().unwrap();
-        let hash = self.put_with_credit(
+        let hash = self.put_reserved(
             &db,
             bytes,
             &format!("preparation-{name}-v2"),
@@ -706,7 +650,7 @@ impl Archive {
             union.push((lo, hi));
         }
         let bytes = encoded(&json!({"format":"raw-exposure-union-v1","ranges":union}))?;
-        let hash = self.put_with_credit(
+        let hash = self.put_reserved(
             db,
             &bytes,
             "preparation-exposure-union-v1",
@@ -733,7 +677,7 @@ impl Archive {
             [&job.id],
             |r| r.get(0),
         ))?;
-        if job.task != "ingest" && ["stopped", "stop_requested"].contains(&current.as_str()) {
+        if ["stopped", "stop_requested"].contains(&current.as_str()) {
             outcome = Err("cancelled");
         }
         if let (Ok(outputs), Some(study)) = (&outcome, &job.study) {
@@ -914,11 +858,7 @@ impl Archive {
             json!({"hopperId":id,"frozenDatasetId":frozen_id,"recipeId":recipe_id,"nativeProjection":projection,"nativeCompatibilityReason":reason,"researchUse":job.arguments["partition"]["researchUse"]}),
         )
     }
-    pub fn preparation_inspect(
-        &self,
-        q: &crate::preparation::Inspect,
-        practice: bool,
-    ) -> Result<Value> {
+    pub fn preparation_inspect(&self, q: &crate::preparation::Inspect) -> Result<Value> {
         let limit = q.limit.unwrap_or(10);
         if limit == 0 || limit > 10 {
             return Err("preparation_page_limit");
@@ -1058,9 +998,6 @@ impl Archive {
         if !["profile", "sample", "reconciliation"].contains(&q.view.as_str()) {
             return Err("preparation_view");
         }
-        if !practice {
-            return Err("practice_disclosure_permission_required");
-        }
         let job = self.preparation_job(id)?;
         if !["profile", "practice"].contains(&job.task.as_str()) {
             return Err("practice_view_only");
@@ -1104,7 +1041,7 @@ impl Archive {
                         Value::Object(chosen.iter().map(|c| (c.clone(), r[c].clone())).collect())
                     })
                     .collect::<Vec<_>>();
-                data = json!({"columns":chosen,"sampleRows":rows,"samplePolicy":"fixed deterministic Practice sample; not computation sampling"});
+                data = json!({"columns":chosen,"sampleRows":rows,"sampleExecutionLimits":"fixed deterministic Practice sample; not computation sampling"});
             } else {
                 data.as_object_mut().unwrap().remove("sampleRows");
                 data["columns"] = json!(data["columns"]
@@ -1116,143 +1053,29 @@ impl Archive {
                     .collect::<Vec<_>>());
             }
         }
-        let view = digest(&encoded(
-            &json!({"artifact":artifact,"view":q.view,"data":data}),
-        )?);
-        let sample_cells = if q.view == "sample" {
-            data["sampleRows"].as_array().map_or(0, |a| {
-                a.len() * data["columns"].as_array().map_or(0, Vec::len)
-            }) as u64
-        } else {
-            data["columns"].as_array().map_or(0, |a| {
-                a.iter()
-                    .map(|c| {
-                        c["samples"].as_array().map_or(0, Vec::len)
-                            + c["topValues"].as_array().map_or(0, Vec::len)
-                    })
-                    .sum::<usize>()
-            }) as u64
-        };
-        if encoded(&data)?.len() > crate::preparation::MAX_REPLY - 1024 {
-            return Err("preparation_view_response_limit");
-        }
-        let mut db = self.db.lock().unwrap();
-        let p = Self::prep_policy_db(&db)?.ok_or("preparation_authority_required")?;
         let study = job.study.ok_or("preparation_view_unavailable")?;
-        let snapshot = job.arguments["snapshotId"].as_str().ok_or("raw_manifest")?;
-        let (used, views): (u64, String) = sql(db.query_row(
-            "SELECT sample_cells,views FROM preparation_exposure_state WHERE snapshot_id=?1",
-            [snapshot],
-            |r| Ok((r.get(0)?, r.get(1)?)),
-        ))?;
-        let mut views: Vec<String> =
-            serde_json::from_str(&views).map_err(|_| "disclosure_catalog")?;
-        if !views.contains(&view) {
-            if views.len() as u64 >= p.max_views || used + sample_cells > p.max_sample_cells {
-                return Err("practice_disclosure_budget");
-            }
-            views.push(view.clone());
-            let tx = sql(db.transaction())?;
-            sql(tx.execute("UPDATE preparation_exposure_state SET sample_cells=sample_cells+?2,views=?3 WHERE snapshot_id=?1",params![snapshot,sample_cells,serde_json::to_string(&views).unwrap()]))?;
-            sql(tx.commit())?;
-        }
         Ok(
-            json!({"scope":"practice","studyId":study,"viewId":view,"data":data,"displayStringsMayBeClipped":true,"entirePracticeCohortUsedForDevelopment":true}),
+            json!({"scope":"practice","studyId":study,"data":data,"displayStringsMayBeClipped":true,"entirePracticeCohortUsedForDevelopment":true}),
         )
     }
-    pub fn preparation_policy(&self) -> Result<Option<Policy>> {
-        let db = self.db.lock().unwrap();
-        Self::prep_policy_db(&db)
-    }
-    fn prep_policy_db(db: &Connection) -> Result<Option<Policy>> {
-        let s:Option<String>=sql(db.query_row("SELECT policy FROM preparation_grants g JOIN preparation_owner p ON p.grant_id=g.id WHERE p.singleton=1",[],|r|r.get(0)).optional())?;
-        s.map(|s| serde_json::from_str(&s).map_err(|_| "preparation_policy_corrupt"))
-            .transpose()
-    }
+
     pub fn preparation_busy(&self) -> Result<bool> {
         let db = self.db.lock().unwrap();
         Ok(sql(db.query_row("SELECT (SELECT COUNT(*) FROM preparation_attempts WHERE state IN ('queued','running','stop_requested'))+(SELECT COUNT(*) FROM evaluation_attempts WHERE state IN ('queued','running','stop_requested'))+(SELECT COUNT(*) FROM acquisition_attempts WHERE state IN ('queued','running','stop_requested'))",[],|r|r.get::<_,i64>(0)))?>0)
     }
     pub fn preparation_status(&self) -> Result<Value> {
-        let db = self.db.lock().unwrap();
-        let p = Self::prep_policy_db(&db)?;
-        let used = if let Some(p) = &p {
-            sql(db.query_row(
-                "SELECT attempts_used FROM preparation_grants WHERE id=?1",
-                [&p.grant_id],
-                |r| r.get::<_, u64>(0),
-            ))?
-        } else {
-            0
-        };
-        let pending:u64=sql(db.query_row("SELECT COUNT(*) FROM preparation_attempts WHERE state IN ('queued','running','stop_requested')",[],|r|r.get(0)))?;
         Ok(
-            json!({"supported":true,"contract":crate::preparation::CONTRACT,"configured":p.is_some(),"ownerPolicy":p,"defaultPolicy":if p.is_none(){Some(Policy::default())}else{None},"attemptsUsed":used,"attemptsRemaining":p.as_ref().map(|p|p.max_attempts.saturating_sub(used)),"definitionChangesUsed":if let Some(p)=&p{sql(db.query_row("SELECT definitions_used FROM preparation_grants WHERE id=?1",[&p.grant_id],|r|r.get::<_,u64>(0)))?}else{0},"pending":pending,
-          "implementationLimits":{"materializedWorker":true,"artifactObjectBytes":package::MAX_PACKAGE,"nativePracticeChampionshipBytes":crate::local_input::MAX_STAGES,"DataPlanOperations":30,"maxVerifiedPlatforms":["windows-x64"],"noOutOfCoreTransforms":true},
-          "resourceMeaning":"Memory/CPU/time/shape/storage are separate owner policies. Hard implementation safety envelopes are validated by owner-policy. Raw ingestion does not use maxInputBytes. No scientific rally cutoff.","replenishment":"owner CLI only; a new immutable grant; accepted replay and funded paused activation are free; fresh retries consume; no refunds"}),
+            json!({"supported":true,"contract":crate::preparation::CONTRACT,"executionLimits":ExecutionLimits::default(),"implementationLimits":{"materializedWorker":true,"noOutOfCoreTransforms":true}}),
         )
     }
-    pub fn set_preparation_policy(&self, policy: &Policy) -> Result<Value> {
-        self.check_available()?;
-        policy.validate()?;
-        if self.preparation_busy()? {
-            return Err("preparation_busy");
-        }
-        let mut db = self.db.lock().unwrap();
-        let encoded = serde_json::to_string(policy).map_err(|_| "preparation_schema")?;
-        let old: Option<String> = sql(db
-            .query_row(
-                "SELECT policy FROM preparation_grants WHERE id=?1",
-                [&policy.grant_id],
-                |r| r.get(0),
-            )
-            .optional())?;
-        if old.as_ref().is_some_and(|s| s != &encoded) {
-            return Err("grant_conflict");
-        }
-        let current: Option<String> = sql(db
-            .query_row(
-                "SELECT grant_id FROM preparation_owner WHERE singleton=1",
-                [],
-                |r| r.get(0),
-            )
-            .optional())?;
-        if old.is_some() && current.as_deref() != Some(&policy.grant_id) {
-            return Err("grant_already_used");
-        }
-        let tx = sql(db.transaction())?;
-        sql(tx.execute(
-            "INSERT OR IGNORE INTO preparation_grants(id,policy) VALUES(?1,?2)",
-            params![policy.grant_id, encoded],
-        ))?;
-        sql(tx.execute("INSERT INTO preparation_owner(singleton,grant_id) VALUES(1,?1) ON CONFLICT(singleton) DO UPDATE SET grant_id=excluded.grant_id",[&policy.grant_id]))?;
-        sql(tx.commit())?;
-        drop(db);
-        self.preparation_status()
-    }
-    fn prep_capacity(&self, db: &Connection, additional: u64, raw: bool, p: &Policy) -> Result<()> {
-        let pattern = if raw { "raw-%" } else { "preparation-%" };
-        let used: u64 = sql(db.query_row(
-            "SELECT COALESCE(SUM(bytes),0) FROM artifacts WHERE kind LIKE ?1",
-            [pattern],
-            |r| r.get(0),
-        ))?;
-        let reserved:u64=sql(db.query_row("SELECT COALESCE(SUM(reserved_bytes),0) FROM preparation_attempts WHERE state IN ('queued','paused','running','stop_requested') AND (task='ingest')=?1",[raw],|r|r.get(0)))?;
-        let limit = if raw {
-            p.raw_storage_bytes
-        } else {
-            p.preparation_storage_bytes
-        };
-        if used.saturating_add(reserved).saturating_add(additional) > limit {
-            return Err("preparation_storage_allowance");
-        }
-        if io(platform::free(&self.root))?
-            < additional
-                .saturating_add(reserved)
-                .saturating_add(p.physical_headroom_bytes)
-        {
-            return Err("insufficient_storage");
-        }
+
+    fn prep_capacity(
+        &self,
+        db: &Connection,
+        additional: u64,
+        _raw: bool,
+        _p: &ExecutionLimits,
+    ) -> Result<()> {
         self.capacity(db, additional, 0)
     }
     pub fn preparation_snapshot(&self, id: &str) -> Result<Value> {
@@ -1265,152 +1088,23 @@ impl Archive {
             )
             .optional())?;
         let (manifest, bytes, filename) = row.ok_or("unknown_raw_snapshot")?;
+        let definition:Option<String>=sql(db.query_row("SELECT r.definition_hash FROM acquisition_attempts a JOIN acquisition_runs r ON r.id=a.run_id WHERE a.state='completed' AND json_extract(a.result,'$.snapshotId')=?1 ORDER BY a.created_at DESC LIMIT 1",[id],|r|r.get(0)).optional())?;
+        let public_format = definition
+            .map(|hash| self.read_hash(&hash).and_then(|b| parse(&b)))
+            .transpose()?
+            .filter(|d| d["version"] == crate::acquisition::VERSION)
+            .map(|d| d["format"].clone());
         Ok(
-            json!({"snapshotId":id,"sha256":id,"manifestId":manifest,"bytes":bytes,"filename":filename}),
+            json!({"snapshotId":id,"sha256":id,"manifestId":manifest,"bytes":bytes,"filename":filename,"publicFileFormat":public_format}),
         )
     }
-    pub fn preparation_raw_admit(
-        &self,
-        op: &PublicOperation,
-        path: &Path,
-        filename: &str,
-    ) -> Result<Job> {
-        self.check_available()?;
-        io(platform::checked(path))?;
-        let meta = io(std::fs::metadata(path))?;
-        if !meta.is_file() || filename.is_empty() || filename.len() > 300 {
-            return Err("raw_input_file");
-        }
-        let p = self
-            .preparation_policy()?
-            .ok_or("preparation_authority_required")?;
-        if meta.len() == 0 || meta.len() > p.max_raw_bytes {
-            return Err("raw_storage_input_policy");
-        }
-        let id = uid()?;
-        let chunks = meta.len().div_ceil(CHUNK as u64);
-        if chunks > 200_000 {
-            return Err("raw_manifest_implementation_limit");
-        }
-        let manifest_reserve = (chunks * 128 + 4096).min(package::MAX_PACKAGE as u64);
-        let reserve = meta.len().saturating_add(manifest_reserve);
-        let mut db = self.db.lock().unwrap();
-        self.prep_capacity(&db, reserve, true, &p)?;
-        let pending:u64=sql(db.query_row("SELECT COUNT(*) FROM preparation_attempts WHERE state IN ('queued','running','stop_requested')",[],|r|r.get(0)))?;
-        if pending >= p.max_pending as u64 {
-            return Err("preparation_queue_limit");
-        }
-        let temp = (CHUNK as u64).max(manifest_reserve);
-        self.prep_temporary(&db, &p, temp)?;
-        self.prep_space(&db, &p, reserve, temp)?;
-        self.capacity(
-            &db,
-            0,
-            reserve.try_into().map_err(|_| "raw_storage_input_policy")?,
-        )?;
-        let args = json!({"path":path,"filename":filename,"bytes":meta.len(),"manifestReserve":manifest_reserve});
-        let tx = sql(db.transaction())?;
-        Self::public_commit(
-            &tx,
-            op,
-            &json!({"attemptId":id,"completionEstablished":false}),
-        )?;
-        sql(tx.execute("INSERT INTO preparation_attempts(id,task,operation_key,policy,arguments,state,reserved_bytes) VALUES(?1,'ingest',?2,?3,?4,'queued',?5)",params![id,op.key(),serde_json::to_string(&p).unwrap(),args.to_string(),reserve]))?;
-        sql(tx.execute(
-            "UPDATE preparation_attempts SET temporary_reserved_bytes=?2 WHERE id=?1",
-            params![id, temp],
-        ))?;
-        sql(tx.commit())?;
-        Ok(Job {
-            id,
-            study: None,
-            task: "ingest".into(),
-            arguments: args,
-            policy: p,
-            implementation: String::new(),
-        })
-    }
-    pub fn preparation_ingest(&self, job: &Job, cancel: &AtomicBool) -> Result<Value> {
-        let path = PathBuf::from(text(&job.arguments, "path", 4096)?);
-        io(platform::checked(&path))?;
-        #[cfg(windows)]
-        let mut input = {
-            use std::os::windows::fs::OpenOptionsExt;
-            io(std::fs::OpenOptions::new()
-                .read(true)
-                .share_mode(1)
-                .custom_flags(0x00200000)
-                .open(&path))?
-        };
-        #[cfg(not(windows))]
-        let mut input = io(File::open(&path))?;
-        let size = io(input.metadata())?.len();
-        if size != job.arguments["bytes"].as_u64().ok_or("raw_input_changed")? {
-            return Err("raw_input_changed");
-        }
-        let mut chunks = Vec::new();
-        let mut buffer = vec![0; CHUNK];
-        let mut sha = Sha256::new();
-        let mut total = 0u64;
-        let began = std::time::Instant::now();
-        loop {
-            if cancel.load(Ordering::Acquire) {
-                return Err("cancelled");
-            }
-            if began.elapsed().as_secs() >= job.policy.wall_seconds {
-                return Err("preparation_duration_limit");
-            }
-            let mut n = 0;
-            while n < buffer.len() {
-                let r = io(input.read(&mut buffer[n..]))?;
-                if r == 0 {
-                    break;
-                }
-                n += r;
-            }
-            if n == 0 {
-                break;
-            }
-            total += n as u64;
-            if total > size {
-                return Err("raw_input_changed");
-            }
-            sha.update(&buffer[..n]);
-            let db = self.db.lock().unwrap();
-            let h = self.put_with_credit(&db, &buffer[..n], "raw-chunk-v1", -(n as i64))?;
-            sql(db.execute("UPDATE preparation_attempts SET reserved_bytes=MAX(0,reserved_bytes-?2) WHERE id=?1",params![job.id,n as u64]))?;
-            chunks.push(json!({"sha256":h,"bytes":n}));
-            if chunks.len() > 200_000 {
-                return Err("raw_manifest_implementation_limit");
-            }
-        }
-        if total != size {
-            return Err("raw_input_changed");
-        }
-        let hash = format!("{:x}", sha.finalize());
-        let manifest = json!({"format":"tournamentai-raw-snapshot-v1","sha256":hash,"bytes":total,"chunkBytes":CHUNK,"chunks":chunks});
-        let mut db = self.db.lock().unwrap();
-        let mh = self.put_with_credit(
-            &db,
-            &encoded(&manifest)?,
-            "raw-manifest-v1",
-            -(job.arguments["manifestReserve"]
-                .as_u64()
-                .ok_or("raw_manifest")? as i64),
-        )?;
-        let tx = sql(db.transaction())?;
-        sql(tx.execute("INSERT OR IGNORE INTO raw_snapshots(id,manifest_hash,bytes,filename) VALUES(?1,?2,?3,?4)",params![hash,mh,total,job.arguments["filename"].as_str()]))?;
-        sql(tx.commit())?;
-        drop(db);
-        self.preparation_snapshot(&hash)
-    }
+
     pub fn preparation_materialize(
         &self,
         snapshot: &str,
         destination: &Path,
         max: u64,
         cancel: &AtomicBool,
-        deadline: std::time::Instant,
     ) -> Result<Value> {
         let info = self.preparation_snapshot(snapshot)?;
         if info["bytes"].as_u64().ok_or("raw_manifest")? > max {
@@ -1423,9 +1117,6 @@ impl Archive {
         for part in manifest["chunks"].as_array().ok_or("raw_manifest")? {
             if cancel.load(Ordering::Acquire) {
                 return Err("cancelled");
-            }
-            if std::time::Instant::now() >= deadline {
-                return Err("preparation_duration_limit");
             }
             let bytes = self.read_hash(part["sha256"].as_str().ok_or("raw_manifest")?)?;
             if part["bytes"] != bytes.len() {
@@ -1455,23 +1146,13 @@ impl Archive {
     }
     pub fn preparation_define(&self, op: &PublicOperation, q: &Define) -> Result<Value> {
         self.check_available()?;
-        let policy = self
-            .preparation_policy()?
-            .ok_or("preparation_authority_required")?;
+        let policy = ExecutionLimits::default();
         if encoded(&q.definition)?.len() > 24 * 1024 {
             return Err("preparation_definition_limit");
         }
         let mut db = self.db.lock().unwrap();
         if let Some(old) = Self::lookup(&db, &op.key(), &op.commitment)? {
             return Ok(old);
-        }
-        let changes: u64 = sql(db.query_row(
-            "SELECT definitions_used FROM preparation_grants WHERE id=?1",
-            [&policy.grant_id],
-            |r| r.get(0),
-        ))?;
-        if changes >= policy.max_definition_changes {
-            return Err("preparation_definition_budget");
         }
         let (id, snapshot, revision, mut head) = if q.action == "study" {
             object_keys(&q.definition, &["title", "goal", "researchUse"])?;
@@ -1480,9 +1161,6 @@ impl Archive {
             let research = text(&q.definition, "researchUse", 20)?;
             if research != "predictive" && research != "exploratory" {
                 return Err("preparation_research_use");
-            }
-            if research == "exploratory" && !policy.allow_exploratory {
-                return Err("exploratory_authority_required");
             }
             let snapshot = q
                 .snapshot_id
@@ -1624,10 +1302,6 @@ impl Archive {
             params![id, rev, hash],
         ))?;
         let receipt = json!({"studyId":id,"revision":rev,"definitionId":hash});
-        sql(tx.execute(
-            "UPDATE preparation_grants SET definitions_used=definitions_used+1 WHERE id=?1",
-            [&policy.grant_id],
-        ))?;
         Self::public_commit(&tx, op, &receipt)?;
         sql(tx.commit())?;
         Ok(receipt)

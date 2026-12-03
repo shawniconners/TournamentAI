@@ -10,6 +10,9 @@ description = "Shared native TournamentAI application operations and scientific 
 name = "tournamentai-science-cli"
 path = "src/main.rs"
 
+[features]
+verification-fixtures = ["tournamentai-science-desktop-client/verification-fixtures", "tournamentai-science-host/verification-fixtures"]
+
 [dependencies]
 tournamentai-science-desktop-client = { path = "../science-desktop-client" }
 tournamentai-science-host = { path = "../science-host" }

@@ -28,8 +28,7 @@ pub fn files() -> Result<Vec<(String, PathBuf)>, &'static str> {
         root
     } else {
         std::fs::canonicalize(
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("../../target/preparation"),
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/preparation"),
         )
         .map_err(|_| "preparation_package_missing")?
     };
@@ -503,7 +502,7 @@ pub fn execute(
         .collect::<Result<Vec<_>, _>>()?;
     files()?;
     let get = |name: &str| package.iter().find(|(n, _)| n == name).unwrap().1.clone();
-    let per_memory = job.policy.memory_mib / job.policy.concurrency as u64;
+    let per_memory = job.limits.memory_mib / job.limits.concurrency as u64;
     let (_, available) = windows::memory()?;
     if per_memory * 1024 * 1024 > available * 3 / 4 {
         return Err("insufficient_available_memory".into());
@@ -522,11 +521,10 @@ pub fn execute(
     let info = a.preparation_materialize(
         job.arguments["snapshotId"].as_str().ok_or("raw_manifest")?,
         &source,
-        job.policy.max_input_bytes,
+        job.limits.max_input_bytes,
         cancel,
-        started + Duration::from_secs(job.policy.wall_seconds),
     )?;
-    let request = json!({"protocol":1,"task":job.task,"input":source,"filename":info["filename"],"sha256":info["sha256"],"limits":job.policy.worker_limits(),"partition":job.arguments["partition"],"plan":job.arguments["plan"],"stride":job.arguments["options"]["stride"].as_u64().unwrap_or(1),"hopperId":job.arguments["hopperId"],"createdAt":job.arguments["createdAt"],"timeColumn":job.arguments["options"]["timeColumn"],"observationIdentities":true});
+    let request = json!({"protocol":1,"task":job.task,"input":source,"filename":info["filename"],"publicFileFormat":info["publicFileFormat"],"sha256":info["sha256"],"limits":job.limits.worker_limits(),"partition":job.arguments["partition"],"plan":job.arguments["plan"],"stride":job.arguments["options"]["stride"].as_u64().unwrap_or(1),"hopperId":job.arguments["hopperId"],"createdAt":job.arguments["createdAt"],"timeColumn":job.arguments["options"]["timeColumn"],"observationIdentities":true});
     let mut request = request;
     request.as_object_mut().unwrap().retain(|_, v| !v.is_null());
     let mut child = windows::Process::spawn(
@@ -596,9 +594,22 @@ pub fn execute(
     let mut failure: Option<Failure> = None;
     let mut last_sample = Instant::now() - Duration::from_secs(1);
     let mut last_checkpoint = Instant::now();
+    let mut last_progress = Instant::now();
+    let mut last_cpu = 0;
     loop {
         if last_sample.elapsed() >= Duration::from_millis(100) {
             let measurement = child.sample();
+            if measurement["childCpu100ns"]
+                .as_u64()
+                .is_some_and(|n| n > last_cpu)
+            {
+                last_cpu = measurement["childCpu100ns"].as_u64().unwrap();
+                last_progress = Instant::now();
+            }
+            if last_progress.elapsed() > Duration::from_secs(90) {
+                failure = Some("worker_stalled".into());
+                break;
+            }
             last_sample = Instant::now();
             if measurement["childCpu100ns"].is_null() {
                 failure = Some("worker_cpu_measurement_unavailable".into());
@@ -615,22 +626,12 @@ pub fn execute(
                 }
                 last_checkpoint = Instant::now();
             }
-            if measurement["childCpu100ns"]
-                .as_u64()
-                .is_some_and(|c| c > job.policy.cpu_seconds * 10_000_000)
-            {
-                failure = Some("preparation_cpu_limit".into());
-                break;
-            }
         }
         if cancel.load(Ordering::Acquire) {
             failure = Some("cancelled".into());
             break;
         }
-        if started.elapsed().as_secs() >= job.policy.wall_seconds {
-            failure = Some("preparation_duration_limit".into());
-            break;
-        }
+
         let event = match rx.recv_timeout(Duration::from_millis(50)) {
             Ok(v) => v,
             Err(std::sync::mpsc::RecvTimeoutError::Timeout) => continue,
@@ -648,6 +649,7 @@ pub fn execute(
                 break;
             }
         };
+        last_progress = Instant::now();
         let handled = (|| -> Result<(), &'static str> {
             match v["type"].as_str() {
                 Some("artifact") => {
@@ -679,8 +681,8 @@ pub fn execute(
                         return Err("worker_artifact");
                     }
                     let n = v["bytes"].as_u64().ok_or("worker_artifact")?;
-                    if n > job.policy.max_artifact_bytes
-                        || n + info["bytes"].as_u64().unwrap() > job.policy.temporary_bytes
+                    if n > job.limits.max_artifact_bytes
+                        || n + info["bytes"].as_u64().unwrap() > job.limits.temporary_bytes
                     {
                         return Err("preparation_temporary_limit");
                     }
@@ -715,7 +717,7 @@ pub fn execute(
                     if ["practice", "championship", "exhibition"].contains(&name.as_str()) {
                         let balls = parsed.as_array().ok_or("worker_stage_schema")?;
                         if balls.is_empty()
-                            || balls.len() as u64 > job.policy.max_balls
+                            || balls.len() as u64 > job.limits.max_balls
                             || balls.iter().any(|b| {
                                 b["stage"] != name
                                     || !b["id"].is_string()

@@ -2,6 +2,12 @@
 
 **An open-source scientific laboratory that AI agents can operate.**
 
+This development branch implements [Phase 8B](docs/phase8/PHASE8B.md). It is not a
+release. New acquisition uses complete public HTTPS files only; scientific grants,
+credentials and arbitrary local dataset import are removed. The published installer
+below remains the earlier baseline. Decisions, production migration, persistent
+pause and the simplified Monitor require later reviewed phases.
+
 Created by [Shawn Conners](https://shawnconners.com).
 
 ## Imagine having your own research laboratory
@@ -34,9 +40,9 @@ Whether this approach offers meaningful advantages over established machine-lear
 
 TournamentAI separates three responsibilities:
 
-- **The human** establishes research objectives, permissions and computational boundaries.
+- **The human** establishes research objectives, delegation and CPU allocation.
 - **The AI** contributes reasoning, investigation, experimental design and interpretation.
-- **TournamentAI** acquires and prepares authorized data, executes experiments and preserves scientific results.
+- **TournamentAI** acquires public scientific data and prepares it, executes experiments and preserves scientific results.
 
 AI agents communicate with TournamentAI through the Model Context Protocol (MCP).
 
@@ -50,7 +56,7 @@ Your research archives remain on your computer.
 
 The current implementation supports:
 
-- Remote acquisition and local ingestion of scientific data.
+- Complete public-file scientific acquisition (CSV, TSV and flat JSON records).
 - AI-directed, deterministic data preparation.
 - Independently evolving computational Leagues.
 - Preservation of complete Champion programs.

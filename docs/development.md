@@ -1,5 +1,11 @@
 # Build and development
 
+Phase 8B is an unreleased development branch. See [its verification record](phase8/PHASE8B.md).
+Runtime workflow verification now retrieves a complete public HTTPS test dataset
+into a fresh isolated workspace. No installed migration, publication or release is
+authorized by this work. Historical v1 MCP harnesses are retained as historical
+source; the current workflow is `tools/phase8b/workflow.mjs`.
+
 Windows x64 is the implemented target. Install Rust 1.100.0 with MSVC target,
 Microsoft C++ Build Tools/Windows SDK, Node.js 22.19 or newer, Git and NSIS 3.13.
 Use a toolchain licensed for your use and Microsoft redistribution. The build

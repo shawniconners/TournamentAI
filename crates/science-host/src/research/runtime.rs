@@ -13,37 +13,6 @@ fn decode<T: DeserializeOwned>(v: &Value) -> Result<T, &'static str> {
     serde_json::from_value(v.clone()).map_err(|_| "research_schema")
 }
 impl Host {
-    pub fn owner_authority(
-        &self,
-        instance: &str,
-        policy: Authority,
-    ) -> Result<Value, &'static str> {
-        let s = self.state.lock().unwrap();
-        let pending = self.batch_upload.lock().unwrap();
-        if self.shutting_down.load(Ordering::Acquire) {
-            return Err("shutting_down");
-        }
-        if instance != self.instance {
-            return Err("instance_mismatch");
-        }
-        if s.active
-            || matches!(
-                s.phase,
-                Phase::Preparing | Phase::Ready | Phase::Running | Phase::StopRequested
-            )
-            || pending.is_some()
-            || self.manager.busy()
-            || self.archive_uploading.load(Ordering::Acquire)
-        {
-            return Err("runtime_busy");
-        }
-        let a = self.archive.as_ref().ok_or("archive_unavailable")?;
-        if a.preparation_busy()? {
-            return Err("runtime_busy");
-        }
-        let result = a.set_authority(&policy)?;
-        Ok(result)
-    }
     pub fn research(
         self: &std::sync::Arc<Self>,
         access: &Access,
@@ -75,12 +44,6 @@ impl Host {
                 | "tournamentai_attempt_recover"
                 | "tournamentai_attempt_unload"
         );
-        if mutation && !access.operate {
-            return Err("observe_only");
-        }
-        if tool == "tournamentai_artifact_read" && !access.artifacts {
-            return Err("artifact_access_denied");
-        }
         let operation = if mutation {
             Some(PublicOperation::new(
                 args["operationId"].as_str().ok_or("operation_identity")?,
@@ -130,30 +93,18 @@ impl Host {
                     json!(batches.as_array().unwrap().len()),
                 );
                 let maintenance = a.maintenance.load(Ordering::Acquire);
-                let authority = if maintenance {
-                    Value::Null
-                } else {
-                    a.authority_info()?
-                };
                 let storage = if maintenance {
                     Value::Null
                 } else {
                     a.storage_info()?
                 };
-                json!({"connected":true,"build":crate::build_info(),"applicationApi":crate::application::VERSION,"catalogSchema":crate::archive::SCHEMA,"workspaceId":a.id,"maintenance":a.maintenance.load(Ordering::Acquire),"access":{"operate":access.operate,"artifacts":access.artifacts,"practiceData":access.practice,"evaluationResults":access.evaluation_results,"remoteAcquisition":access.remote_acquisition},"scheduling":scheduling,"singleLeagueState":state.phase.name(),"singleAttemptId":state.archive_attempt,"authority":authority,"storage":storage,"lifecycle":self.lifecycle(),"operationalMeasurement":self.operational_measurement(),"scientificGuide":super::schema::guide(),"pollAfterMs":2000})
+                json!({"connected":true,"build":crate::build_info(),"applicationApi":crate::application::VERSION,"catalogSchema":crate::archive::SCHEMA,"workspaceId":a.id,"maintenance":a.maintenance.load(Ordering::Acquire),"scheduling":scheduling,"singleLeagueState":state.phase.name(),"singleAttemptId":state.archive_attempt,"storage":storage,"lifecycle":self.lifecycle(),"operationalMeasurement":self.operational_measurement(),"scientificGuide":super::schema::guide(),"pollAfterMs":2000})
             }
             "tournamentai_datasets_list" => a.datasets(&decode::<DatasetQuery>(args)?)?,
             "tournamentai_experiment_check" => {
                 let q: Check = decode(args)?;
                 let (prepared, commitment) = self.checked(a, &q.spec)?;
-                let configurations = q
-                    .spec
-                    .seeds
-                    .iter()
-                    .map(|_| q.spec.config())
-                    .collect::<Vec<_>>();
-                let admission = a.check_authority(&configurations, q.spec.workers, true);
-                json!({"valid":true,"normalizedSpec":q.spec,"specDigest":commitment,"initialization":prepared.input.run_metadata()["birth"]["initialization"],"plannedLeagues":q.spec.seeds.len(),"plannedCycleUnits":q.spec.cycles*q.spec.seeds.len() as u64,"reservedResultBytesRequired":q.spec.seeds.len()*2*package::MAX_RESULT,"admissionAllowedByBudgetNow":admission.is_ok(),"admissionReason":admission.err(),"capacityReserved":false,"warning":"Check does not accept work or reserve resources. Admission is atomic per experiment only; multiple experiment submissions are not one transaction. Natural rallies prevent reliable completion-time estimates."})
+                json!({"valid":true,"normalizedSpec":q.spec,"specDigest":commitment,"initialization":prepared.input.run_metadata()["birth"]["initialization"],"plannedLeagues":q.spec.seeds.len(),"plannedCycleUnits":q.spec.cycles*q.spec.seeds.len() as u64,"reservedResultBytesRequired":q.spec.seeds.len()*2*package::MAX_RESULT,"capacityReserved":false,"warning":"Check does not accept work or reserve resources. Admission is atomic per experiment only; multiple experiment submissions are not one transaction. Natural rallies prevent reliable completion-time estimates."})
             }
             "tournamentai_experiment_submit" => {
                 let q: Submit = decode(args)?;
@@ -195,13 +146,15 @@ impl Host {
                         .collect(),
                 };
                 let encoded = crate::manager::encode(&spec, &raw);
-                let native =
-                    crate::application::batch_commitment(&digest(&encoded), q.spec.workers);
+                let native = crate::application::batch_commitment(
+                    &digest(&encoded),
+                    crate::resources::supported_capacity(),
+                );
                 self.manager.submit_public(
                     spec,
                     prepared,
                     &native,
-                    q.spec.workers,
+                    crate::resources::supported_capacity(),
                     &raw,
                     operation.as_ref().unwrap(),
                 )?;
@@ -257,7 +210,7 @@ impl Host {
                     &q.operation_id,
                     &q.attempt_id,
                     q.action == "retry",
-                    Some(q.workers),
+                    Some(crate::resources::supported_capacity()),
                     operation.as_ref(),
                 )?
             }
@@ -336,9 +289,7 @@ impl Host {
         if tool == "tournamentai_runtime_status" {
             data["preparation"] = a.preparation_status()?;
             data["evaluation"] = a.evaluation_status()?;
-            data["access"]["evaluationResults"] = json!(access.evaluation_results);
             data["physicalMemory"] = crate::preparation::worker::physical_memory();
-            data["access"]["practiceData"] = json!(access.practice);
             let leases = self.compute.snapshot();
             data["ownerSettings"] = leases["ownerSettings"].clone();
             data["computationalLeases"] = leases;

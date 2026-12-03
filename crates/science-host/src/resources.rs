@@ -173,7 +173,7 @@ impl Computation {
             "occupiedSlots":occupied,"availableSlots":target.saturating_sub(occupied),"pendingReduction":if occupied>target{Some(json!({"targetCapacity":target,"drainingSlots":occupied-target}))}else{None},
             "occupancy":{"league":s.science,"preparation":s.preparation,"exhibition":usize::from(s.evaluation),"acquisition":usize::from(s.acquisition)},
             "waiting":{"league":s.science_waiting,"preparation":s.waiting,"exhibition":s.evaluation_waiting,"acquisition":s.acquisition_waiting},
-            "enforced":true,"reductionPolicy":"natural draining; no new lease above authorized capacity","effectiveCapacityMeaning":"temporary envelope including existing holders while draining; never permission for new admissions","availabilityGuaranteesCategoryEligibility":false,"dispatchPaused":s.dispatch_paused},
+            "enforced":true,"reductionPolicy":"natural draining; no new lease above configured capacity","effectiveCapacityMeaning":"temporary envelope including existing holders while draining; never permission for new admissions","availabilityGuaranteesCategoryEligibility":false,"dispatchPaused":s.dispatch_paused},
           "preferredAcquisitionSize":{"bytes":s.settings.preferred_acquisition_bytes,"unit":"bytes","scope":"aggregate received response-body bytes across all requests/pages of one acquisition attempt; excludes headers/TLS","advisory":true,"enforced":false,"exceedingRequiresConfirmation":false}})
     }
     pub fn owner_settings(&self) -> Value {
@@ -482,7 +482,6 @@ pub fn measurement(uptime_ms: u64) -> Value {
         "cpuTotal100ns":cpu.map(|c|c.0.saturating_add(c.1)),
         "cpuAvailable":cpu.is_some(),"cpuAccountingUnitNanoseconds":100,
         "cpuResolutionIsNotGuaranteed":true,"perAttemptCpuAvailable":false,
-        "admissionUnits":"accepted attempts and configured cycle units, including queued work; no refunds",
         "strictScientificCpuLimit":false,"workerOccupancyIsNotCpuConsumption":true,
         "durableSampleIntervalMs":SAMPLE_INTERVAL_MS,
         "crashTail":"last checkpoint only; consumption after it is unknown"

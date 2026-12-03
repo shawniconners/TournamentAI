@@ -5,6 +5,9 @@ edition = "2021"
 license = "MIT"
 authors = ["Shawn Conners"]
 
+[features]
+verification-fixtures = ["tournamentai-science-host/verification-fixtures"]
+
 [dependencies]
 tournamentai-science-host = { path = "../science-host" }
 tournamentai-gen0-v2 = { path = "../gen0-v2" }

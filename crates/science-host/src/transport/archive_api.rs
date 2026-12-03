@@ -1,8 +1,7 @@
 use super::*;
-use crate::{
-    archive::Archive,
-    manager::{BatchSpec, JobSpec},
-};
+use crate::archive::Archive;
+#[cfg(feature = "verification-fixtures")]
+use crate::manager::{BatchSpec, JobSpec};
 use std::path::{Path, PathBuf};
 
 fn archive(host: &Shared) -> Result<Arc<Archive>, &'static str> {
@@ -159,6 +158,7 @@ pub(super) async fn dispatch(host: &Shared, endpoint: &Endpoint, request: Reques
             })
             .await
         }
+        #[cfg(feature = "verification-fixtures")]
         Request::ArchiveSubmitDataset {
             request,
             dataset_version,
@@ -226,19 +226,6 @@ pub(super) async fn dispatch(host: &Shared, endpoint: &Endpoint, request: Reques
             })
             .await
         }
-        Request::ArchiveLimit {
-            instance,
-            bytes: limit,
-        } => {
-            if instance != host.instance {
-                return error("instance_mismatch");
-            }
-            result(host, endpoint, move || {
-                store.set_limit(limit)?;
-                bytes(json!({"artifactLimit":limit}))
-            })
-            .await
-        }
         Request::ArchiveVerify => {
             let permit = match idle(host) {
                 Ok(p) => p,
@@ -289,6 +276,7 @@ pub(super) async fn dispatch(host: &Shared, endpoint: &Endpoint, request: Reques
             })
             .await
         }
+        #[cfg(feature = "verification-fixtures")]
         Request::ArchiveImportPrepare {
             request,
             length,

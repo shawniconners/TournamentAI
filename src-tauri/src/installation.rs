@@ -294,11 +294,7 @@ pub fn connection(workspace: PathBuf) -> Result<Value, String> {
         workspace.to_string_lossy().into_owned(),
         "--instance".into(),
         namespace()?,
-        "--operate".into(),
-        "--artifacts".into(),
-        "--practice-data".into(),
-        "--evaluation-results".into(),
-        "--remote-acquisition".into(),
+        "--connection-v2".into(),
     ];
     let config = format!(
         "[mcp_servers.tournamentai]\ncommand = {}\nargs = {}\nenabled = true\n",

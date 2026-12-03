@@ -7,15 +7,10 @@ mod windows {
     };
     use serde_json::{json, Value};
     use std::{path::PathBuf, sync::Arc};
-    use tournamentai_application_api::{Application, ResearchPermissions};
+    use tournamentai_application_api::Application;
     use tournamentai_science_host::research::{schema, MAX_REPLY};
     struct Adapter {
         app: Application,
-        operate: bool,
-        artifacts: bool,
-        practice: bool,
-        evaluation_results: bool,
-        remote_acquisition: bool,
         tools: Vec<Tool>,
         permits: Arc<tokio::sync::Semaphore>,
     }
@@ -54,7 +49,7 @@ mod windows {
             _: RequestContext<RoleServer>,
         ) -> Result<CallToolResponse, ErrorData> {
             if self.get_tool(&request.name).is_none() {
-                return Ok(failure("tool_not_authorized"));
+                return Ok(failure("tool_unknown"));
             }
             let Ok(_permit) = self.permits.clone().try_acquire_owned() else {
                 return Ok(failure("adapter_busy"));
@@ -63,20 +58,7 @@ mod windows {
             if serde_json::to_vec(&args).map_or(true, |b| b.len() > MAX_REPLY) {
                 return Ok(failure("request_limit"));
             }
-            let result = self
-                .app
-                .research_with_permissions(
-                    ResearchPermissions {
-                        operate: self.operate,
-                        artifacts: self.artifacts,
-                        practice: self.practice,
-                        evaluation_results: self.evaluation_results,
-                        remote_acquisition: self.remote_acquisition,
-                    },
-                    &request.name,
-                    args,
-                )
-                .await;
+            let result = self.app.research(&request.name, args).await;
             Ok(match result {
                 Ok(value) => {
                     let reply = CallToolResult::structured(value);
@@ -104,31 +86,26 @@ mod windows {
     pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         let mut args = std::env::args().skip(1);
         let mut workspace = None;
+        let mut connection_v2 = false;
         let mut instance = "desktop-synthetic-v1".to_string();
-        let mut operate = false;
-        let mut artifacts = false;
-        let mut practice = false;
-        let mut evaluation_results = false;
-        let mut remote_acquisition = false;
         while let Some(arg) = args.next() {
             match arg.as_str() {
+                "--connection-v2" if !connection_v2 => connection_v2 = true,
                 "--workspace" if workspace.is_none() => {
                     workspace = Some(PathBuf::from(
                         args.next().ok_or("--workspace requires an absolute path")?,
                     ))
                 }
                 "--instance" => instance = args.next().ok_or("--instance requires a namespace")?,
-                "--operate" if !operate => operate = true,
-                "--artifacts" if !artifacts => artifacts = true,
-                "--practice-data" if !practice => practice = true,
-                "--evaluation-results" if !evaluation_results => evaluation_results = true,
-                "--remote-acquisition" if !remote_acquisition => remote_acquisition = true,
                 "--help" => {
-                    eprintln!("tournamentai-mcp --workspace ABSOLUTE_PATH [--instance NAMESPACE] [--operate] [--artifacts] [--practice-data] [--evaluation-results] [--remote-acquisition]\nAttachment only. Observe permission is the default. Practice disclosure and remote acquisition are separate permissions. Runtime launch, source grants, credentials and authority management are owner CLI operations.");
+                    eprintln!("tournamentai-mcp --connection-v2 --workspace ABSOLUTE_PATH [--instance NAMESPACE]");
                     return Ok(());
                 }
                 _ => return Err("Unknown or repeated adapter option".into()),
             }
+        }
+        if !connection_v2 {
+            return Err("Explicit version-2 connection required; reconnect".into());
         }
         let workspace = workspace.ok_or("--workspace is required")?;
         if !workspace.is_absolute()
@@ -139,26 +116,12 @@ mod windows {
             return Err("Workspace must be an absolute owner-configured path".into());
         }
         let app = Application::with_workspace(&instance, workspace)?;
-        let tools = schema::tools(operate, artifacts)
+        let tools = schema::tools()
             .into_iter()
-            .filter(|tool| {
-                remote_acquisition
-                    || !matches!(
-                        tool["name"].as_str(),
-                        Some(
-                            "tournamentai_acquisition_submit" | "tournamentai_acquisition_control"
-                        )
-                    )
-            })
             .map(serde_json::from_value)
             .collect::<Result<Vec<Tool>, _>>()?;
         let adapter = Adapter {
             app,
-            operate,
-            artifacts,
-            practice,
-            evaluation_results,
-            remote_acquisition,
             tools,
             permits: Arc::new(tokio::sync::Semaphore::new(4)),
         };

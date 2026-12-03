@@ -1,7 +1,7 @@
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use std::io;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 pub const MAX_CONTROL: usize = 64 * 1024;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
@@ -20,11 +20,6 @@ pub enum Request {
     OwnerSettingsUpdate {
         instance: String,
         update: crate::owner_settings::Update,
-    },
-    PreparationOwner {
-        instance: String,
-        action: String,
-        arguments: serde_json::Value,
     },
     OwnerShutdown {
         instance: String,
@@ -54,10 +49,6 @@ pub enum Request {
         tool: String,
         arguments: serde_json::Value,
     },
-    OwnerAuthority {
-        instance: String,
-        policy: crate::research::Authority,
-    },
     ArchiveStatus,
     ArchiveList {
         after: u64,
@@ -76,11 +67,13 @@ pub enum Request {
     ArchiveOperation {
         request: String,
     },
+    #[cfg(feature = "verification-fixtures")]
     ArchiveImportPrepare {
         request: String,
         length: usize,
         sha256: String,
     },
+    #[cfg(feature = "verification-fixtures")]
     ArchiveSubmitDataset {
         request: String,
         dataset_version: String,
@@ -96,10 +89,6 @@ pub enum Request {
     ArchiveCancelPaused {
         attempt: String,
     },
-    ArchiveLimit {
-        instance: String,
-        bytes: u64,
-    },
     ArchiveVerify,
     ArchiveBackup {
         instance: String,
@@ -114,6 +103,7 @@ pub enum Request {
     },
     ApplicationCapabilities,
     ApplicationSnapshot,
+    #[cfg(feature = "verification-fixtures")]
     ApplicationBatchPrepare {
         instance: String,
         batch: String,
@@ -121,6 +111,7 @@ pub enum Request {
         length: usize,
         sha256: String,
     },
+    #[cfg(feature = "verification-fixtures")]
     PrepareChecked {
         instance: String,
         expected_job: String,
@@ -141,9 +132,11 @@ pub enum Request {
     BatchStatus {
         batch: String,
     },
+    #[cfg(feature = "verification-fixtures")]
     ManagerConfigure {
         workers: usize,
     },
+    #[cfg(feature = "verification-fixtures")]
     BatchPrepare {
         batch: String,
         length: usize,
@@ -171,6 +164,7 @@ pub enum Request {
         job: String,
     },
     Status,
+    #[cfg(feature = "verification-fixtures")]
     Prepare {
         job: String,
         length: usize,
@@ -222,4 +216,37 @@ pub async fn write<T: Serialize>(s: &mut (impl AsyncWrite + Unpin), v: &T) -> io
     s.write_u32(b.len() as u32).await?;
     s.write_all(&b).await?;
     s.flush().await
+}
+
+#[cfg(all(test, not(feature = "verification-fixtures")))]
+mod phase8b_tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn removed_uploads_and_owner_authority_fail_closed() {
+        for op in [
+            "prepare",
+            "prepare_checked",
+            "batch_prepare",
+            "application_batch_prepare",
+            "archive_import_prepare",
+            "owner_authority",
+            "preparation_owner",
+            "archive_limit",
+            "manager_configure",
+            "archive_submit_dataset",
+        ] {
+            assert!(
+                serde_json::from_value::<Request>(json!({"op":op}))
+                    .unwrap_err()
+                    .to_string()
+                    .contains("unknown variant"),
+                "{op}"
+            );
+        }
+        assert!(serde_json::from_value::<crate::research::Access>(
+            json!({"workspacePath":"C:/test","operate":true})
+        )
+        .is_err());
+    }
 }
