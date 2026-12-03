@@ -1,10 +1,17 @@
 import {session,fs,path,assert,randomUUID,until} from './session.mjs';
+import {execFile} from 'node:child_process';import {promisify} from 'node:util';
 const s=await session(),evidence={phase:'8B',checks:[],workspace:s.workspace};
 async function check(name,f){const result=await f();evidence.checks.push({name,result});console.log('PASS',name);return result;}
 try{
  const status=await s.call('tournamentai_runtime_status'),wid=status.workspaceId;
  assert.equal(status.connected,true);assert(!('authority' in status));assert(!('access' in status));
  const tools=(await s.request('tools/list',{})).result.tools;assert(!tools.some(t=>/grant|authority|acquisition_check/.test(t.name)));
+ await check('old connection descriptors and permission switches fail closed',async()=>{
+  for(const extra of [[],['--connection-v2','--operate'],['--connection-v2','--practice-data'],['--connection-v2','--remote-acquisition']]){
+   await assert.rejects(promisify(execFile)(path.join(s.bin,'tournamentai-mcp.exe'),['--workspace',s.workspace,'--instance',s.namespace,...extra],{windowsHide:true,timeout:5000}));
+  }
+  return {version:2,tools:tools.length,retiredDescriptorsRejected:4};
+ });
  const call=(name,args={})=>s.call(name,{workspaceId:wid,...args});
  const write=(name,value)=>{const f=path.join(s.area,name);fs.writeFileSync(f,JSON.stringify(value));return f;};
  const settings=(await s.run('owner-settings')).ownerSettings;
