@@ -1,0 +1,227 @@
+{
+  "schema": "tournamentai-phase8b-verification-v1",
+  "verifiedAt": "2026-12-03T17:54:37.921Z",
+  "sourceCommit": "01d007729b4c0fa26edef6eb1598d74094753818",
+  "sourceBaseline": "3c3020de45e1cdcbf1c31dd6c5e0c7431543845c",
+  "branch": "codex/phase8b-safeguards",
+  "origin": "https://github.com/shawniconners/TournamentAI.git",
+  "published": false,
+  "installedRuntimeChanged": false,
+  "phase8cStarted": false,
+  "native": {
+    "file": "8b-final-native-tests.txt",
+    "sha256": "9162de95144d2c9e8a201b1b3f3ebbd300de558ac54a45e83585471b1b332039",
+    "passed": 60,
+    "ignored": 0
+  },
+  "desktopClient": {
+    "file": "8b-final-desktop-client-tests.txt",
+    "sha256": "a74964ec987bddd8c64f4982d79af0af0be37799f2f0f2b8336dabe29592239f",
+    "passed": 3,
+    "ignored": 0
+  },
+  "acquisition": {
+    "file": "8b-file-tests-final.txt",
+    "sha256": "9bf6a9386d08026e883128d63e93a14c4e89cd5eb1dc54572dcc607f9664078a",
+    "passed": 7,
+    "ignored": 0
+  },
+  "scientific": {
+    "passed": 47,
+    "ignored": 2,
+    "suites": [
+      {
+        "file": "8b-suite-execution-control.txt",
+        "sha256": "a3dd92d905c2a4e493339eb35238d01c67414ec803f62872fc8cf295f637e14a",
+        "passed": 1,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-felt-v1.txt",
+        "sha256": "0a9ef3e7a6fe8093131fd7b091d97d4763100c8b9f1e08deebbd770074ed3811",
+        "passed": 6,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-random-v1.txt",
+        "sha256": "40c689df9858cb2f55bf5d0ce4d6efbc7235fbd626f6fcdd9810a3b2b5ed2924",
+        "passed": 6,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-weights-v1.txt",
+        "sha256": "208ac00e1dab054774bdc6827e5dd13479a852a772adb02cd87ca95960a5b6d1",
+        "passed": 4,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-initialization-v1.txt",
+        "sha256": "f8ac120a7c02f1e53d0770c6459360dd232085b868c8a9a1f7e11ab55082616a",
+        "passed": 4,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-gen0-v2.txt",
+        "sha256": "98a1420a6fe03e81e4f626813f14746894763513405798f336cfdf5facfaf24b",
+        "passed": 5,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-tennis-v8.txt",
+        "sha256": "cd745e38cb118d07486fdd1b49a1c7da464b2b1f9399657647a22bfdeae1a26e",
+        "passed": 6,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-tennis-v9.txt",
+        "sha256": "7444cd46357299784eb700a5c9f9659022f7158b868409d38866c36a21dcb34e",
+        "passed": 4,
+        "ignored": 2
+      },
+      {
+        "file": "8b-suite-reproduction-v2.txt",
+        "sha256": "73ee873c4c35d6dc15f22b1c0b7c5edbac5f2bc0fb90b33f1b40baa5ed138e56",
+        "passed": 4,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-micro-league-v2.txt",
+        "sha256": "702a7ddd6c049b620e0e3de7806c1d6235595fec5983d1a68f03e77695b3f47d",
+        "passed": 7,
+        "ignored": 0
+      },
+      {
+        "file": "8b-suite-exhibition-v1.txt",
+        "sha256": "784ea2ba3b3f7297e14653d4650feef5ee8d8b17e82a1ee3a5ccc2dd3b8cc18d",
+        "passed": 0,
+        "ignored": 0
+      }
+    ]
+  },
+  "referenceParity": {
+    "passed": 165,
+    "sha256": "b434ea6779110514d63a77e1cd1ed0231e768535d4c2b521e8d7592cafee76ec"
+  },
+  "preparationWorker": {
+    "passed": 15,
+    "sha256": "4f3df3f848a481bf73b0115b9bbada7c917ed37a6ff329ef57483e1c442a111c",
+    "checks": [
+      "structure reveals no numeric profile",
+      "complete Practice profile matches imported methodology",
+      "deterministic DataPlan and reconciliation match imported executor",
+      "three complete stage files and unique Practice initialization profile",
+      "future interpolation rejected without sealed diagnostics",
+      "target filter rejected on initial plan",
+      "shape policy rejects without sampling",
+      "raw dependency isolation for 100 differences uses 101 source observations",
+      "exact row and Ball bounds preserve full data; one below fails explicitly",
+      "short sealed series returns only one nonadaptive scientific failure",
+      "finite target cannot be excluded through a date-like key alias",
+      "unused target derivation cannot exclude otherwise valid original targets",
+      "missing worker input is operational and never a sealed scientific verdict",
+      "column, cell, input, cell-byte and artifact boundaries fail without truncation",
+      "new public JSON is flat records; historical envelopes retain their parsing contract"
+    ]
+  },
+  "workflow": {
+    "sha256": "ce8c75373fccb089dd0cd53576e6b229be353e4b6530f146ef0ca61f949c6b46",
+    "passed": true,
+    "checks": [
+      "old connection descriptors and permission switches fail closed",
+      "complete public file without grants",
+      "Practice profile without disclosure allowances",
+      "sealed three-stage finalization",
+      "grant-free Leagues and archived results",
+      "whole Exhibition cohort and result read without permission",
+      "queued cancellation and fresh retry preserve original scientific inputs",
+      "archive verification"
+    ],
+    "publicAcquisition": {
+      "url": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/daily-total-female-births.csv",
+      "bytes": 6220,
+      "sha256": "7a0c1bdb32d68f7fa359e561a4f7e1fe8fb2fc26a1ea624a434a97a63735dd72",
+      "acquiredAt": 1796320397106
+    },
+    "recovery": {
+      "original": "eea46cb7611d4c5036284cfb3f14b52c62eafd1e615b59fe0b4b128179c3bcfe",
+      "neverStarted": "b4fd2f2457de81baac9f611ea010bd4d20e51bf3c2a62a045f0beb6678922f13",
+      "retry": "341e5831a1080be352fbbd4f32d77a1fe9cf767782898ac6e55ad87ac310207d",
+      "originalInputsPreserved": true
+    }
+  },
+  "checks": [
+    {
+      "file": "8b-final-build-cli.txt",
+      "sha256": "744e758e95e9874e3ee0a6f7a0019b6d36bd7f532c4cbf553e45fa33021f5adb",
+      "passed": true
+    },
+    {
+      "file": "8b-final-build-mcp.txt",
+      "sha256": "35fac1df0e77b2de43c7690866a1e8d89b0719750cc8b205030d7534901b6b77",
+      "passed": true
+    },
+    {
+      "file": "8b-final-build-host.txt",
+      "sha256": "440973a0fe73d919b5ced14b03b12c6542f35b411c2e5b01664e49816c502c1e",
+      "passed": true
+    },
+    {
+      "file": "8b-final-client-lint.txt",
+      "sha256": "83e7a10146520415d13cf312e47bc0d4eb52ba2c472577abaafc5f4b2327b28e",
+      "passed": true
+    },
+    {
+      "file": "8b-final-mcp-lint.txt",
+      "sha256": "22afe41c6f5b1c3f5ec7a58aaf135c56d3e8832052701d2fadf195cab8f3fcb4",
+      "passed": true
+    },
+    {
+      "file": "8b-final-host-lint.txt",
+      "sha256": "b331c14a88c54982e4df5d2090ecf73ad97ab7575652a5a9c587ce8775615264",
+      "passed": true
+    },
+    {
+      "file": "8b-final-desktop-check.txt",
+      "sha256": "09f381d7482b419779c271c96c207460358da1df7acd8e727ecc259a68389883",
+      "passed": true
+    },
+    {
+      "file": "8b-file-clippy.txt",
+      "sha256": "de2b11e86fa9bbaf001caebbe1c6ee0133ab3818ffde61d92dd470339fff289b",
+      "passed": true
+    }
+  ],
+  "binaries": {
+    "tournamentai-science-host.exe": "d49f1767350ee2234da62d380face7ae8a5bbb3665cfbe9a24b5e76f86af27e5",
+    "tournamentai-science-cli.exe": "2eb32fe315d5e7c998510d4cbb0a9211b56ad9789568ecc0f5c4d6539c1a7ebb",
+    "tournamentai-mcp.exe": "4987c5d0c9273dd9910847185ea5a55ed6220443137043db6622f6aa8012dbae"
+  },
+  "historicalPreservation": {
+    "passed": true,
+    "counts": {
+      "protectedFiles": 1238,
+      "indexedEvidence": 210,
+      "binaries": 55,
+      "pointers": 7,
+      "sourceFiles": 396
+    },
+    "changed": {
+      "protectedFiles": [],
+      "indexedEvidence": [],
+      "binaries": [],
+      "pointers": [],
+      "sourceFiles": []
+    },
+    "indexedEntries": 626,
+    "details": "Preserved in the private historical evidence archive."
+  },
+  "dependencyAudit": {
+    "oldAcquisitionLinked": false,
+    "sha256": "00f0a31cf8d1ba74da02c3c46fa0507ef82a4662dd854f0093728e0c0c61b42a"
+  },
+  "limitations": [
+    "Two explicitly ignored extended private-rally/performance tests remain separate acceptance work.",
+    "Production migration, stored credential/configuration retirement, Decisions, persistent pause and shutdown changes are not implemented in Phase 8B.",
+    "Full first-user/installer, hostile-network and extended-operation matrices remain 8D–8H work."
+  ]
+}

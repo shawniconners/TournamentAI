@@ -135,11 +135,11 @@ limit inventory. Do not begin 8B as part of closing 8A.
 ## Verification infrastructure to reuse
 
 The public release entry points are
-[test-science.mjs](../../target/phase7b/public/TournamentAI/tools/release/test-science.mjs)
-and [test-runtime.mjs](../../target/phase7b/public/TournamentAI/tools/release/test-runtime.mjs).
+[test-science.mjs](../../tools/release/test-science.mjs)
+and [test-runtime.mjs](../../tools/release/test-runtime.mjs).
 Reuse native archive/resources/containment tests, production MCP SDK/native-parity
 tests, preparation integrity cases and isolated installer/monitor harnesses.
-The private [unfamiliar-AI record](../phase5d/AI-DEMONSTRATION.md) and its harness
+The private unfamiliar-AI record (preserved in the historical evidence archive) and its harness
 demonstrate how to isolate an agent without supplying scientific choices.
 
 Some old tests intentionally assert grants, pagination or disclosure budgets.

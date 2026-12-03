@@ -29,3 +29,8 @@ exposes measured bytes, hashes, timestamps, constant errors and source origin.
 The full schema, hostile-network, installer and extended-operation matrices remain
 separate 8E–8H acceptance work. These bounds do not claim support beyond the tested
 Windows host or processor group.
+
+A new snapshot's declared public-file format is immutable manifest metadata. A later
+retrieval cannot change interpretation of the same bytes; conflicting format labels
+fail explicitly. Historical manifests without that marker keep their original
+parsing contract. This is covered by native provenance regression tests.
