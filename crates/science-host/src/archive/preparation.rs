@@ -1088,12 +1088,14 @@ impl Archive {
             )
             .optional())?;
         let (manifest, bytes, filename) = row.ok_or("unknown_raw_snapshot")?;
-        let definition:Option<String>=sql(db.query_row("SELECT r.definition_hash FROM acquisition_attempts a JOIN acquisition_runs r ON r.id=a.run_id WHERE a.state='completed' AND json_extract(a.result,'$.snapshotId')=?1 ORDER BY a.created_at DESC LIMIT 1",[id],|r|r.get(0)).optional())?;
-        let public_format = definition
-            .map(|hash| self.read_hash(&hash).and_then(|b| parse(&b)))
-            .transpose()?
-            .filter(|d| d["version"] == crate::acquisition::VERSION)
-            .map(|d| d["format"].clone());
+        // Interpretation belongs to the immutable snapshot, never the latest
+        // retrieval of the same bytes. Missing metadata retains the historical contract.
+        let public_format = parse(&self.read_hash(&manifest)?)?["publicFileFormat"].clone();
+        if !public_format.is_null()
+            && !matches!(public_format.as_str(), Some("csv" | "tsv" | "json-records"))
+        {
+            return Err("raw_snapshot_format_corrupt");
+        }
         Ok(
             json!({"snapshotId":id,"sha256":id,"manifestId":manifest,"bytes":bytes,"filename":filename,"publicFileFormat":public_format}),
         )

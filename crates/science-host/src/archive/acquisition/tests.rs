@@ -137,3 +137,84 @@ fn pending_queue_is_a_simultaneous_bound_not_a_lifetime_allowance() {
         0
     );
 }
+
+#[test]
+fn later_download_cannot_reinterpret_an_immutable_snapshot() {
+    let (a, first) = fixture();
+    let bytes = b"date,value\n2025-01-01,1\n";
+    let manifest = stage(&a, &first, bytes);
+    a.acquisition_finish(&first, Some(manifest), json!({}), None)
+        .unwrap();
+    let mut definition = first.definition.clone();
+    definition.format = acquisition::Format::Tsv;
+    let op = PublicOperation::new(
+        "10000000-0000-4000-8000-000000000022",
+        "tournamentai_acquisition_submit",
+        &json!({"test":22}),
+    )
+    .unwrap();
+    let second = a.acquisition_admit(&op, &definition).unwrap();
+    let manifest = stage(&a, &second, bytes);
+    a.acquisition_finish(&second, Some(manifest), json!({}), None)
+        .unwrap();
+    assert_eq!(
+        a.acquisition_attempt(&second.id).unwrap()["error"],
+        "acquisition_snapshot_format_conflict"
+    );
+    assert_eq!(
+        a.preparation_snapshot(&digest(bytes)).unwrap()["publicFileFormat"],
+        "csv"
+    );
+    assert_eq!(
+        a.acquisition_attempt(&first.id).unwrap()["state"],
+        "completed"
+    );
+}
+
+#[test]
+fn new_retrieval_does_not_relabel_historical_snapshot_provenance() {
+    let (a, first) = fixture();
+    let bytes = b"date,value\n2025-01-01,1\n";
+    let manifest = stage(&a, &first, bytes);
+    a.acquisition_finish(&first, Some(manifest), json!({}), None)
+        .unwrap();
+    // Controlled fixture for a historical manifest, never a user import path.
+    {
+        let db = a.db.lock().unwrap();
+        let hash: String = db
+            .query_row(
+                "SELECT manifest_hash FROM raw_snapshots WHERE id=?1",
+                [digest(bytes)],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let mut legacy = parse(&a.read_hash(&hash).unwrap()).unwrap();
+        legacy.as_object_mut().unwrap().remove("publicFileFormat");
+        let hash = a
+            .put(&db, &encoded(&legacy).unwrap(), "raw-manifest-v1")
+            .unwrap();
+        db.execute(
+            "UPDATE raw_snapshots SET manifest_hash=?2 WHERE id=?1",
+            params![digest(bytes), hash],
+        )
+        .unwrap();
+    }
+    let mut definition = first.definition.clone();
+    definition.format = acquisition::Format::JsonRecords;
+    let op = PublicOperation::new(
+        "10000000-0000-4000-8000-000000000023",
+        "tournamentai_acquisition_submit",
+        &json!({"test":23}),
+    )
+    .unwrap();
+    let second = a.acquisition_admit(&op, &definition).unwrap();
+    let manifest = stage(&a, &second, bytes);
+    a.acquisition_finish(&second, Some(manifest), json!({}), None)
+        .unwrap();
+    assert!(a.preparation_snapshot(&digest(bytes)).unwrap()["publicFileFormat"].is_null());
+    assert_eq!(
+        a.preparation_snapshot(&digest(bytes)).unwrap()["filename"],
+        "acquired.csv"
+    );
+    assert_eq!(a.verify().unwrap()["complete"], true);
+}

@@ -120,7 +120,7 @@ impl Archive {
                 let (body, actual, bytes) = self.acquisition_body(
                     &job.id,
                     &self.acquisition_stage(&job.id)?.join("body.bin"),
-                    Some(&json!({"bytes":count,"sha256":sha})),
+                    Some(&json!({"bytes":count,"sha256":sha,"publicFileFormat":job.definition.format})),
                 )?;
                 if actual != sha
                     || bytes != count
@@ -151,6 +151,28 @@ impl Archive {
         ))?;
         if matches!(current.as_str(), "stopped" | "stop_requested") {
             error = Some("cancelled");
+            snapshot = None;
+        }
+        let format_conflict = if let Some((_, sha, _)) = &snapshot {
+            let previous: Option<String> = sql(tx
+                .query_row(
+                    "SELECT manifest_hash FROM raw_snapshots WHERE id=?1",
+                    [sha],
+                    |r| r.get(0),
+                )
+                .optional())?;
+            previous
+                .map(|hash| self.read_hash(&hash).and_then(|b| parse(&b)))
+                .transpose()?
+                .is_some_and(|m| {
+                    !m["publicFileFormat"].is_null()
+                        && m["publicFileFormat"] != json!(job.definition.format)
+                })
+        } else {
+            false
+        };
+        if format_conflict {
+            error = Some("acquisition_snapshot_format_conflict");
             snapshot = None;
         }
         if let Some((body, sha, bytes)) = &snapshot {
@@ -415,7 +437,7 @@ impl Archive {
                 return Err("acquisition_body_integrity");
             }
         }
-        let manifest=self.acquisition_put(id,&encoded(&json!({"format":"tournamentai-raw-snapshot-v1","sha256":hash,"bytes":total,"chunkBytes":crate::preparation::CHUNK,"chunks":chunks}))?,"raw-manifest-v1")?;
+        let manifest=self.acquisition_put(id,&encoded(&json!({"format":"tournamentai-raw-snapshot-v1","sha256":hash,"bytes":total,"chunkBytes":crate::preparation::CHUNK,"chunks":chunks,"publicFileFormat":expected.and_then(|m|m.get("publicFileFormat"))}))?,"raw-manifest-v1")?;
         Ok((manifest, hash, total))
     }
     fn acquisition_remove_stage(&self, id: &str) -> Result<()> {
