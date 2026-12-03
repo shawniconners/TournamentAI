@@ -2,7 +2,7 @@ use super::*;
 use crate::manager::{BatchSpec, JobSpec};
 use tournamentai_micro_league_v2::{MicroEngine, ScientificVersion};
 #[test]
-fn orphan_registration_ignores_retired_quota_and_verifies_exact_bytes() {
+fn orphan_registration_verifies_exact_bytes() {
     let archive = Archive::open(root()).unwrap();
     let bytes = b"unregistered synthetic artifact";
     let hash = digest(bytes);
@@ -10,8 +10,6 @@ fn orphan_registration_ignores_retired_quota_and_verifies_exact_bytes() {
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();
     std::fs::write(&path, bytes).unwrap();
     let db = archive.db.lock().unwrap();
-    db.execute("UPDATE workspace SET artifact_limit=1", [])
-        .unwrap();
     assert_eq!(archive.put(&db, bytes, "test-artifact").unwrap(), hash);
     drop(db);
     assert_eq!(archive.read_hash(&hash).unwrap(), bytes);
@@ -442,17 +440,4 @@ fn failed_public_admission_rolls_back_operation_and_attempt() {
     archive
         .accept_batch_public(&spec, &body, &digest(&body), 1, &metadata, &op)
         .unwrap();
-}
-#[test]
-fn phase8b_refuses_migration_without_writes() {
-    let path = root();
-    drop(Archive::open(path.clone()).unwrap());
-    let header = std::fs::read(path.join("workspace.json")).unwrap();
-    let catalog = std::fs::read(path.join("catalog.sqlite")).unwrap();
-    assert!(matches!(
-        Archive::migrate(path.clone()),
-        Err("phase8c_migration_required")
-    ));
-    assert_eq!(std::fs::read(path.join("workspace.json")).unwrap(), header);
-    assert_eq!(std::fs::read(path.join("catalog.sqlite")).unwrap(), catalog);
 }

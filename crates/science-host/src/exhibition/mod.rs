@@ -59,6 +59,7 @@ pub struct Check {
 pub struct Submit {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub spec: Spec,
     pub expected_check_digest: String,
 }
@@ -77,6 +78,7 @@ pub struct Inspect {
 pub struct Control {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub attempt_id: String,
     pub action: String,
 }

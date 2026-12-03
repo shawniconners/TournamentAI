@@ -1,7 +1,8 @@
 # Installation and Desktop Codex
 
 This page describes the published `v0.2.2-dev.2` baseline, including its superseded
-grant-based setup. It is retained for that installer. The Phase 8B development
+grant-based setup. It is retained for that installer. Development releases may require a **new empty workspace** and do not migrate
+previous user data or settings. Existing files must remain intact. The Phase 8C development
 checkout has no installation/upgrade release; its [new contract](phase8/README.md)
 removes that setup. Do not apply old grants or permission flags to the v2 adapter.
 

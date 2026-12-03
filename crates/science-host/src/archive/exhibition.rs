@@ -468,7 +468,7 @@ impl Archive {
             op,
             &json!({"evaluationId":evaluation,"attemptId":id,"exposure":exposure,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![id,evaluation,op.key(),Option::<String>::None,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,definition["inputBytesUpperBound"].as_u64()]))?;
+        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,'queued',?6,?7)",params![id,evaluation,op.key(),serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,definition["inputBytesUpperBound"].as_u64()]))?;
         event(
             &tx,
             evaluation,
@@ -733,7 +733,7 @@ impl Archive {
             op,
             &json!({"evaluationId":job.evaluation_id,"attemptId":fresh,"retryOf":id,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,retry_of,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![fresh,job.evaluation_id,op.key(),id,Option::<String>::None,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,input]))?;
+        sql(tx.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,retry_of,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![fresh,job.evaluation_id,op.key(),id,serde_json::to_string(&p).unwrap(),implementation,RESULT_LIMIT,input]))?;
         event(
             &tx,
             &job.evaluation_id,

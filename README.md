@@ -2,11 +2,14 @@
 
 **An open-source scientific laboratory that AI agents can operate.**
 
-This development branch implements [Phase 8B](docs/phase8/PHASE8B.md). It is not a
-release. New acquisition uses complete public HTTPS files only; scientific grants,
-credentials and arbitrary local dataset import are removed. The published installer
-below remains the earlier baseline. Decisions, production migration, persistent
-pause and the simplified Monitor require later reviewed phases.
+This unreleased development branch implements [Phase 8C Decisions](docs/phase8/PHASE8C.md).
+**Development releases may require a new empty workspace.** Previous user-data,
+archive and configuration compatibility is not supported; existing data is never
+deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
+New acquisition uses complete public HTTPS files only. Scientific grants,
+credentials and arbitrary local imports are removed. The published installer below
+remains the earlier baseline. Persistent pause and the simplified Monitor await
+later reviewed phases.
 
 Created by [Shawn Conners](https://shawnconners.com).
 

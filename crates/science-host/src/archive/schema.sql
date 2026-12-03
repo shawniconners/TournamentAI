@@ -1,7 +1,6 @@
 BEGIN IMMEDIATE;
-PRAGMA user_version=1;
 PRAGMA application_id=1413564723;
-CREATE TABLE workspace(id TEXT PRIMARY KEY, artifact_limit INTEGER NOT NULL CHECK(artifact_limit>=0));
+CREATE TABLE workspace(id TEXT PRIMARY KEY);
 CREATE TABLE artifacts(hash TEXT PRIMARY KEY, bytes INTEGER NOT NULL, kind TEXT NOT NULL, format INTEGER NOT NULL);
 CREATE TABLE datasets(id TEXT PRIMARY KEY, origin TEXT NOT NULL UNIQUE);
 CREATE TABLE dataset_versions(id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL REFERENCES datasets(id), commitment TEXT NOT NULL UNIQUE,
@@ -14,5 +13,65 @@ CREATE TABLE attempts(seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UN
 CREATE INDEX attempts_league ON attempts(league_id,seq);
 CREATE INDEX attempts_state ON attempts(state,seq);
 CREATE TABLE champions(id TEXT PRIMARY KEY, attempt_id TEXT NOT NULL UNIQUE REFERENCES attempts(id), player_hash TEXT NOT NULL REFERENCES artifacts(hash), result_hash TEXT NOT NULL REFERENCES artifacts(hash), champion_fingerprint TEXT NOT NULL, provenance_fingerprint TEXT NOT NULL);
-CREATE TABLE operations(id TEXT PRIMARY KEY, kind TEXT NOT NULL, commitment TEXT NOT NULL, state TEXT NOT NULL, outcome TEXT NOT NULL);
+CREATE TABLE decisions(id TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')), intent TEXT NOT NULL, basis TEXT NOT NULL, rationale TEXT NOT NULL, origin_reference TEXT);
+CREATE TRIGGER decisions_no_update BEFORE UPDATE ON decisions BEGIN SELECT RAISE(ABORT,'immutable_decision'); END;
+CREATE TRIGGER decisions_no_delete BEFORE DELETE ON decisions BEGIN SELECT RAISE(ABORT,'immutable_decision'); END;
+CREATE TABLE operations(id TEXT PRIMARY KEY, kind TEXT NOT NULL, commitment TEXT NOT NULL, state TEXT NOT NULL, outcome TEXT NOT NULL, decision_id TEXT REFERENCES decisions(id));
+CREATE INDEX operations_decision ON operations(decision_id);
+
+
+CREATE INDEX dataset_version_order ON dataset_versions(dataset_id,id);
+CREATE INDEX leagues_experiment ON leagues(experiment_id,id);
+CREATE INDEX experiments_dataset ON experiments(dataset_version_id,id);
+CREATE INDEX champions_order ON champions(id);
+
+CREATE TABLE implementations(id TEXT PRIMARY KEY REFERENCES artifacts(hash), executable_hash TEXT NOT NULL, descriptor TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE attempt_implementations(attempt_id TEXT PRIMARY KEY REFERENCES attempts(id), implementation_id TEXT NOT NULL REFERENCES implementations(id));
+CREATE TABLE runtime_sessions(id TEXT PRIMARY KEY, build TEXT NOT NULL, resident INTEGER NOT NULL, started_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ ended_at TEXT, exit_kind TEXT, uptime_ms INTEGER NOT NULL DEFAULT 0, cpu_user_100ns INTEGER, cpu_kernel_100ns INTEGER, measurement_error TEXT);
+
+CREATE TABLE raw_snapshots(id TEXT PRIMARY KEY, manifest_hash TEXT NOT NULL REFERENCES artifacts(hash), bytes INTEGER NOT NULL, filename TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE preparation_studies(id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES raw_snapshots(id), revision INTEGER NOT NULL,
+ state TEXT NOT NULL, head_hash TEXT NOT NULL REFERENCES artifacts(hash), partition_hash TEXT REFERENCES artifacts(hash),
+ structure_hash TEXT REFERENCES artifacts(hash), finalization_hash TEXT REFERENCES artifacts(hash),
+ created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE preparation_revisions(study_id TEXT NOT NULL REFERENCES preparation_studies(id), revision INTEGER NOT NULL, definition_hash TEXT NOT NULL REFERENCES artifacts(hash), PRIMARY KEY(study_id,revision));
+CREATE TABLE preparation_attempts(id TEXT PRIMARY KEY, study_id TEXT REFERENCES preparation_studies(id), task TEXT NOT NULL,
+ operation_key TEXT NOT NULL UNIQUE REFERENCES operations(id), retry_of TEXT REFERENCES preparation_attempts(id),
+ policy TEXT NOT NULL, arguments TEXT NOT NULL, state TEXT NOT NULL,
+ error_class TEXT, error TEXT, result TEXT, measurement TEXT, implementation_id TEXT REFERENCES implementations(id), reserved_bytes INTEGER NOT NULL, temporary_reserved_bytes INTEGER NOT NULL DEFAULT 0,
+ created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE INDEX preparation_attempt_state ON preparation_attempts(state);
+CREATE INDEX preparation_attempt_study ON preparation_attempts(study_id,task,state);
+CREATE INDEX preparation_study_snapshot ON preparation_studies(snapshot_id);
+CREATE TABLE preparation_disclosures(study_id TEXT PRIMARY KEY REFERENCES preparation_studies(id), snapshot_id TEXT NOT NULL REFERENCES raw_snapshots(id), partition_hash TEXT NOT NULL REFERENCES artifacts(hash), sample_cells INTEGER NOT NULL DEFAULT 0, views TEXT NOT NULL DEFAULT '[]');
+CREATE INDEX preparation_disclosure_snapshot ON preparation_disclosures(snapshot_id);
+CREATE TABLE preparation_exposure_state(snapshot_id TEXT PRIMARY KEY REFERENCES raw_snapshots(id), roles TEXT NOT NULL, source_rows INTEGER NOT NULL, identity_contract TEXT NOT NULL, ranges_hash TEXT NOT NULL REFERENCES artifacts(hash), sample_cells INTEGER NOT NULL DEFAULT 0, views TEXT NOT NULL DEFAULT '[]');
+CREATE TABLE preparation_seals(snapshot_id TEXT PRIMARY KEY REFERENCES raw_snapshots(id), study_id TEXT NOT NULL REFERENCES preparation_studies(id), commitment TEXT NOT NULL, verdict TEXT);
+CREATE TABLE preparation_hoppers(id TEXT PRIMARY KEY REFERENCES artifacts(hash), study_id TEXT NOT NULL REFERENCES preparation_studies(id), dataset_version_id TEXT REFERENCES dataset_versions(id), implementation_id TEXT NOT NULL REFERENCES implementations(id));
+
+CREATE TABLE evaluations(id TEXT PRIMARY KEY REFERENCES artifacts(hash), hopper_id TEXT NOT NULL REFERENCES preparation_hoppers(id), snapshot_id TEXT NOT NULL REFERENCES raw_snapshots(id), exposure TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE evaluation_attempts(id TEXT PRIMARY KEY, evaluation_id TEXT NOT NULL REFERENCES evaluations(id), operation_key TEXT NOT NULL UNIQUE REFERENCES operations(id), retry_of TEXT REFERENCES evaluation_attempts(id), policy TEXT NOT NULL, implementation_id TEXT NOT NULL REFERENCES implementations(id), state TEXT NOT NULL, error TEXT, error_class TEXT, result_hash TEXT REFERENCES artifacts(hash), measurement TEXT, reserved_bytes INTEGER NOT NULL, temporary_reserved_bytes INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE INDEX evaluation_attempt_state ON evaluation_attempts(state);
+CREATE INDEX evaluation_attempt_evaluation ON evaluation_attempts(evaluation_id);
+CREATE TABLE evaluation_events(sequence INTEGER PRIMARY KEY, evaluation_id TEXT NOT NULL REFERENCES evaluations(id), attempt_id TEXT REFERENCES evaluation_attempts(id), kind TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE observation_coverage(snapshot_id TEXT PRIMARY KEY REFERENCES raw_snapshots(id), identity_hash TEXT NOT NULL REFERENCES artifacts(hash));
+CREATE TABLE observation_history_gaps(snapshot_id TEXT PRIMARY KEY REFERENCES raw_snapshots(id), reason TEXT NOT NULL);
+CREATE TABLE observation_roles(snapshot_id TEXT NOT NULL REFERENCES raw_snapshots(id), stage TEXT NOT NULL, origin TEXT NOT NULL, content TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(snapshot_id,stage,origin,content));
+CREATE INDEX observation_origin ON observation_roles(origin,used);
+CREATE INDEX observation_content ON observation_roles(content,used);
+CREATE INDEX preparation_hopper_dataset ON preparation_hoppers(dataset_version_id);
+CREATE TABLE evaluation_seals(origin TEXT PRIMARY KEY, evaluation_id TEXT NOT NULL REFERENCES evaluations(id), snapshot_id TEXT NOT NULL REFERENCES raw_snapshots(id));
+
+CREATE TABLE acquisition_runs(id TEXT PRIMARY KEY, source_id TEXT NOT NULL, definition_hash TEXT NOT NULL REFERENCES artifacts(hash), commitment_hash TEXT NOT NULL REFERENCES artifacts(hash), predecessor TEXT REFERENCES acquisition_runs(id), created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE acquisition_attempts(id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES acquisition_runs(id), operation_key TEXT NOT NULL UNIQUE REFERENCES operations(id), retry_of TEXT REFERENCES acquisition_attempts(id), policy TEXT NOT NULL, implementation_id TEXT NOT NULL REFERENCES implementations(id), state TEXT NOT NULL, error TEXT, result TEXT, measurement TEXT, progress TEXT NOT NULL DEFAULT '{}', reserved_bytes INTEGER NOT NULL, temporary_reserved_bytes INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE INDEX acquisition_attempt_state ON acquisition_attempts(state);
+CREATE INDEX acquisition_attempt_run ON acquisition_attempts(run_id);
+CREATE TABLE acquisition_responses(attempt_id TEXT NOT NULL REFERENCES acquisition_attempts(id), ordinal INTEGER NOT NULL, manifest_hash TEXT NOT NULL REFERENCES artifacts(hash), public_detail TEXT NOT NULL, PRIMARY KEY(attempt_id,ordinal));
+CREATE TABLE acquisition_artifacts(attempt_id TEXT NOT NULL REFERENCES acquisition_attempts(id), hash TEXT NOT NULL REFERENCES artifacts(hash), PRIMARY KEY(attempt_id,hash));
+CREATE TABLE acquisition_events(sequence INTEGER PRIMARY KEY, run_id TEXT NOT NULL REFERENCES acquisition_runs(id), attempt_id TEXT REFERENCES acquisition_attempts(id), kind TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+
+PRAGMA user_version=8;
 COMMIT;

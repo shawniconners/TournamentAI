@@ -26,6 +26,15 @@ evaluations, investigation of results and subsequent work. It does not provide a
 shell, arbitrary executable programs, arbitrary filesystem access, credential
 discovery, account management or publication to unrelated external systems.
 
+## Development release policy
+
+TournamentAI remains an early developer preview until the owner explicitly
+designates it stable. Development releases may require a new empty workspace.
+There are no production data migrations or compatibility requirements for prior
+catalogues, archives, configurations or user data. Never delete existing user data
+to make a new build work. Preserve historical source, scientific reference evidence
+and frozen fixtures as development assets. See [Development policy](DEVELOPMENT-POLICY.md).
+
 ## Runtime ownership and resource control
 
 The independent Rust runtime remains the owner of accepted scientific work.
@@ -64,7 +73,7 @@ owner-configured memory or storage policies.
 | Per-experiment shared pool workers | Remove the required pool request and busy-time worker conflicts. Scheduling follows owner capacity. |
 | Administrative interfaces | Remove grant/permission/budget commands, native action variants, monitor editors and associated status fields, rather than hiding them. |
 | Routine terminal unload | Release safely archived terminal live state automatically; the archive remains available without it. |
-| Legacy execution compatibility | Retain readers and verification needed for historical records. Retire old execution endpoints and paid/paused-grant recovery. |
+| Legacy execution compatibility | No previous user-data readers or execution endpoints are required. Preserve historical source/evidence and scientific fixtures outside the current user-data contract. |
 
 Some existing modules combine useful operations with policy. For example,
 [the baseline authority module](https://github.com/shawniconners/TournamentAI/blob/3c3020de45e1cdcbf1c31dd6c5e0c7431543845c/crates/science-host/src/archive/authority.rs) also
@@ -113,23 +122,26 @@ these areas. The removal audit must cover both normal calls and recovery paths.
 | Acquisition v1 contract/worker, runtime supervisor, archive, and host worker entry point | Replace active download execution with the small file contract. Keep historical decoding separate from execution; no legacy retry route may reach pagination or grants. |
 | [Resources](../../crates/science-host/src/resources.rs), owner settings and Manager | Preserve owner leases and category exclusion; add durable pause, remove authority-derived pool limits and worker conflicts, and release verified terminal live state automatically. |
 | Protocol/transport, application API/CLI and native monitor commands | Delete grant and research-permission variants; split ingestion from the mixed PreparationOwner dispatcher. Keep identity-pinned owner intervention and supported diagnostic/archive operations. |
-| Archive schema/migration/backup | Preserve old grant facts and receipts, separate exposure from removed disclosure counters, allow grant-free new attempts and add Decision tables without changing scientific bytes. |
+| Archive schema/backup | Use one current fresh schema without grant scaffolding or production migrations. Preserve same-version backup/restore and scientific integrity. Preserve old source and evidence in their historical repositories. |
 | Monitor frontend/model and installation helper | Delete everyday administration and hidden dependencies, add on-demand explanations and supported connection/data handoff; retain lightweight observations. |
 
 ## Decisions
 
-A Decision contains runtime-assigned `id` and `createdAt`, the three bounded
+A Decision contains runtime-assigned `decisionId` and `createdAt`, the three bounded
 natural-language strings `intent`, `basis`, `rationale`, and an optional opaque
 `originReference`. There are no required classifications or other substantive
 fields. Bounds prevent oversized transport/storage objects; they are not a
 research allowance.
 
-Use one `decisions` table and one `operation_decisions` association table with at
-most one Decision per durable operation. Many operations may share a Decision.
-This avoids adding decision state to every scientific table and avoids changing
-the existing positional inserts into the operation ledger.
+Use one `decisions` table and a nullable foreign key `operations.decision_id`.
+At most one Decision explains each durable operation; many operations can share
+one Decision. There is no association table, migration or metadata in scientific
+tables. Runtime-assigned recording time uses UTC. Each prose field permits
+1–2000 UTF-8 bytes, the optional origin 1–1000; encoded explanation is capped at
+10000 bytes so committed records remain retrievable within bounded replies.
 
-Provide one recording operation and bounded listing/retrieval. A caller operation
+Use `tournamentai_decision_record`, `tournamentai_research_get` kind `decision`,
+and `tournamentai_research_list` kind `decisions` (bounded summaries). A caller operation
 ID makes recording replay-safe while the runtime assigns the Decision ID and time.
 Records are immutable through supported interfaces. A correction is a new record
 that can explain the earlier record in ordinary text; no revision workflow is added.

@@ -1,5 +1,4 @@
 #![cfg(windows)]
-use serde_json::json;
 use std::{
     path::PathBuf,
     time::{Duration, Instant},
@@ -250,57 +249,4 @@ fn damaged_implementation_refuses_reuse_and_failed_export_is_durable() {
             .unwrap()["complete"],
         true
     );
-}
-
-fn old_catalog(schema: u32) -> PathBuf {
-    let root = location();
-    std::fs::create_dir_all(&root).unwrap();
-    let db = rusqlite::Connection::open(root.join("catalog.sqlite")).unwrap();
-    db.execute_batch(include_str!("../src/archive/schema.sql"))
-        .unwrap();
-    if schema >= 2 {
-        db.execute_batch(include_str!("../src/archive/schema2.sql"))
-            .unwrap();
-    }
-    for (version, sql) in [
-        (3, include_str!("../src/archive/schema3.sql")),
-        (4, include_str!("../src/archive/schema4.sql")),
-        (5, include_str!("../src/archive/schema5.sql")),
-        (6, include_str!("../src/archive/schema6.sql")),
-    ] {
-        if schema >= version {
-            db.execute_batch(sql).unwrap();
-        }
-    }
-    let id = nonce().unwrap();
-    db.execute("INSERT INTO workspace VALUES(?1,0)", [&id])
-        .unwrap();
-    drop(db);
-    std::fs::write(
-        root.join("workspace.json"),
-        serde_json::to_vec(
-            &json!({"workspaceFormat":1,"artifactFormat":1,"catalogSchema":schema,"id":id}),
-        )
-        .unwrap(),
-    )
-    .unwrap();
-    root
-}
-#[test]
-fn old_catalogs_are_preserved_until_phase8c_migration() {
-    for schema in 1..=6 {
-        let root = old_catalog(schema);
-        let header = std::fs::read(root.join("workspace.json")).unwrap();
-        let catalog = std::fs::read(root.join("catalog.sqlite")).unwrap();
-        assert!(matches!(
-            Archive::open(root.clone()),
-            Err("storage_migration_required")
-        ));
-        assert!(matches!(
-            Archive::migrate(root.clone()),
-            Err("phase8c_migration_required")
-        ));
-        assert_eq!(std::fs::read(root.join("workspace.json")).unwrap(), header);
-        assert_eq!(std::fs::read(root.join("catalog.sqlite")).unwrap(), catalog);
-    }
 }

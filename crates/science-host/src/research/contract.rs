@@ -81,13 +81,58 @@ pub struct PublicOperation {
     pub id: String,
     pub kind: String,
     pub commitment: String,
+    pub decision_id: Option<String>,
+}
+/// Explanatory text only. The engine never interprets these strings.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct DecisionRecord {
+    pub workspace_id: String,
+    pub operation_id: String,
+    pub intent: String,
+    pub basis: String,
+    pub rationale: String,
+    pub origin_reference: Option<String>,
+}
+impl DecisionRecord {
+    pub fn validate(&self) -> Result<(), &'static str> {
+        for text in [&self.intent, &self.basis, &self.rationale] {
+            if text.trim().is_empty() || text.len() > 2000 {
+                return Err("decision_text_limit: each field must contain 1..2000 UTF-8 bytes");
+            }
+        }
+        if self
+            .origin_reference
+            .as_ref()
+            .is_some_and(|s| s.trim().is_empty() || s.len() > 1000)
+        {
+            return Err(
+                "decision_origin_limit: optional reference must contain 1..1000 UTF-8 bytes",
+            );
+        }
+        let prose = json!({"intent":self.intent,"basis":self.basis,"rationale":self.rationale,"originReference":self.origin_reference});
+        if serde_json::to_vec(&prose)
+            .map_err(|_| "request_encoding")?
+            .len()
+            > 10_000
+        {
+            return Err("decision_text_limit: encoded explanation exceeds 10000 bytes");
+        }
+        Ok(())
+    }
 }
 impl PublicOperation {
     pub fn new(id: &str, kind: &str, args: &Value) -> Result<Self, &'static str> {
         if !operation_id(id) {
             return Err("operation_identity");
         }
+        let decision_id = match args.get("decisionId") {
+            None | Some(Value::Null) => None,
+            Some(Value::String(id)) if crate::package::valid_digest(id) => Some(id.clone()),
+            _ => return Err("decision_identity"),
+        };
         Ok(Self {
+            decision_id,
             id: id.into(),
             kind: kind.into(),
             commitment: crate::digest(
@@ -112,6 +157,7 @@ pub struct Check {
 pub struct Submit {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub spec: ExperimentSpec,
     pub expected_spec_digest: String,
 }
@@ -120,6 +166,7 @@ pub struct Submit {
 pub struct Control {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub attempt_id: String,
 }
 #[derive(Deserialize)]
@@ -127,6 +174,7 @@ pub struct Control {
 pub struct Recover {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub attempt_id: String,
     pub action: String,
 }

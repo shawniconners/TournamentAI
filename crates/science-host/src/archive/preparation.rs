@@ -235,7 +235,7 @@ impl Archive {
             op,
             &json!({"attemptId":fresh,"retryOf":id,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,retry_of,grant_id,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,'queued',?9,?10)",params![fresh,job.study,job.task,op.key(),id,Option::<String>::None,serde_json::to_string(&p).unwrap(),job.arguments.to_string(),reserved,implementation]))?;
+        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,retry_of,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![fresh,job.study,job.task,op.key(),id,serde_json::to_string(&p).unwrap(),job.arguments.to_string(),reserved,implementation]))?;
         sql(tx.execute(
             "UPDATE preparation_attempts SET temporary_reserved_bytes=?2 WHERE id=?1",
             params![fresh, temporary],
@@ -459,7 +459,7 @@ impl Archive {
             op,
             &json!({"attemptId":id,"studyId":q.study_id,"task":q.task,"completionEstablished":false}),
         )?;
-        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,grant_id,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,?7,'queued',?8,?9)",params![id,q.study_id,q.task,op.key(),Option::<String>::None,serde_json::to_string(&p).unwrap(),args.to_string(),reserve,implementation]))?;
+        sql(tx.execute("INSERT INTO preparation_attempts(id,study_id,task,operation_key,policy,arguments,state,reserved_bytes,implementation_id) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![id,q.study_id,q.task,op.key(),serde_json::to_string(&p).unwrap(),args.to_string(),reserve,implementation]))?;
         sql(tx.execute(
             "UPDATE preparation_attempts SET temporary_reserved_bytes=?2 WHERE id=?1",
             params![id, temp],

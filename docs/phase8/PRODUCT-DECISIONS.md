@@ -14,4 +14,19 @@ an unclean exit. Preserve completed records. Retry interrupted work from origina
 scientific inputs in a fresh attempt; never-started work remains unstarted.
 
 Use published GitHub source for development, preserving the private archive.
-No publication/release is authorized. Phase 8B alone is authorized for implementation.
+No publication, release or installation is authorized. Phase 8C is authorized;
+stop before Phase 8D pending owner review.
+
+The owner has superseded the earlier migration requirements: this remains an
+early preview until explicitly designated stable. Development releases may
+require an empty workspace. Do not implement production migrations or retain
+previous user-data, archive/configuration or interface compatibility. Existing
+user data must remain untouched. Historical source, scientific reference evidence
+and frozen fixtures remain development assets.
+
+Phase 8C uses one Decisions table and an optional operation-ledger foreign key.
+Decisions are immutable explanations with runtime ID/time, intent, basis,
+rationale and optional opaque conversation reference. They are never interpreted
+as authority or included in scientific identity. Use focused stage checks;
+comprehensive regression/scientific verification belongs to Phase 8E and release
+gates. See [Development policy](DEVELOPMENT-POLICY.md).

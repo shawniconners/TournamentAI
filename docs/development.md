@@ -1,6 +1,9 @@
 # Build and development
 
-Phase 8B is an unreleased development branch. See [its verification record](phase8/PHASE8B.md).
+Phase 8C is unreleased. Development builds may require a **new empty workspace**;
+never delete existing data or run a production migration. See [development policy](phase8/DEVELOPMENT-POLICY.md)
+and [Phase 8C verification](phase8/PHASE8C.md). Use targeted stage checks; comprehensive
+regression/scientific verification belongs to Phase 8E and release gates.
 Runtime workflow verification now retrieves a complete public HTTPS test dataset
 into a fresh isolated workspace. No installed migration, publication or release is
 authorized by this work. Historical v1 MCP harnesses are retained as historical

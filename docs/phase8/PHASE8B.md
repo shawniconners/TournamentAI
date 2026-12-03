@@ -9,7 +9,7 @@ canonical development origin. Changes are local commits; nothing was pushed,
 published, packaged as a release or installed over the existing application.
 
 The accepted [contract](CONTRACT.md), [acquisition principle](ACQUISITION.md),
-[acceptance criteria](ACCEPTANCE.md), [migration strategy](MIGRATION.md) and
+[acceptance criteria](ACCEPTANCE.md), [development policy superseding migration](DEVELOPMENT-POLICY.md) and
 [intervention contract](INTERVENTION.md) incorporate the owner's product decisions.
 
 ## Removed

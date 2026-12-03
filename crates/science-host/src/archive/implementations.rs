@@ -216,7 +216,7 @@ impl Archive {
             return Err("implementation_export_destination_exists");
         }
         sql(db.execute(
-            "INSERT INTO operations VALUES(?1,'implementation-export',?2,'working','{}')",
+            "INSERT INTO operations(id,kind,commitment,state,outcome) VALUES(?1,'implementation-export',?2,'working','{}')",
             params![key, commitment],
         ))?;
         let outcome = (|| {

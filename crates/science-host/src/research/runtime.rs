@@ -40,9 +40,9 @@ impl Host {
         let mutation = matches!(
             tool,
             "tournamentai_experiment_submit"
+                | "tournamentai_decision_record"
                 | "tournamentai_attempt_cancel"
                 | "tournamentai_attempt_recover"
-                | "tournamentai_attempt_unload"
         );
         let operation = if mutation {
             Some(PublicOperation::new(
@@ -100,6 +100,10 @@ impl Host {
                 };
                 json!({"connected":true,"build":crate::build_info(),"applicationApi":crate::application::VERSION,"catalogSchema":crate::archive::SCHEMA,"workspaceId":a.id,"maintenance":a.maintenance.load(Ordering::Acquire),"scheduling":scheduling,"singleLeagueState":state.phase.name(),"singleAttemptId":state.archive_attempt,"storage":storage,"lifecycle":self.lifecycle(),"operationalMeasurement":self.operational_measurement(),"scientificGuide":super::schema::guide(),"pollAfterMs":2000})
             }
+            "tournamentai_decision_record" => a.decision_record(
+                operation.as_ref().unwrap(),
+                &decode::<DecisionRecord>(args)?,
+            )?,
             "tournamentai_datasets_list" => a.datasets(&decode::<DatasetQuery>(args)?)?,
             "tournamentai_experiment_check" => {
                 let q: Check = decode(args)?;
@@ -214,52 +218,29 @@ impl Host {
                     operation.as_ref(),
                 )?
             }
-            "tournamentai_attempt_cancel" | "tournamentai_attempt_unload" => {
+            "tournamentai_attempt_cancel" => {
                 let q: Control = decode(args)?;
                 a.check_available()?;
-                let unload = tool == "tournamentai_attempt_unload";
                 let op = operation.as_ref().unwrap();
                 if state.archive_attempt.as_deref() == Some(&q.attempt_id) {
                     let terminal = matches!(
                         state.phase,
                         Phase::Completed | Phase::Stopped | Phase::Failed
                     );
-                    if unload && (!terminal || state.active) {
-                        return Err("attempt_active");
-                    }
-                    if unload && state.phase == Phase::Completed {
-                        a.result(&q.attempt_id)?;
-                    }
-                    let transition = if unload || terminal {
+                    let transition = if terminal {
                         None
                     } else {
                         Some("stop_requested")
                     };
-                    let outcome = if unload {
-                        json!({"attemptId":q.attempt_id,"unloaded":true,"archivePreserved":true})
-                    } else {
-                        json!({"attemptId":q.attempt_id,"state":transition.unwrap_or(state.phase.name()),"cancellationRequested":!terminal})
-                    };
+                    let outcome = json!({"attemptId":q.attempt_id,"state":transition.unwrap_or(state.phase.name()),"cancellationRequested":!terminal});
                     a.control_commit(op, &q.attempt_id, transition, &outcome)?;
-                    if unload {
-                        state.phase = Phase::Idle;
-                        state.job.clear();
-                        state.archive_attempt = None;
-                        state.raw_package = None;
-                        state.input = None;
-                        state.details = None;
-                        state.progress = None;
-                        state.result = None;
-                        state.result_digest.clear();
-                        state.error = None;
-                        state.terminal = None;
-                    } else if !terminal {
+                    if !terminal {
                         state.cancel.store(true, Ordering::Release);
                         state.phase = Phase::StopRequested;
                     }
                     outcome
                 } else if let Some(outcome) =
-                    self.manager.control_attempt(&q.attempt_id, op, unload)?
+                    self.manager.control_attempt(&q.attempt_id, op, false)?
                 {
                     outcome
                 } else {
@@ -268,19 +249,12 @@ impl Host {
                     if matches!(phase, "running" | "stop_requested") {
                         return Err("runtime_state_inconsistent");
                     }
-                    if unload && matches!(phase, "queued" | "paused") {
-                        return Err("attempt_active");
-                    }
-                    let transition = if !unload && matches!(phase, "queued" | "paused") {
+                    let transition = if matches!(phase, "queued" | "paused") {
                         Some("stopped")
                     } else {
                         None
                     };
-                    let outcome = if unload {
-                        json!({"attemptId":q.attempt_id,"unloaded":false,"alreadyAbsent":true,"archivePreserved":true})
-                    } else {
-                        json!({"attemptId":q.attempt_id,"state":transition.unwrap_or(phase),"cancellationRequested":transition.is_some()})
-                    };
+                    let outcome = json!({"attemptId":q.attempt_id,"state":transition.unwrap_or(phase),"cancellationRequested":transition.is_some()});
                     a.control_commit(op, &q.attempt_id, transition, &outcome)?
                 }
             }
@@ -295,6 +269,9 @@ impl Host {
             data["computationalLeases"] = leases;
         }
         if let Some(op) = &operation {
+            if tool != "tournamentai_decision_record" {
+                data["decisionId"] = json!(op.decision_id);
+            }
             data["operationId"] = json!(op.id);
             data["kind"] = json!(op.kind);
             data["accepted"] = json!(true);

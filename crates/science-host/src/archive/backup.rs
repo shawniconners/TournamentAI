@@ -169,7 +169,7 @@ impl Archive {
         io(marker.sync_all())?;
         drop(marker);
         sql(db.execute(
-            "INSERT INTO operations VALUES(?1,'backup',?2,'working','{}')",
+            "INSERT INTO operations(id,kind,commitment,state,outcome) VALUES(?1,'backup',?2,'working','{}')",
             params![key, commitment],
         ))?;
         let result = (|| {
@@ -315,7 +315,7 @@ impl Archive {
             return Err("workspace_identity");
         }
         sql(db.execute(
-            "INSERT INTO operations VALUES(?1,'restore',?2,'working','{}')",
+            "INSERT INTO operations(id,kind,commitment,state,outcome) VALUES(?1,'restore',?2,'working','{}')",
             params![key, commitment],
         ))?;
         let result = (|| {

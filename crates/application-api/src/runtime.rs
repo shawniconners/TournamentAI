@@ -1,20 +1,6 @@
 //! Windows artifact selection isolated from both UI and scientific/application rules.
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
-pub fn migrate_workspace(host: &Path, workspace: &Path) -> Result<serde_json::Value, String> {
-    use std::os::windows::process::CommandExt;
-    let output = std::process::Command::new(host)
-        .args(["--migrate-workspace", "--workspace"])
-        .arg(workspace)
-        .creation_flags(0x08000000)
-        .output()
-        .map_err(|_| "Migration runtime launch failed.")?;
-    if !output.status.success() {
-        return Err("Migration refused. Ensure the runtime is stopped, schema is supported and the workspace is exclusively owned; original backups are retained.".into());
-    }
-    serde_json::from_slice(&output.stdout).map_err(|_| "Invalid migration receipt.".into())
-}
-
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {

@@ -19,6 +19,7 @@ pub struct Job {
 pub struct Submit {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub definition: Definition,
 }
 #[derive(Deserialize)]
@@ -26,6 +27,7 @@ pub struct Submit {
 pub struct Control {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub attempt_id: String,
     pub action: String,
 }

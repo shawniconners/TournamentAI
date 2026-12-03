@@ -106,7 +106,7 @@ impl Archive {
         self.fault("before_acceptance_commit")?;
         let tx = sql(db.transaction())?;
         sql(tx.execute(
-            "INSERT INTO operations VALUES(?1,'import',?2,'accepted',?3)",
+            "INSERT INTO operations(id,kind,commitment,state,outcome) VALUES(?1,'import',?2,'accepted',?3)",
             params![key, commitment, version.to_string()],
         ))?;
         sql(tx.commit())?;
@@ -290,7 +290,7 @@ impl Archive {
             Self::public_commit(&tx, op, &outcome)?;
         }
         sql(tx.execute(
-            "INSERT INTO operations VALUES(?1,'execution',?2,'accepted',?3)",
+            "INSERT INTO operations(id,kind,commitment,state,outcome) VALUES(?1,'execution',?2,'accepted',?3)",
             params![key, commitment, outcome.to_string()],
         ))?;
         sql(tx.commit())?;
@@ -584,7 +584,7 @@ impl Archive {
             ))?;
         }
         sql(tx.execute(
-            "INSERT INTO operations VALUES(?1,'recovery',?2,'accepted',?3)",
+            "INSERT INTO operations(id,kind,commitment,state,outcome) VALUES(?1,'recovery',?2,'accepted',?3)",
             params![key, commitment, outcome.to_string()],
         ))?;
         if let Some(op) = operation {

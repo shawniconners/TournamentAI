@@ -3,9 +3,9 @@ mod acquisition;
 mod backup;
 mod catalog;
 mod catalogue;
+mod decisions;
 mod exhibition;
 mod implementations;
-mod migration;
 mod operations;
 pub(crate) mod preparation;
 mod sessions;
@@ -26,10 +26,10 @@ use std::{
 };
 
 pub type Result<T> = std::result::Result<T, &'static str>;
-pub const SCHEMA: u32 = 7;
+pub const SCHEMA: u32 = 8;
 pub const ARTIFACT_FORMAT: u32 = 1;
 pub const MAX_PAGE: usize = 100;
-/// Conservative tested root budget leaves room for immutable keys, migration
+/// Conservative tested root budget leaves room for immutable keys, implementation
 /// snapshots and metadata names. Checked before any workspace creation.
 pub fn validate_workspace_layout(root: &Path) -> Result<()> {
     #[cfg(windows)]
@@ -154,14 +154,14 @@ fn catalog_schema(path: &Path) -> Result<u32> {
     let mut header = [0u8; 100];
     io(File::open(path).and_then(|mut f| f.read_exact(&mut header)))?;
     let version = u32::from_be_bytes(header[60..64].try_into().unwrap());
-    if &header[..16] != b"SQLite format 3\0" || ![1, 2, 3, 4, 5, 6, SCHEMA].contains(&version) {
+    if &header[..16] != b"SQLite format 3\0" {
         return Err("unsupported_storage_schema");
     }
     Ok(version)
 }
 fn version_check(path: &Path) -> Result<()> {
     if catalog_schema(path)? != SCHEMA {
-        return Err("storage_migration_required");
+        return Err("fresh_workspace_required: development releases do not migrate older workspaces; choose a new empty workspace and preserve the original");
     }
     Ok(())
 }
@@ -263,12 +263,9 @@ impl Archive {
         let db = open_catalog(&database, flags)?;
         sql(db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA synchronous=EXTRA; PRAGMA journal_mode=DELETE; PRAGMA busy_timeout=5000;"))?;
         if !existing {
-            let initial = include_str!("schema7.sql");
+            let initial = include_str!("schema.sql");
             sql(db.execute_batch(initial))?;
-            sql(db.execute(
-                "INSERT INTO workspace(id,artifact_limit) VALUES(?1,0)",
-                [uid()?],
-            ))?;
+            sql(db.execute("INSERT INTO workspace(id) VALUES(?1)", [uid()?]))?;
         }
         let id: String = sql(db.query_row("SELECT id FROM workspace", [], |r| r.get(0)))?;
         if !package::valid_digest(&id) || header.as_ref().is_some_and(|h| h["id"] != id) {

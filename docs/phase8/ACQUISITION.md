@@ -11,7 +11,7 @@ response-body bytes. Preparation, rather than acquisition, interprets its record
 Support UTF-8 CSV, TSV and a complete JSON array of record objects. JSON support
 does not require a JSON pointer, records selector, object-envelope discovery or
 page parser. A provider response containing a records array and pagination metadata
-is outside the new remote contract. Existing historical JSON inputs remain readable.
+is outside the new remote contract. Previous-version user-data compatibility is not required.
 New-file preparation must validate the declared narrow format privately before
 exposing even structural results.
 
@@ -158,14 +158,10 @@ Internal storage, controlled test fixtures and verified archive restoration are 
 new acquisition pathways. Preserve existing historical datasets under their actual
 provenance, including records from sources no longer supported for new retrieval.
 
-## Historical compatibility
+## Historical development assets
 
-Completed v1 acquisitions, original multi-response bodies, projection manifests,
-grants and credential-generation metadata remain readable and verifiable. They
-are never relabeled as one-file v2 retrievals. A valid existing raw snapshot can
-enter supported preparation without redownloading it.
-
-New code must not retain the v1 pagination/credential worker just to execute old
-paused requests. Old incomplete paginated acquisitions require a new supported
-file acquisition, chosen by the AI under the current objective. Preserve their
-attempts and partials as historical incomplete research. See [Migration](MIGRATION.md).
+Preserve historical source, scientific reference evidence and frozen fixtures.
+Existing user data remains untouched with its original version/provenance; no
+cross-version readers or migration are required. Same-version restoration and
+controlled fixtures are internal functions, not dataset import. See
+[Development policy](DEVELOPMENT-POLICY.md).

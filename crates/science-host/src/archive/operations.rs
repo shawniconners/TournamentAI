@@ -8,15 +8,20 @@ impl Archive {
             OpenFlags::SQLITE_OPEN_READ_ONLY,
         )?;
         sql(db.busy_timeout(std::time::Duration::from_secs(2)))?;
-        Self::lookup(&db, &op.key(), &op.commitment)
+        let old = Self::lookup(&db, &op.key(), &op.commitment)?;
+        if old.is_none() {
+            Self::decision_reference(&db, op)?;
+        }
+        Ok(old)
     }
     pub(super) fn public_commit(
         db: &Connection,
         op: &PublicOperation,
         outcome: &Value,
     ) -> Result<()> {
+        Self::decision_reference(db, op)?;
         sql(db.execute(
-            "INSERT INTO operations VALUES(?1,?2,?3,'accepted',?4)",
+            "INSERT INTO operations(id,kind,commitment,state,outcome,decision_id) VALUES(?1,?2,?3,'accepted',?4,?5)",
             params![op.key(), op.kind, op.commitment, {
                 let mut v = outcome.clone();
                 if op.kind == "tournamentai_experiment_submit" {
@@ -32,6 +37,7 @@ impl Archive {
                         }
                     }
                 }
+                if op.kind != "tournamentai_decision_record" { v["decisionId"] = json!(op.decision_id); }
                 v["operationId"] = json!(op.id);
                 v["kind"] = json!(op.kind);
                 v["accepted"] = json!(true);
@@ -39,7 +45,7 @@ impl Archive {
                     v["completionEstablished"] = json!(false);
                 }
                 v.to_string()
-            }],
+            }, op.decision_id],
         ))?;
         Ok(())
     }
@@ -52,15 +58,17 @@ impl Archive {
             OpenFlags::SQLITE_OPEN_READ_ONLY,
         )?;
         sql(db.busy_timeout(std::time::Duration::from_secs(2)))?;
-        let row: Option<(String, String, String)> = sql(db
+        let row: Option<(String, String, String, Option<String>)> = sql(db
             .query_row(
-                "SELECT kind,state,outcome FROM operations WHERE id=?1",
+                "SELECT kind,state,outcome,decision_id FROM operations WHERE id=?1",
                 [format!("public:{id}")],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
             )
             .optional())?;
-        let (kind, state, outcome) = row.ok_or("unknown_operation")?;
-        Ok(json!({"operationId":id,"kind":kind,"state":state,"outcome":parse(outcome.as_bytes())?}))
+        let (kind, state, outcome, decision_id) = row.ok_or("unknown_operation")?;
+        Ok(
+            json!({"operationId":id,"decisionId":decision_id,"kind":kind,"state":state,"outcome":parse(outcome.as_bytes())?}),
+        )
     }
     pub fn control_commit(
         &self,

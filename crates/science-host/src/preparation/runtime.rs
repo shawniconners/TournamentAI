@@ -55,9 +55,9 @@ impl Host {
         if self.shutting_down.load(Ordering::Acquire) {
             return Err("shutting_down");
         }
-        let data = match tool {
+        match tool {
             "tournamentai_preparation_define" => {
-                a.preparation_define(&op, &decode::<Define>(args)?)?
+                a.preparation_define(&op, &decode::<Define>(args)?)?;
             }
             "tournamentai_preparation_execute" => {
                 let q: Execute = decode(args)?;
@@ -69,11 +69,10 @@ impl Host {
                 };
                 let job = a.preparation_admit(&op, &check, &q.expected_check_digest)?;
                 self.spawn_preparation(job);
-                a.public_lookup(&op)?.ok_or("archive_operation")?
             }
             _ => return Err("preparation_tool"),
         };
-        reply(data)
+        reply(a.public_lookup(&op)?.ok_or("archive_operation")?)
     }
     pub fn preparation_attempt_mutation(
         self: &Arc<Self>,

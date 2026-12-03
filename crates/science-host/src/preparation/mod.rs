@@ -64,6 +64,7 @@ impl ExecutionLimits {
 pub struct Define {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub action: String,
     pub snapshot_id: Option<String>,
     pub study_id: Option<String>,
@@ -84,6 +85,7 @@ pub struct Check {
 pub struct Execute {
     pub workspace_id: String,
     pub operation_id: String,
+    pub decision_id: Option<String>,
     pub study_id: String,
     pub task: String,
     #[serde(default = "empty_options")]

@@ -3,8 +3,10 @@
 
 ## Evidence rules and stage entry
 
-Each criterion below needs an exact implementation commit/tree, test/tool versions,
-declared platform/hardware and durable pass/failure evidence. Preserve failed runs
+Each stage records its implementation commit, platform, targeted checks and material
+failures/corrections. Full regression and scientific verification are reserved for
+Phase 8E and appropriate release gates; do not re-audit unchanged historical evidence
+at each stage. Preserve failed runs
 and identify subsequent corrections. Completion of one stage never implies another
 stage passed. An unavailable test is outstanding, not waived by inference.
 
@@ -14,7 +16,7 @@ excluding only declared operational fields such as elapsed time. If a new prepar
 contract changes provenance identities, state that separately and compare the
 unchanged numerical computation; do not relabel records or regenerate old goldens.
 
-Use isolated `desktop-test-*` namespaces and copied synthetic/authorized data. Never
+Use isolated `desktop-test-*` namespaces and fresh temporary workspaces with controlled fixtures. Never
 run fault, installer, shutdown or credential tests against production. Build and
 package only fresh candidates with new output paths. Release/push/production
 installation require separate task scope. Source, inspection tools and old evidence
@@ -50,18 +52,18 @@ limit inventory. Do not begin 8B as part of closing 8A.
 | 8B-07 | Cancellation propagates separately from Felt errors and is checked in long rallies/other long segments. Uncancelled scientific output is identical. Cancellation never awards a point, publishes a partial Champion or corrupts another activity. |
 | 8B-08 | Terminal state is automatically released only after verified durable publication. Run at least 20 successive experiments with four seeds each (exceeding the old retained-batch limit), with archive retrieval throughout; live metadata reaches a bounded plateau without manual unload. Queue backpressure remains explicit. |
 
-## Phase 8C Decisions and migration
+## Phase 8C Decisions
 
 | ID | Exit criterion |
 | --- | --- |
-| 8C-01 | Decision has the three natural-language fields, runtime ID/time and only optional origin reference. No approval, expiry, threshold, required classification or engine evaluation of prose exists. |
-| 8C-02 | Replaying a record operation after lost acknowledgement returns the same Decision. Conflicting intent fails; concurrency and cross-workspace references are tested. |
-| 8C-03 | Optional associations commit atomically with operation acceptance; one Decision supports many operations. Unassociated work succeeds. An explicitly invalid reference fails as data integrity, without making the field required. |
-| 8C-04 | With identical scientific inputs/seeds, associated and unassociated work produce identical full scientific results and fingerprints. Decision metadata affects only its operational receipt association. |
-| 8C-05 | Copies of schemas 1 through 7 migrate through the supported path to schema 8; existing results, receipt commitments, implementations, seals and exposure gaps remain intact. Interrupted migration at backup/transaction/header boundaries is recoverable. |
-| 8C-06 | Historical grants are readable without active policy, and retired v1 acquisitions cannot execute through retry/paused recovery. Valid old raw snapshots remain usable without redownload. No metadata is forged or partial data silently discarded. |
-| 8C-07 | Old CPU intent is preserved/clamped honestly. Durable pause, corrupted settings, migration from unknown volatile pause and the accepted shutdown/unclean-exit restart cases have tests. |
-| 8C-08 | Verify/backup/restore includes Decisions and associations. Retire only engine-owned obsolete acquisition secrets/configuration idempotently without reading/exporting values; preserve nonsecret historical metadata. Secrets are absent from copies and diagnostics. Old runtimes reject the new schema, and rollback uses the old verified backup/runtime instead of an in-place downgrade. |
+| 8C-01 | Immutable Decision stores runtime ID/UTC time, intent, basis, rationale and optional opaque origin. Strict bounded input; no approvals, classifications, expiry, prose evaluation or URI fetch. |
+| 8C-02 | One recording tool and existing get/list make records discoverable. Durable caller UUID replay returns the same ID/time; conflicts and concurrent duplicate recording cannot create duplicates. |
+| 8C-03 | Nullable operation-ledger FK commits with acceptance; many operations may share one Decision. Absence succeeds. Malformed/unknown/cross-workspace references fail as data integrity without partial operation acceptance. |
+| 8C-04 | Decision metadata is outside scientific specifications and check digests. Identical inputs/seeds with/without association yield identical complete scientific results, input/setup hashes and fingerprints. Operational request identity still detects changed associations. |
+| 8C-05 | One fresh schema 8, one Decisions table, no association table or production migration. Remove unused grant schema and migration scaffolding. Incompatible catalogues are refused without altering their files. |
+| 8C-06 | Record and link persistence, same-version verify/backup/restore and actual MCP/native/runtime recording/retrieval are verified in new isolated workspaces. No installed runtime/data changes. |
+| 8C-07 | Remaining plan clearly states fresh-workspace policy and focused stage checks. Historical source/evidence/frozen fixtures remain development assets; no previous-user-data or configuration compatibility work is required. |
+| 8C-08 | Concise completion report identifies test scope, corrections and significant unresolved issues. Stop before Phase 8D, publishing, release or installation. |
 
 ## Phase 8D Operation and Desktop Monitor
 
@@ -73,7 +75,7 @@ limit inventory. Do not begin 8B as part of closing 8A.
 | 8D-04 | Why shows the actual associated AI statement/time or “No Decision recorded.” A claimed agreement is never styled as verified consent. Hostile labels, origin URIs and markup execute nothing. |
 | 8D-05 | Recent completed/interrupted activity and explanations remain readable after automatic release and restart. History/detail reads are bounded and on demand. |
 | 8D-06 | Close, Pause/Resume, Stop, Shutdown and Stop now match the intervention contract. Test stuck IPC, stale PIDs, swapped runtimes, wrong workspaces and unrelated processes. Native emergency control remains reachable. |
-| 8D-07 | One-time supported connection establishes interface v2, preserves unrelated settings and rejects old observation-only configurations without widening them. Test failed/cancelled setup, duplicate entries and custom client home. |
+| 8D-07 | Supported fresh-workspace setup establishes the current interface and preserves unrelated client settings. Remove old connection/configuration translators and compatibility-only endpoints. Test failed/cancelled setup, duplicate entries and custom client home. |
 | 8D-08 | No arbitrary local dataset import, file picker, raw-upload command or alternate acquisition pathway is exposed to users or AI. Historical data, internal storage, controlled fixtures and archive restoration remain distinguishable. |
 | 8D-09 | Hidden/minimized observation suspends as intended. In three counterbalanced idle/active observations on the same host, report the full monitor/WebView tree and runtime separately against the published baseline. Any material overhead regression requires explanation and correction, not an unsupported performance claim. |
 
@@ -82,7 +84,7 @@ limit inventory. Do not begin 8B as part of closing 8A.
 | ID | Exit criterion |
 | --- | --- |
 | 8E-01 | Existing versioned Rust/reference numerical suites and preparation parity pass with frozen expectations unchanged; run full native/MCP result and Player comparisons. |
-| 8E-02 | Invalid partitions, lookahead, target trimming, role reassignment after disclosure, repeated/subset/reformatted/revised historical datasets and legacy coverage gaps cannot create new blind claims. |
+| 8E-02 | Invalid partitions, lookahead, target trimming, role reassignment after disclosure, repeated/subset/reformatted/revised datasets and unknown/external exposure cannot create new blind claims. Use current-schema scientific fixtures, not previous-user-data migrations. |
 | 8E-03 | Exploratory work needs no owner authority but remains accurately exposure-qualified. Whole cohorts are committed before results; malformed/partial/scientifically failed sealed outputs remain unavailable. |
 | 8E-04 | Former data-pointer attacks have no v2 schema/execution surface. No dataset value or source-defined counter appears in acquisition progress/errors/provenance reads; raw/sealed artifacts remain denied by type. Test content/header/error injection without reintroducing human extraction approval. |
 | 8E-05 | HTTPS/DNS/actual-peer, TLS hostname/certificate, private-network, redirect-loop/private-redirect, malformed URL and unsupported-format cases pass. Transport cannot read unrelated credentials or execute code. |
@@ -106,16 +108,16 @@ limit inventory. Do not begin 8B as part of closing 8A.
 | 8F-07 | Human CPU/pause/global controls remain unavailable to the scientific AI surface. The AI can explicitly recover eligible science under delegation after human control permits it; no grant replenishment is needed. |
 | 8F-08 | Separate sampled model behavior, protocol interoperability and deterministic engine assertions. Instructions do not become a claimed guarantee of universal client compliance or multi-day model availability. |
 
-## Phase 8G First user installation and upgrade
+## Phase 8G First user installation
 
 | ID | Exit criterion |
 | --- | --- |
 | 8G-01 | Use the exact candidate installer in a disposable clean supported Windows environment, including missing WebView2. Record OS/build, component agreement flow, installer identity and actual installed file hashes. An isolated profile/PATH on a development host is insufficient. |
 | 8G-02 | An ordinary first user obtains the candidate through the intended download handoff, installs, sets computer use, connects a separately installed AI client and completes a scientific investigation without technical administration. Record actual human steps and any assistance. |
 | 8G-03 | Perform actual sign-out/sign-in and physical tray/window actions. Verify close leaves work running, startup obeys persistent pause, and shutdown/emergency controls have the documented effect. |
-| 8G-04 | Upgrade a copied 0.2.2-dev.2 installation/archive. Busy/locked refusal causes no mutation; controlled migration/reconnection preserves CPU allocation, old research, explanations where present, unrelated files and unrelated client settings. |
-| 8G-05 | A formerly observation-only descriptor cannot acquire capabilities silently. Required reconnection is understandable and one time; it does not introduce individual scientific permission choices. |
-| 8G-06 | Repair/uninstall/reinstall retains research, owner CPU/pause/startup preference as specified and unrelated files; removal/upgrade never force-kills an unidentified process. |
+| 8G-04 | Candidate clearly explains that development releases may require a fresh workspace. Complete a new installation/workspace without migrations or old configuration readers. Incompatible existing files and unrelated settings remain untouched; busy/locked refusal causes no mutation. |
+| 8G-05 | Supported new client setup is understandable and does not introduce individual scientific permission choices. No old-descriptor compatibility matrix or automatic permission translation is required. |
+| 8G-06 | Repair/uninstall/reinstall does not delete existing research or unrelated files; never force-kill an unidentified process. New-version defaults require no migration of prior owner settings or user data. |
 | 8G-07 | Interface walkthrough verifies all three monitor purposes, including an activity with a Decision and one without. No technical concepts are merely relocated to another required everyday screen. |
 | 8G-08 | Record the exact Phase 7 acceptance gaps closed and still open. A local model harness, Win32 message test or successful build does not close the real human/clean-machine requirements. |
 
@@ -128,7 +130,7 @@ limit inventory. Do not begin 8B as part of closing 8A.
 | 8H-03 | In addition to runtime persistence, demonstrate a continuing client/AI investigation of a delegated question over at least 72 hours. Record provider/client availability and actual subsequent scientific decisions. A prequeued long League alone does not pass this criterion. |
 | 8H-04 | Sample runtime/child/client/monitor consumption separately. Terminal live memory plateaus across repeated work; history stays readable; archive growth is accounted for. No silent deletion, sampling, parameter reduction or exposure reset makes the run pass. |
 | 8H-05 | Verify the resulting archive, complete scientific artifacts, Decisions and associations, and a restored backup. Retrieve them from a fresh client conversation. |
-| 8H-06 | Reconcile every final requirement with source and evidence, including actual capability deletions and the two owner product choices. No old authorization interface remains active. |
+| 8H-06 | Reconcile every final requirement with source and evidence, including actual capability deletions and all accepted owner product decisions. No old authorization interface remains active. |
 | 8H-07 | Publish an accurate local acceptance report covering tested hardware/processor-group bounds, retained format limits, client behavior, physical failure/recovery limits and predictive uncertainty. No claim extends beyond the observed scope. |
 | 8H-08 | Final candidate documentation, packaging and checksums match the actual tested source. Stop for the separately scoped release/publication decision; do not overwrite the accepted preview or historical evidence. |
 
@@ -151,6 +153,5 @@ The original Phase 8A evidence remains at its original commit. P1/P2 were open a
 that checkpoint and are now resolved by the owner; this does not rewrite past
 verification. Phase 8B results are recorded separately.
 
-Phase 8B uses schema 7 for fresh grant-free development catalogs. Phase 8C must
-advance to schema 8 when adding Decisions, preserving schema-7 research too. No
-partially implemented schema is silently reinterpreted under the same version.
+Phase 8B schema-7 source/evidence remains historical. Phase 8C creates schema 8
+from scratch; prior data stays with its prior version. See [Development policy](DEVELOPMENT-POLICY.md).

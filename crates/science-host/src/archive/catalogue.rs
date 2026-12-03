@@ -101,12 +101,21 @@ impl Archive {
             state: None,
         };
         let f = q.filters.as_ref().unwrap_or(&empty);
+        if q.kind == "decisions"
+            && (f.dataset_version_id.is_some()
+                || f.experiment_id.is_some()
+                || f.league_id.is_some()
+                || f.state.is_some())
+        {
+            return Err("research_filter");
+        }
         if f.state.is_some() && q.kind != "attempts" {
             return Err("research_filter");
         }
         let query = json!({"kind":q.kind,"dataset":f.dataset_version_id,"experiment":f.experiment_id,"league":f.league_id,"state":f.state});
         let (after, through) = cursor(q.cursor.as_deref(), &self.id, &query)?;
         let (table,body)=match q.kind.as_str(){
+   "decisions"=>("decisions d","d.rowid seq,d.id id,NULL experiment_id,NULL league_id,NULL dataset_version_id,NULL state,json_object('decisionId',d.id,'createdAt',d.created_at,'intentPreview',substr(d.intent,1,80)) body"),
    "experiments"=>("experiments e","e.rowid seq,e.id id,e.id experiment_id,NULL league_id,e.dataset_version_id,NULL state,json_object('experimentId',e.id,'datasetVersionId',e.dataset_version_id,'legacyBatch',e.legacy_batch,'specificationArtifactId',e.specification_hash) body"),
    "leagues"=>("leagues l JOIN experiments e ON e.id=l.experiment_id","l.rowid seq,l.id id,e.id experiment_id,l.id league_id,e.dataset_version_id,NULL state,json_object('leagueId',l.id,'experimentId',e.id,'datasetVersionId',e.dataset_version_id,'setupArtifactId',l.setup_hash) body"),
    "attempts"=>("attempts a JOIN leagues l ON l.id=a.league_id JOIN experiments e ON e.id=l.experiment_id","a.seq seq,a.id id,e.id experiment_id,l.id league_id,e.dataset_version_id,a.state state,json_object('attemptId',a.id,'leagueId',l.id,'experimentId',e.id,'datasetVersionId',e.dataset_version_id,'state',a.state,'championId',a.champion_id,'error',a.error,'retryOf',a.retry_of,'createdAt',a.created_at) body"),
@@ -162,6 +171,9 @@ impl Archive {
         value["progressTimestampRecorded"] = json!(false);
     }
     pub fn research_get(&self, kind: &str, id: &str, live: &Value) -> Result<Value> {
+        if kind == "decision" {
+            return self.decision_get(id);
+        }
         if kind == "operation" {
             return self.public_get(id);
         }

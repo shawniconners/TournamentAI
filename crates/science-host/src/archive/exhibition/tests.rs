@@ -63,7 +63,7 @@ fn fixture(state: &str) -> (Arc<Archive>, Job, String) {
         &json!({"attemptId":id,"evaluationId":evaluation}),
     )
     .unwrap();
-    sql(db.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,grant_id,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,128)",params![id,evaluation,operation.key(),Option::<String>::None,serde_json::to_string(&p).unwrap(),implementation,state,RESULT_LIMIT])).unwrap();
+    sql(db.execute("INSERT INTO evaluation_attempts(id,evaluation_id,operation_key,policy,implementation_id,state,reserved_bytes,temporary_reserved_bytes) VALUES(?1,?2,?3,?4,?5,?6,?7,128)",params![id,evaluation,operation.key(),serde_json::to_string(&p).unwrap(),implementation,state,RESULT_LIMIT])).unwrap();
 
     let coverage = a
         .put(&db, b"{\"test\":\"coverage\"}", "preparation-identities-v2")
