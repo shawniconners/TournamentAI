@@ -2,6 +2,7 @@
 
 Completed December 3, 2026, on Windows x64 using Rust 1.100.0 and Node 22.19.0.
 Local development only; no publishing, release or installation.
+Implementation commit: `de3e852` on `codex/phase8c-decisions`.
 
 ## Changes
 
@@ -36,7 +37,8 @@ with comprehensive regression/scientific verification retained for 8E/release ga
 - Actual MCP → native client → runtime verification passes: discovery, recording,
   strict fields, workspace binding, durable receipts, replay/conflict, optional
   schema, bounded listing and retrieval after a runtime restart. Reproduce with
-  `TOURNAMENTAI_BIN=target/native/release` and `node tools/phase8c/decisions.mjs`.
+  `$env:TOURNAMENTAI_BIN = (Resolve-Path target/native/release).Path`, then
+  `node tools/phase8c/decisions.mjs` in PowerShell.
 - Release runtime, CLI and MCP builds and host test-target compilation pass.
   Full regression, reference parity and historical evidence audits were not rerun.
 
