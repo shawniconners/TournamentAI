@@ -129,7 +129,18 @@ pub struct Recover {
     pub operation_id: String,
     pub attempt_id: String,
     pub action: String,
-    pub workers: usize,
+}
+
+#[cfg(test)]
+mod recovery_tests {
+    use super::*;
+    #[test]
+    fn recovery_uses_owner_capacity_without_a_request_pool_parameter() {
+        let mut request = json!({"workspaceId":"a".repeat(64),"operationId":"10000000-0000-4000-8000-000000000001","attemptId":"b".repeat(64),"action":"retry"});
+        assert!(serde_json::from_value::<Recover>(request.clone()).is_ok());
+        request["workers"] = json!(1);
+        assert!(serde_json::from_value::<Recover>(request).is_err());
+    }
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
