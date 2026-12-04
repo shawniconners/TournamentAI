@@ -4,6 +4,7 @@
 
 This unreleased development branch records [Phase 8F actual AI behavior](docs/phase8/PHASE8F.md),
 following [Phase 8E verification](docs/phase8/PHASE8E.md).
+A [local 0.3.0-dev.1 Windows candidate](docs/phase8/PHASE8G.md) is prepared for human acceptance.
 **Development releases may require a new empty workspace.** Previous user-data,
 archive and configuration compatibility is not supported; existing data is never
 deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
