@@ -3,7 +3,8 @@
 Completed December 3, 2026, on Windows x64, Rust 1.100.0 and Node 22.19.0
 (shipped preparation worker: Node 26.13.1; 16 logical CPUs).
 Local branch: `codex/phase8d-monitor-controls`, based on accepted Phase 8C
-`4c59c68`. No publication, release, installation or Phase 8E work.
+`4c59c68`. Implementation commit: `85546dd`.
+No publication, release, installation or Phase 8E work.
 
 ## Result
 
