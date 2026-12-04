@@ -19,6 +19,7 @@ const payload=path.join(root,'target/release-payload');if(fs.existsSync(payload)
 for(const name of ['tournamentai-science-host.exe','tournamentai-science-cli.exe','tournamentai-mcp.exe','tournament-ai.exe'])fs.copyFileSync(path.join(root,'target/native/release',name),path.join(payload,name));
 fs.cpSync(path.join(root,'target/preparation'),path.join(payload,'preparation'),{recursive:true});fs.copyFileSync(path.join(root,'src-tauri/icons/icon.ico'),path.join(payload,'tray.ico'));
 for(const name of ['LICENSE','THIRD-PARTY-NOTICES.md'])fs.copyFileSync(path.join(root,name),path.join(payload,name));fs.cpSync(path.join(root,'licenses'),path.join(payload,'licenses'),{recursive:true});
+fs.copyFileSync(path.join(root,'docs/getting-started.txt'),path.join(payload,'GETTING-STARTED.txt'));
 const base=path.join(studio.installationPath,'VC/Redist/MSVC');const versions=fs.readdirSync(base).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));const crt=versions.map(v=>path.join(base,v,'x64')).filter(p=>fs.existsSync(p)).flatMap(p=>fs.readdirSync(p).filter(n=>/^Microsoft\.VC\d+\.CRT$/.test(n)).map(n=>path.join(p,n)))[0];if(!crt)throw Error('Microsoft release CRT unavailable');
 const deps=new Set();for(const name of fs.readdirSync(payload).filter(n=>n.endsWith('.exe')))for(const dll of imports(path.join(payload,name)))if(/^(vcruntime|msvcp|concrt)/.test(dll))deps.add(dll);
 for(const dll of deps){fs.copyFileSync(path.join(crt,dll),path.join(payload,dll));for(const sub of imports(path.join(crt,dll)))if(/^(vcruntime|msvcp|concrt)/.test(sub))deps.add(sub);}

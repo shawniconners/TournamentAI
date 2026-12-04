@@ -291,6 +291,56 @@ fn adapter() -> Result<PathBuf, String> {
     }
     Ok(exe)
 }
+fn codex_executable() -> PathBuf {
+    // Desktop Codex carries its CLI even when Explorer's PATH has no Codex entry.
+    // Restrict discovery to that installation's version directories, then retain
+    // PATH lookup for separately installed CLIs and custom installations.
+    if let Some(local) = std::env::var_os("LOCALAPPDATA") {
+        if let Some(exe) = installed_codex(&PathBuf::from(local).join("OpenAI/Codex/bin")) {
+            return exe;
+        }
+    }
+    PathBuf::from("codex.exe")
+}
+fn installed_codex(root: &std::path::Path) -> Option<PathBuf> {
+    std::fs::read_dir(root)
+        .ok()?
+        .filter_map(Result::ok)
+        .filter_map(|entry| {
+            let name = entry.file_name();
+            let name = name.to_str()?;
+            if name.len() != 16 || !name.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return None;
+            }
+            let exe = entry.path().join("codex.exe");
+            let metadata = std::fs::metadata(&exe).ok()?;
+            if !metadata.is_file() {
+                return None;
+            }
+            Some((metadata.modified().ok()?, exe))
+        })
+        .max_by_key(|(modified, _)| *modified)
+        .map(|(_, exe)| exe)
+}
+#[cfg(test)]
+mod connection_tests {
+    #[test]
+    #[ignore = "requires installed Desktop Codex; read-only version probe"]
+    fn desktop_codex_is_found_without_a_path_entry() {
+        let executable = super::codex_executable();
+        assert!(executable.is_absolute() && executable.is_file());
+        let output = std::process::Command::new(executable)
+            .arg("--version")
+            .env(
+                "PATH",
+                std::path::PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32"),
+            )
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        assert!(String::from_utf8_lossy(&output.stdout).starts_with("codex-cli "));
+    }
+}
 fn codex(arguments: &[String]) -> Result<std::process::Output, String> {
     use std::{
         os::windows::process::CommandExt,
@@ -306,7 +356,7 @@ fn codex(arguments: &[String]) -> Result<std::process::Output, String> {
         .create_new(true)
         .open(&output)
         .map_err(|_| "Connection setup is unavailable")?;
-    let mut command = Command::new("codex.exe");
+    let mut command = Command::new(codex_executable());
     command
         .args(arguments)
         .creation_flags(0x08000000)
@@ -387,12 +437,16 @@ pub fn preferences() -> Result<Value, String> {
     Ok(json!({"autostart":startup_read()?,"version":env!("CARGO_PKG_VERSION")}))
 }
 pub fn documentation() -> Result<(), String> {
-    // Fixed public documentation URL; no renderer-supplied paths or schemes.
+    // Installed instructions match this preview; no renderer-supplied path.
+    let instructions = directory()?.join("GETTING-STARTED.txt");
+    if !instructions.is_file() {
+        return Err("Documentation is missing. Repair TournamentAI.".into());
+    }
     let result = unsafe {
         windows_sys::Win32::UI::Shell::ShellExecuteW(
             ptr::null_mut(),
             wide("open").as_ptr(),
-            wide("https://github.com/shawniconners/TournamentAI#readme").as_ptr(),
+            wide(&instructions).as_ptr(),
             ptr::null(),
             ptr::null(),
             1,

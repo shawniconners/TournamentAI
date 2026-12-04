@@ -21,7 +21,7 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Shawn Conners"
 !define MUI_ICON "${ICON}"
 !define MUI_UNICON "${ICON}"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\tournament-ai.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Open TournamentAI Monitor"
+!define MUI_FINISHPAGE_RUN_TEXT "Open TournamentAI Control Panel"
 !insertmacro MUI_PAGE_WELCOME
 !define MUI_LICENSEPAGE_CHECKBOX
 !define MUI_LICENSEPAGE_CHECKBOX_TEXT "I accept the Microsoft component terms"
@@ -29,6 +29,7 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Shawn Conners"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE MicrosoftTermsLeave
 !insertmacro MUI_PAGE_LICENSE "${MICROSOFT_TERMS}"
 Page custom OptionsCreate OptionsLeave
+!insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -121,12 +122,12 @@ FunctionEnd
 Function OptionsCreate
   nsDialogs::Create 1018
   Pop $Dialog
-  ${NSD_CreateLabel} 0 0 100% 38u "TournamentAI runs locally. No TournamentAI account, subscription or API key is required. Research and owner settings remain separate from installed software."
+  ${NSD_CreateLabel} 0 0 100% 38u "TournamentAI runs locally. No TournamentAI account, subscription or API key is required. This developer preview starts with a new research workspace. Earlier research remains untouched."
   Pop $0
   ${NSD_CreateCheckbox} 0 50u 100% 24u "Start TournamentAI automatically when I sign in to Windows."
   Pop $Checkbox
   ${NSD_SetState} $Checkbox $Startup
-  ${NSD_CreateLabel} 0 85u 100% 35u "Sign-in startup makes the runtime and tray available without opening the monitor. You can change this later in the Desktop Monitor."
+  ${NSD_CreateLabel} 0 85u 100% 35u "Sign-in startup makes the runtime and tray available without opening the Control Panel. You can change this later in the Control Panel."
   Pop $0
   nsDialogs::Show
 FunctionEnd
@@ -142,7 +143,7 @@ FunctionEnd
     Abort
   ExecWait '$\"$INSTDIR\tournament-ai.exe$\" --prepare-update' $0
   ${If} $0 != 0
-    MessageBox MB_OK|MB_ICONSTOP "TournamentAI could not be stopped safely. Finish or explicitly cancel accepted work, close the monitor and disconnect AI clients, then run this installer again. Research and settings have not been removed." /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "TournamentAI could not be stopped safely. Finish or explicitly cancel accepted work, close the Control Panel and disconnect AI clients, then run this installer again. Research and settings have not been removed." /SD IDOK
     SetErrorLevel 42
     Abort
   ${EndIf}

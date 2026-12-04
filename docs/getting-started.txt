@@ -1,0 +1,45 @@
+TournamentAI 0.3.0-dev.1 — Getting started
+
+This unpublished developer preview starts paused with a fresh research workspace.
+Earlier research is preserved; previous data and settings are not migrated.
+
+1. INSTALL
+If an older TournamentAI is running, shut it down through its tray menu. Fully quit
+Codex and other connected AI apps before running setup. Setup refuses busy files.
+Run the supplied installer, review the Microsoft runtime terms and use the default
+folder. Choose Open TournamentAI Control Panel, or open TournamentAI in Start.
+
+2. CHOOSE COMPUTER USE
+Open Settings (the gear), choose the number of logical processors and save.
+Choose Start with Windows there if desired. Select Resume when ready for work.
+
+3. CONNECT CODEX
+Install and sign in to Codex separately if needed. In TournamentAI Help (the
+question mark), select Connect Codex. Your other settings are preserved.
+Open or restart Codex, then begin a NEW conversation to load the connection.
+No permissions, JSON or command-line setup is needed. Codex usage is separate
+from TournamentAI; a signed-in client with available usage is required.
+
+4. BEGIN AN INVESTIGATION
+For example: "Use TournamentAI to explore whether daily minimum temperature can
+be predicted from recent readings better than simple baselines. Keep this first
+investigation tiny. Find complete public data, discuss consequential choices
+with me, and explain what the results do and do not establish."
+The AI operates the scientific tools and can retrieve prior reasoning and results.
+Complete public HTTPS CSV, TSV and flat JSON-record datasets are supported.
+Private/authenticated downloads and arbitrary local dataset imports are unavailable.
+
+MACHINE CONTROLS
+Closing the window leaves work running. Pause prevents new starts while active work
+can finish. Shut Down stops work and exits; the next launch starts paused.
+Interrupted experiments need fresh attempts. Completed scientific records are kept.
+The tray offers Open, Pause/Resume, Shut Down and emergency Stop now.
+
+PREVIEW LIMITATIONS
+Windows 10/11 x64 is required. Setup includes WebView2 for machines needing it.
+This unsigned installer may trigger Windows reputation warnings or policy blocks.
+Do not disable Windows security protections. Physical installation, tray/sign-in
+interaction and the genuine first-user journey are now for your evaluation.
+AI behavior varies. The small Codex study established a methods demonstration,
+not forecasting usefulness. Public-source provenance and external exposure remain
+scientific limitations. Extended unattended operation has not been accepted.
