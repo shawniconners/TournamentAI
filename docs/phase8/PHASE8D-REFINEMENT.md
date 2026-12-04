@@ -2,6 +2,7 @@
 
 Completed December 4, 2026. Windows x64, 16 logical processors, Rust 1.100.0,
 Node 22.19.0. Branch `codex/phase8d-control-panel`, based on `0cdf061`.
+Implementation commit: `5b5df34`.
 This refines Phase 8D; Phase 8E has not begun. No publishing, packaging, installation
 or existing-user-data changes.
 
