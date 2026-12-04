@@ -1,50 +1,110 @@
 import './styles.css';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
-import {duration,names,title,progress,settingsRequest,humanError,type Observation,type Operation,type Detail} from './monitor-model';
-document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
-<main><header><div class="brand" aria-hidden="true">T<span>AI</span></div><div><h1>TournamentAI</h1><p>Your research, at a glance</p></div><span id="connection" class="badge">Checking status</span></header>
-<div id="message" role="status" aria-live="polite" hidden></div>
-<section class="status-card" aria-labelledby="health"><div class="status-copy"><div class="eyebrow">TOURNAMENTAI</div><h2 id="health">Checking status…</h2><p id="status-detail">Looking for background activity.</p><span id="freshness" class="fine"></span></div><div class="controls"><button id="launch" class="primary" hidden>Start TournamentAI</button><button id="pause" disabled>Pause new activity</button><button id="shutdown" disabled>Shut down</button></div><p class="closing-note">Closing this window leaves research running in the background.</p></section>
-<section aria-labelledby="computer-title"><div class="section-heading"><h2 id="computer-title">Computer use</h2><span id="usage">—</span></div><form id="settings"><div class="allocation"><div><label for="workers">Calculations at once</label><div class="number-control"><input id="workers" type="number" min="1" step="1" required disabled><span id="maximum">of — available</span></div></div><div class="allocation-copy"><p>Set how much work TournamentAI can do at the same time.</p><p class="fine">This limits simultaneous computation, not an exact CPU percentage.</p></div><button id="save" type="submit" disabled>Apply</button></div><p id="capacity-detail" class="fine">Your setting applies to all research activity.</p></form></section>
-<section aria-labelledby="activity-title"><div class="section-heading"><h2 id="activity-title">Activity</h2><span id="activity-count">—</span></div><div id="activity" class="activities"></div><p id="empty" class="empty">Checking for activity…</p><div id="pages" class="page-actions" hidden><button id="previous">Previous</button><button id="next">Next</button></div><p id="progress-note" class="fine" hidden>Elapsed time includes waiting. Some research rounds take longer than others.</p><details id="recent"><summary>Recent activity</summary><div class="section-heading recent-heading"><p class="fine">The latest saved activity, including work interrupted before completion.</p><button id="refresh-recent" class="text-button">Refresh</button></div><div id="recent-list" class="activities"></div><p id="recent-empty" class="fine">Open to view saved activity.</p></details></section>
-<footer><div><label class="checkbox"><input id="autostart" type="checkbox" disabled> Start TournamentAI when I sign in</label><p id="startup-note" class="fine">Your pause setting is kept when TournamentAI restarts.</p></div><button id="connect" class="text-button">Connect an AI app</button></footer>
-<div class="shutdown-note"><span>Shut down stops all activity and exits. Unfinished experiments will need a fresh start.</span><button id="emergency" class="danger-text" disabled>Stop now</button></div>
-<dialog id="why"><div class="dialog-heading"><div><div class="eyebrow">UNDERSTANDING</div><h2>Why this activity?</h2></div><button id="close-why" aria-label="Close explanation">Close</button></div><p id="why-activity" class="dialog-activity"></p><div id="why-content"></div></dialog>
-<dialog id="connect-dialog"><div class="dialog-heading"><h2>Connect your AI app</h2><button id="close-connect">Close</button></div><p>Use your AI app to plan research and discuss what it finds. TournamentAI carries out the scientific work.</p><div class="connect-choice"><strong>Codex</strong><p>Automatic setup is available for Codex in this preview.</p><button id="connect-codex" class="primary">Connect Codex</button></div><p id="connection-detail" class="fine" role="status">Connection setup does not mean an AI is currently working.</p><p class="fine">The scientific engine works with different AI clients. More automatic setup options can be added separately.</p></dialog>
+import {allocation, settingsRequest, humanError, type Status} from './control-panel';
+
+const gear = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 3-.7 2.3-2 .9-2.2-.6L2.4 9.5 4 11.2v2l-1.6 1.6 2.3 4 2.2-.6 2 .9.7 2.3h4.7l.7-2.3 2-.9 2.2.6 2.3-4-1.6-1.6v-2l1.6-1.7-2.3-3.9-2.2.6-2-.9-.7-2.3Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+const help = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .4c0 1.8-2.5 2-2.5 3.8M12 16.5v.1"/></svg>';
+document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
+<main>
+  <header><h1>TournamentAI</h1><nav aria-label="Control Panel"><button id="settings-open" class="icon-button" aria-label="Settings" title="Settings">${gear}</button><button id="help-open" class="icon-button" aria-label="Help" title="Help">${help}</button></nav></header>
+  <section class="runtime" aria-label="Runtime status" aria-live="polite"><div id="status-light" class="status-light"></div><h2 id="status">Checking status</h2><p id="allocation">Checking processor allocation…</p></section>
+  <div class="controls"><button id="pause" class="primary" disabled title="Pause prevents new work from starting; work already running can finish.">Pause</button><button id="shutdown" disabled title="Stops all work and exits. Interrupted experiments will need a fresh attempt.">Shut Down</button></div>
+  <dialog id="settings-dialog"><div class="dialog-heading"><h2>Settings</h2><button id="settings-close" class="close" aria-label="Close Settings">×</button></div><form id="settings-form"><label for="processors">CPU allocation</label><p class="hint">Logical processors TournamentAI may use at once.</p><div class="allocation-input"><input id="processors" type="number" min="1" step="1" required disabled aria-describedby="processor-maximum"><span id="processor-maximum"></span><button id="save" type="submit" disabled>Apply</button></div><p class="hint">A lower allocation takes full effect as current work finishes.</p></form><div class="startup"><label><input id="startup" type="checkbox" disabled> Start with Windows</label></div><p id="settings-message" class="feedback" role="status" hidden></p></dialog>
+  <dialog id="help-dialog"><div class="dialog-heading"><h2>Help</h2><button id="help-close" class="close" aria-label="Close Help">×</button></div><section><h3>Connect your AI</h3><p>Discuss your research with an AI. TournamentAI carries out the science.</p><button id="connect">Connect Codex</button><p id="connection-message" class="hint" role="status">Automatic connection assistance is available for Codex.</p></section><section><h3>Documentation</h3><p>Closing this window keeps TournamentAI running. Emergency <strong>Stop now</strong> is available from the system tray icon.</p><button id="documentation" class="link-button">Read documentation <span aria-hidden="true">↗</span></button></section><div class="version"><span id="version">Version unavailable</span><span class="hint">Developer preview · New releases may need a fresh workspace.</span></div><p id="help-message" class="feedback" role="status" hidden></p></dialog>
 </main>`;
-const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
-const set=(id:string,value:string)=>{if(el(id).textContent!==value)el(id).textContent=value;};
-let data:Observation|null=null,offset=0,previous:number[]=[],dirty=false,editRevision=0,busy=false,visible=true,stale=true,offline=false,stoppingAll=false,returnedAt=0;
-let timer:ReturnType<typeof setTimeout>|undefined,inflight=false,detailSequence=0,noticedInstance='';
-const stopping=new Set<string>(),rows=new Map<string,HTMLElement>();
-const workers=el<HTMLInputElement>('workers');
-function message(value:string,error=false){const box=el('message');box.hidden=!value;box.textContent=value;box.classList.toggle('error',error);}
-function locked(){return busy||stale||offline||!data?.ownerSettings||stoppingAll;}
-function controls(){workers.disabled=locked();el<HTMLButtonElement>('save').disabled=locked()||!dirty;el<HTMLButtonElement>('pause').disabled=locked();el<HTMLButtonElement>('shutdown').disabled=locked();el<HTMLButtonElement>('launch').disabled=busy;el<HTMLButtonElement>('emergency').disabled=!data||offline;}
-function activityRow(o:Operation,recent=false){const row=document.createElement('article');row.className='activity-row';const icon=document.createElement('div');icon.className='activity-icon';icon.textContent=o.kind==='acquisition'?'↓':o.kind==='preparation'?'◈':o.kind==='exhibition'?'⇄':'↗';icon.setAttribute('aria-hidden','true');const content=document.createElement('div');content.className='activity-copy';const heading=document.createElement('h3');heading.textContent=title(o);const state=document.createElement('p');state.className='activity-progress';state.textContent=recent?(names[o.state]??'Saved activity'):progress(o);const meta=document.createElement('p');meta.className='fine';meta.textContent=recent?date(o.createdAt):`${names[o.state]??'In progress'}${o.elapsedMs!==undefined?` · ${duration(o.elapsedMs+Math.max(0,(data?.observationAgeMs??0)+performance.now()-returnedAt))}`:''}`;content.append(heading,state,meta);const actions=document.createElement('div');actions.className='row-actions';const why=document.createElement('button');why.className='text-button';why.textContent='Why?';why.addEventListener('click',()=>void showWhy(o));actions.append(why);if(!recent||o.state==='paused'){const stop=document.createElement('button');stop.className='small-button';stop.textContent=o.state==='stop_requested'?'Stopping…':'Stop';stop.disabled=locked()||o.state==='stop_requested'||o.state==='publishing';stop.addEventListener('click',()=>void action('cancel',{id:o.id}));actions.append(stop);}row.append(icon,content,actions);return row;}
-function date(s:string|null){if(!s)return 'Recording time unavailable';const d=new Date(s);return Number.isNaN(d.valueOf())?'Recording time unavailable':d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});}
-function render(){el('launch').hidden=!offline;el('pause').hidden=offline;el('shutdown').hidden=offline;set('connection',offline?'Stopped':stale?'Status unavailable':'Available');el('connection').classList.toggle('good',!offline&&!stale);set('freshness',data&&!offline?`${stale?'Last update':'Updated'} ${duration(data.observationAgeMs+performance.now()-returnedAt)} ago`:'');const c=data?.ownerSettings?.computation;
- set('health',offline?'TournamentAI is off':stale?'Current activity is unknown':stoppingAll||data?.shuttingDown?'Stopping activity…':data?.dispatchPaused?(c?.occupiedSlots?'New activity is paused':'Paused'):c?.occupiedSlots?'Research is in progress':data?.operationCount?'Activity is waiting':'Ready for research');
- set('status-detail',offline?'Start TournamentAI when you want to use it.':stale?'The last observation is shown below. Activity may still be running.':stoppingAll?'Allowing up to ten seconds for work to stop safely. Stop now remains available.':data?.dispatchPaused?'Work already in progress can finish. New work waits until you resume.':data?.maintenance?'Saved research is being checked or copied.':data?.operationCount?'Your AI can continue its investigation without this window open.':'Talk with your AI to begin or continue an investigation.');
- if(data){set('pause',data.dispatchPaused?'Resume activity':'Pause new activity');if(data.checkpointProblem)message('TournamentAI could not save its latest status. Completed research may still be intact.',true);}
- if(c){set('usage',`${c.occupiedSlots} ${c.occupiedSlots===1?'calculation':'calculations'} in progress`);set('maximum',`of ${c.supportedMaximum} available`);workers.max=String(c.supportedMaximum);if(!dirty){workers.value=String(Math.min(c.requestedCapacity,c.supportedMaximum));editRevision=data!.ownerSettings!.revision;}set('capacity-detail',c.pendingReduction?`Reducing to ${c.pendingReduction.targetCapacity}. Current work will finish; new work waits for room.`:data?.dispatchPaused?'New computation is paused. Your computer-use setting is saved.':'Your setting applies to all research activity.');}
- controls();const body=el('activity');rows.clear();body.replaceChildren();if(!offline)for(const o of data?.operations??[]){const row=activityRow(o);rows.set(o.id,row);body.append(row);}el('empty').hidden=!offline&&Boolean(data?.operations.length);set('empty',offline?'Research is saved. Start TournamentAI to view it.':stale?'Live activity is unavailable.':data?.dispatchPaused?'No activity is running. New work is paused.':'No activity is running right now.');set('activity-count',offline?'':data?`${data.operationCount} current or waiting${data.omittedOperations?' · more available':''}`:'');el('progress-note').hidden=offline||!data?.operations.length;el('pages').hidden=offline||(!offset&&!data?.nextOffset);el<HTMLButtonElement>('previous').disabled=!offset;el<HTMLButtonElement>('next').disabled=data?.nextOffset==null;
+
+const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const text = (id: string, value: string) => { if (el(id).textContent !== value) el(id).textContent = value; };
+let status: Status | null = null, offline = false, stale = true, busy = false, stopping = false, visible = true, polling = false;
+let dirty = false, editRevision = 0, timer: ReturnType<typeof setTimeout> | undefined;
+const processors = el<HTMLInputElement>('processors');
+const settingsDialog = el<HTMLDialogElement>('settings-dialog');
+const helpDialog = el<HTMLDialogElement>('help-dialog');
+function feedback(id: string, value: string) { text(id, value); el(id).hidden = !value; }
+function render() {
+  text('status', stopping ? 'Shutting down' : busy && offline ? 'Starting' : offline ? 'Stopped' : stale ? 'Status unavailable' : status?.shuttingDown ? 'Shutting down' : status?.dispatchPaused ? 'Paused' : 'Running');
+  text('allocation', status && !stale ? allocation(status) : 'Processor allocation unavailable.');
+  el('status-light').dataset.state = stopping || status?.shuttingDown ? 'stopping' : offline ? 'off' : stale ? 'unknown' : status?.dispatchPaused ? 'paused' : 'running';
+  text('pause', offline || status?.dispatchPaused ? 'Resume' : 'Pause');
+  el<HTMLButtonElement>('pause').disabled = busy || stopping || (!offline && (stale || !status || status.shuttingDown));
+  el<HTMLButtonElement>('shutdown').disabled = busy || stopping || offline || !status;
+  processors.disabled = stale || offline || busy || stopping || !status;
+  el<HTMLButtonElement>('save').disabled = processors.disabled || !dirty;
+  if (status && !dirty) { processors.value = String(status.ownerSettings.allocatedLogicalProcessors); editRevision = status.ownerSettings.revision; }
+  if (status) { processors.max = String(status.ownerSettings.logicalProcessors); text('processor-maximum', `of ${status.ownerSettings.logicalProcessors}`); }
 }
-function schedule(immediate=false){if(timer)clearTimeout(timer);if(visible&&!document.hidden)timer=setTimeout(()=>void poll(),immediate?0:stale?5000:2000);}
-async function poll(){if(!visible||document.hidden||inflight)return;inflight=true;try{const value=await invoke<Observation|null>('monitor_observe',{offset});offline=value===null;stale=!value||Boolean(value.observationPending)||value.observationAgeMs>5000;if(value){data=value;if(noticedInstance!==value.instance&&value.ownerSettings){noticedInstance=value.instance;if(value.ownerSettings.recovery==='unclean_exit')message('TournamentAI restarted after an unexpected exit. New activity is paused; interrupted experiments need a fresh start.');if(value.ownerSettings.recovery==='settings_recovered')message('Computer-use settings could not be read. TournamentAI is paused with safe defaults; the unreadable settings file was preserved.',true);}returnedAt=performance.now();if(offset&&!value.operations.length){offset=0;previous=[];}for(const id of stopping){if(!value.operations.some(o=>o.id===id)){try{const detail=await detailFor(id);if(['completed','stopped','failed','interrupted'].includes(detail.state)){stopping.delete(id);message(detail.state==='completed'?'The activity completed before it stopped. Its result is saved.':`Activity ${names[detail.state]?.toLowerCase()??'ended'}. Saved research has been kept.`);if(el<HTMLDetailsElement>('recent').open)void recent();}}catch{/* Keep request pending until its state can be established. */}}}}render();}catch(error){stale=true;offline=false;if(data)data.observationAgeMs+=performance.now()-returnedAt;returnedAt=performance.now();render();message(humanError(error),true);}finally{inflight=false;schedule();}}
-async function action(name:string,args:unknown={}){const emergency=name==='stop_now';if(!data||(!emergency&&locked()))return;const identity={instance:data.instance,workspaceId:data.workspaceId};if(!emergency)busy=true;if(name==='shutdown'){stoppingAll=true;message('Stopping all activity, then shutting down. Unfinished experiments will need a fresh start.');}if(emergency){stoppingAll=true;message('Stopping TournamentAI now…');}controls();try{const result=await invoke<{terminated?:boolean;pauseSaved?:boolean}>('monitor_control',{request:{...identity,action:name,arguments:args}});if(name==='cancel'){stopping.add((args as {id:string}).id);message('Stop requested. Waiting for the activity to stop safely.');}else if(result.terminated){offline=true;stale=false;stoppingAll=false;message(result.pauseSaved===false?'TournamentAI stopped. The pause request could not be saved; restart recovery will keep it paused.':'TournamentAI stopped. It will start paused next time.');}else if(name==='settings'){dirty=false;message('Computer use saved.');}else message(name==='pause'?'New activity is paused. Work already in progress can finish.':'Activity resumed. Interrupted experiments still need a fresh start.');await poll();}catch(error){if(name==='settings'&&String(error).includes('revision_conflict')){dirty=false;await poll();}message(humanError(error),true);if(name==='shutdown')stoppingAll=false;}finally{if(!emergency)busy=false;controls();schedule(true);}}
-async function detailFor(id:string){if(!data)throw Error('offline');return invoke<Detail>('monitor_detail',{instance:data.instance,workspaceId:data.workspaceId,view:'activity',id});}
-function paragraph(parent:HTMLElement,label:string,value:string){const h=document.createElement('h3');h.textContent=label;const p=document.createElement('p');p.className='prose';p.textContent=value;parent.append(h,p);}
-async function showWhy(o:Operation){const sequence=++detailSequence;set('why-activity',title(o));set('why-content','Loading the saved explanation…');el<HTMLDialogElement>('why').showModal();try{const d=await detailFor(o.id);if(sequence!==detailSequence||!el<HTMLDialogElement>('why').open)return;const content=el('why-content');content.replaceChildren();if(d.decision){const badge=document.createElement('p');badge.className='explanation-label';badge.textContent='AI explanation';const note=document.createElement('p');note.className='fine';note.textContent=`Recorded ${date(d.decision.createdAt)}. This is an AI-recorded explanation, not verified human agreement.`;content.append(badge,note);paragraph(content,'Intent',d.decision.intent);paragraph(content,'Basis',d.decision.basis);paragraph(content,'Rationale',d.decision.rationale);if(d.decision.originReference)paragraph(content,'Conversation reference',d.decision.originReference);}else paragraph(content,'AI explanation','No Decision recorded.');const facts=document.createElement('div');facts.className='runtime-facts';paragraph(facts,'Recorded activity',`${title(d)} · ${names[d.state]??'Saved activity'}\nAccepted ${date(d.createdAt)}`);content.append(facts);if(d.relatedActivities?.length)paragraph(content,'Other activity with this explanation',d.relatedActivities.map(title).join('\n'));}catch(error){if(sequence===detailSequence)set('why-content',humanError(error));}}
-async function recent(){const list=el('recent-list');if(!data||offline){set('recent-empty','Start TournamentAI to view saved activity.');return;}try{const v=await invoke<{activities:Operation[]}>('monitor_detail',{instance:data.instance,workspaceId:data.workspaceId,view:'recent',id:null});list.replaceChildren(...v.activities.map(o=>activityRow(o,true)));set('recent-empty',v.activities.length?'Showing up to 20 recent saved activities.':'No saved activity yet.');}catch(error){set('recent-empty',humanError(error));}}
-el('pause').addEventListener('click',()=>void action(data?.dispatchPaused?'resume':'pause'));el('shutdown').addEventListener('click',()=>void action('shutdown'));el('emergency').addEventListener('click',()=>void action('stop_now'));
-el('launch').addEventListener('click',async()=>{busy=true;controls();try{await invoke('monitor_launch');message('TournamentAI started. Its saved pause setting is in effect.');}catch(error){message(humanError(error),true);}finally{busy=false;schedule(true);}});
-workers.addEventListener('input',()=>{if(!dirty)editRevision=data?.ownerSettings?.revision??0;dirty=true;controls();});el('settings').addEventListener('submit',event=>{event.preventDefault();if(!data?.ownerSettings)return;try{void action('settings',settingsRequest(editRevision,workers.value,data.ownerSettings.computation.supportedMaximum));}catch(error){message(String(error),true);}});
-el('previous').addEventListener('click',()=>{offset=previous.pop()??0;schedule(true);});el('next').addEventListener('click',()=>{if(data?.nextOffset!=null){previous.push(offset);offset=data.nextOffset;schedule(true);}});el('recent').addEventListener('toggle',()=>{if(el<HTMLDetailsElement>('recent').open)void recent();});el('refresh-recent').addEventListener('click',()=>void recent());el('close-why').addEventListener('click',()=>el<HTMLDialogElement>('why').close());
-document.addEventListener('visibilitychange',()=>schedule(true));void listen<boolean>('monitor-visibility',event=>{visible=event.payload;if(!visible&&timer)clearTimeout(timer);schedule(true);});void poll();
-type Installation={autostart:boolean;connectionReady?:boolean};const startup=el<HTMLInputElement>('autostart');
-function installation(v:Installation){startup.checked=v.autostart;startup.disabled=false;if(typeof v.connectionReady!=='boolean')return;set('connection-detail',v.connectionReady?'Connection saved for Codex. Start a new conversation in Codex to use TournamentAI. This does not indicate an active AI investigation.':'Connect Codex once, then start a new conversation there. Your other app settings are preserved.');el<HTMLButtonElement>('connect-codex').textContent=v.connectionReady?'Reconnect Codex':'Connect Codex';}
-startup.addEventListener('change',async()=>{const before=!startup.checked;startup.disabled=true;try{installation(await invoke<Installation>('monitor_installation',{request:{action:'startup',enabled:startup.checked}}));}catch(error){startup.checked=before;startup.disabled=false;message(humanError(error),true);}});
-el('connect').addEventListener('click',()=>{el<HTMLDialogElement>('connect-dialog').showModal();void invoke<Installation>('monitor_installation',{request:{action:'connection_status'}}).then(installation).catch(()=>set('connection-detail','Automatic connection setup is unavailable. Make sure Codex is installed.'));});el('close-connect').addEventListener('click',()=>el<HTMLDialogElement>('connect-dialog').close());el('connect-codex').addEventListener('click',async()=>{const button=el<HTMLButtonElement>('connect-codex');button.disabled=true;set('connection-detail','Saving the connection…');try{installation(await invoke<Installation>('monitor_installation',{request:{action:'connect'}}));}catch(error){set('connection-detail',humanError(error));}finally{button.disabled=false;}});
-void invoke<Installation>('monitor_installation',{request:{action:'read'}}).then(installation).catch(()=>set('startup-note','Sign-in preference is unavailable. Your research controls still work.'));
+function schedule(immediate = false) {
+  if (timer) clearTimeout(timer);
+  if (visible && !document.hidden) timer = setTimeout(() => void poll(), immediate ? 0 : 5000);
+}
+async function poll() {
+  if (polling || !visible || document.hidden) return;
+  polling = true;
+  try { const value = await invoke<Status | null>('panel_status'); offline = value === null; stale = false; if (value) status = value; }
+  catch { stale = true; offline = false; }
+  finally { polling = false; render(); schedule(); }
+}
+async function control(action: string, args: unknown = {}) {
+  if (!status) throw Error('Runtime identity unavailable');
+  return invoke<{terminated?: boolean}>('panel_control', {request: {instance: status.instance, workspaceId: status.workspaceId, action, arguments: args}});
+}
+async function togglePause() {
+  if (busy || stopping) return;
+  busy = true; render();
+  try {
+    if (offline) { await invoke('panel_launch'); const next = await invoke<Status | null>('panel_status'); if (!next) throw Error('Runtime unavailable'); status = next; offline = false; }
+    await control(status?.dispatchPaused ? 'resume' : 'pause'); await poll();
+  } catch (error) { stale = true; el('status').title = humanError(error); }
+  finally { busy = false; render(); schedule(true); }
+}
+el('pause').addEventListener('click', () => void togglePause());
+el('shutdown').addEventListener('click', async () => {
+  if (busy || stopping) return;
+  stopping = true; render();
+  try { await control('shutdown'); offline = true; }
+  catch (error) { stale = true; el('status').title = humanError(error); }
+  finally { stopping = false; render(); schedule(true); }
+});
+el('settings-open').addEventListener('click', () => { settingsDialog.showModal(); void poll(); });
+el('settings-close').addEventListener('click', () => settingsDialog.close());
+processors.addEventListener('input', () => { if (!dirty) editRevision = status?.ownerSettings.revision ?? 0; dirty = true; render(); });
+el('settings-form').addEventListener('submit', async event => {
+  event.preventDefault(); if (!status || busy || stale) return;
+  try {
+    const args = settingsRequest(editRevision, processors.value, status.ownerSettings.logicalProcessors);
+    busy = true; render(); await control('settings', args); dirty = false;
+    feedback('settings-message', 'CPU allocation saved.'); await poll();
+  } catch (error) { if (String(error).includes('revision_conflict')) { dirty = false; await poll(); } feedback('settings-message', humanError(error)); }
+  finally { busy = false; render(); }
+});
+type Preferences = {autostart: boolean; version: string; connectionReady?: boolean};
+function preferences(value: Preferences) {
+  el<HTMLInputElement>('startup').checked = value.autostart; el<HTMLInputElement>('startup').disabled = false;
+  if (value.version) text('version', `Version ${value.version}`);
+  if (typeof value.connectionReady === 'boolean') {
+    text('connection-message', value.connectionReady ? 'Codex is set up. Start a new conversation there to use TournamentAI. This does not mean an AI is currently working.' : 'Connect once, then start a new conversation in Codex. Your other settings are preserved.');
+    text('connect', value.connectionReady ? 'Reconnect Codex' : 'Connect Codex');
+  }
+}
+el('startup').addEventListener('change', async () => {
+  const input = el<HTMLInputElement>('startup'), before = !input.checked; input.disabled = true;
+  try { preferences(await invoke<Preferences>('panel_application', {request: {action: 'startup', enabled: input.checked}})); feedback('settings-message', 'Windows startup preference saved.'); }
+  catch (error) { input.checked = before; input.disabled = false; feedback('settings-message', humanError(error)); }
+});
+el('help-open').addEventListener('click', () => {
+  helpDialog.showModal();
+  void invoke<Preferences>('panel_application', {request: {action: 'connection_status'}}).then(preferences).catch(() => text('connection-message', 'Install Codex to use automatic connection assistance.'));
+});
+el('help-close').addEventListener('click', () => helpDialog.close());
+el('connect').addEventListener('click', async () => {
+  const button = el<HTMLButtonElement>('connect'); button.disabled = true; text('connection-message', 'Connecting Codex…');
+  try { preferences(await invoke<Preferences>('panel_application', {request: {action: 'connect'}})); }
+  catch (error) { text('connection-message', humanError(error)); }
+  finally { button.disabled = false; }
+});
+el('documentation').addEventListener('click', () => { void invoke('panel_application', {request: {action: 'documentation'}}).catch(() => feedback('help-message', 'Documentation could not be opened. Visit github.com/shawniconners/TournamentAI.')); });
+document.addEventListener('visibilitychange', () => schedule(true));
+void listen<boolean>('panel-visibility', event => { visible = event.payload; schedule(true); });
+void invoke<Preferences>('panel_application', {request: {action: 'read'}}).then(preferences).catch(() => feedback('settings-message', 'The Windows startup preference could not be read.'));
+void poll();

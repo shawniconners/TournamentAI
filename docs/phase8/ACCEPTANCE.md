@@ -67,22 +67,21 @@ limit inventory. Do not begin 8B as part of closing 8A.
 
 ## Phase 8D Operation and Desktop Monitor
 
-Implemented and verified locally: [results and screenshots](PHASE8D.md).
-The criteria below apply the accepted focused-stage development policy; broader
-fault matrices, comparative benchmarks and clean-machine setup remain 8E/8G/8H.
-Stop before Phase 8E pending owner review.
+Refined December 4: [Control Panel contract](CONTROL-PANEL.md) and
+[focused results/screenshots](PHASE8D-REFINEMENT.md) supersede the original graphical
+observation requirements. Stop before Phase 8E pending owner review.
 
 | ID | Exit criterion |
 | --- | --- |
-| 8D-01 | Entire ordinary flow presents control, observation and understanding. It requires no grant, permission, access profile, operational budget, CLI command, protocol knowledge or hand-edited MCP configuration. |
-| 8D-02 | Remove administrative code and native command exposure, acquisition-size form and null World column. No hidden legacy polling/page service remains to support deleted UI. |
-| 8D-03 | Correctly label starting/running/waiting/paused/stopping/stopped/completed/unavailable states and stale observations. A request is never displayed as confirmed completion/termination. |
-| 8D-04 | Why shows the actual associated AI statement/time or “No Decision recorded.” A claimed agreement is never styled as verified consent. Hostile labels, origin URIs and markup execute nothing. |
-| 8D-05 | Recent completed/interrupted activity and explanations remain readable after automatic release and restart. History/detail reads are bounded and on demand. |
-| 8D-06 | Close, Pause/Resume, Stop, Shutdown and Stop now match the intervention contract. Targeted tests cover unresponsive IPC, stale instance/process-creation identity, wrong workspaces and unrelated processes. Native emergency control remains reachable. Broader replacement/fault/publication races remain 8E. |
-| 8D-07 | Supported fresh-workspace setup establishes the current interface and preserves unrelated settings in an isolated custom client home. Remove old configuration translators and compatibility-only endpoints; disclose supported clients. Full failed/cancelled/duplicate setup and install matrices remain 8G. |
-| 8D-08 | No arbitrary local dataset import, file picker, raw-upload command or alternate acquisition pathway is exposed to users or AI. Historical data, internal storage, controlled fixtures and archive restoration remain distinguishable. |
-| 8D-09 | Hidden/minimized observation suspends as intended. Measure the complete launcher/Monitor/WebView tree while visible and minimized, disclose memory and CPU scope, and verify closing releases the UI while science continues. Do not claim comparative performance from these focused samples. Broader idle/active comparative sampling belongs to 8E/8H. |
+| 8D-01 | Compact main window contains only title, Settings/Help icons, truthful central runtime status, allocated logical processors, Pause/Resume and Shut Down. |
+| 8D-02 | Settings contains only CPU allocation and Start with Windows; Help provides Codex connection assistance, documentation and actual version. Preserve unrelated client configuration. |
+| 8D-03 | Tray opens the Control Panel and provides Pause, Resume, Shut Down and Stop now. Closing the window leaves accepted science running. |
+| 8D-04 | Persistent pause, running-work completion, bounded shutdown, verified emergency termination and paused restart match the intervention contract. No graphical per-activity control remains. |
+| 8D-05 | Remove scientific/resource displays, history/Decision views, unused components/styles, pagination, detail commands/queries and the dedicated activity cache; narrow status to machine state. |
+| 8D-06 | Existing MCP tools retain science, progress, history, results/artifacts, cancellation/retry and immutable Decision retrieval. Attempts expose their existing optional Decision association. Add no unnecessary tool or Decision interpretation. |
+| 8D-07 | Five-second visible machine-status reads perform no scientific artifact/history scan; hidden/minimized polling stops. Focused resource observations make no comparative benchmark claim. |
+| 8D-08 | Fresh schema/default workspace replaces migration work. Previous data, source, reference fixtures and historical verification evidence remain intact. |
+| 8D-09 | Affected builds, focused control/lease/Decision checks, actual MCP/desktop walkthrough and main/Settings/Help screenshots pass. Full regression, fault matrices and clean-machine installation remain later gates. |
 
 ## Phase 8E Scientific security and reliability verification
 
@@ -123,7 +122,7 @@ Stop before Phase 8E pending owner review.
 | 8G-04 | Candidate clearly explains that development releases may require a fresh workspace. Complete a new installation/workspace without migrations or old configuration readers. Incompatible existing files and unrelated settings remain untouched; busy/locked refusal causes no mutation. |
 | 8G-05 | Supported new client setup is understandable and does not introduce individual scientific permission choices. No old-descriptor compatibility matrix or automatic permission translation is required. |
 | 8G-06 | Repair/uninstall/reinstall does not delete existing research or unrelated files; never force-kill an unidentified process. New-version defaults require no migration of prior owner settings or user data. |
-| 8G-07 | Interface walkthrough verifies all three monitor purposes, including an activity with a Decision and one without. No technical concepts are merely relocated to another required everyday screen. |
+| 8G-07 | Interface walkthrough verifies the compact machine controls, Settings and Help. The human uses the AI to inspect scientific activity and its associated Decision. No scientific administration is relocated to a required graphical screen. |
 | 8G-08 | Record the exact Phase 7 acceptance gaps closed and still open. A local model harness, Win32 message test or successful build does not close the real human/clean-machine requirements. |
 
 ## Phase 8H Extended operation and final architectural acceptance

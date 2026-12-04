@@ -38,7 +38,7 @@ and frozen fixtures as development assets. See [Development policy](DEVELOPMENT-
 ## Runtime ownership and resource control
 
 The independent Rust runtime remains the owner of accepted scientific work.
-MCP, the native client, CLI and monitor use that runtime. Closing a monitor or AI
+MCP, the native client, CLI and Control Panel use that runtime. Closing the Control Panel or AI
 connection leaves accepted work running. Observation never starts, upgrades or
 restarts the runtime. There is no new service, watchdog or embedded AI scheduler.
 
@@ -123,7 +123,7 @@ these areas. The removal audit must cover both normal calls and recovery paths.
 | [Resources](../../crates/science-host/src/resources.rs), owner settings and Manager | Preserve owner leases and category exclusion; add durable pause, remove authority-derived pool limits and worker conflicts, and release verified terminal live state automatically. |
 | Protocol/transport, application API/CLI and native monitor commands | Delete grant and research-permission variants; split ingestion from the mixed PreparationOwner dispatcher. Keep identity-pinned owner intervention and supported diagnostic/archive operations. |
 | Archive schema/backup | Use one current fresh schema without grant scaffolding or production migrations. Preserve same-version backup/restore and scientific integrity. Preserve old source and evidence in their historical repositories. |
-| Monitor frontend/model and installation helper | Delete everyday administration and hidden dependencies, add on-demand explanations and supported connection/data handoff; retain lightweight observations. |
+| Control Panel and installation helper | Machine status, CPU allocation, persistent pause, shutdown, tray controls, simple startup and Help only. Science and Decisions stay in MCP; remove graphical observation, detail queries and their cache. See [Control Panel](CONTROL-PANEL.md). |
 
 ## Decisions
 

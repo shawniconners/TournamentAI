@@ -1,16 +1,15 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Local owner monitor only; no scientific workflow or website commands",
+  "description": "Local owner Control Panel only; no scientific workflow or website commands",
   "windows": [
     "main"
   ],
   "permissions": [
     "core:default",
-    "allow-monitor-observe",
-    "allow-monitor-control",
-    "allow-monitor-launch",
-    "allow-monitor-detail",
-    "allow-monitor-installation"
+    "allow-panel-status",
+    "allow-panel-control",
+    "allow-panel-launch",
+    "allow-panel-application"
   ]
 }

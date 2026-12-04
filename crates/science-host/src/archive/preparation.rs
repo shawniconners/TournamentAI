@@ -511,8 +511,9 @@ impl Archive {
         let row:Option<AttemptRow>=sql(db.query_row("SELECT study_id,task,state,error_class,error,result,measurement,retry_of FROM preparation_attempts WHERE id=?1",[id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?))).optional())?;
         let (study, task, state, class, error, result, measurement, retry_of) =
             row.ok_or("unknown_preparation_attempt")?;
+        let decision: Option<String> = sql(db.query_row("SELECT o.decision_id FROM preparation_attempts a LEFT JOIN operations o ON o.id=a.operation_key WHERE a.id=?1",[id],|r|r.get(0)))?;
         Ok(
-            json!({"attemptId":id,"studyId":study,"task":task,"state":state,"errorClass":class,"error":error,"result":result.map(|s|parse(s.as_bytes())).transpose()?,"measurement":measurement.map(|s|parse(s.as_bytes())).transpose()?,"retryOf":retry_of,"pollAfterMs":1000,"workerAliveIsScientificProgress":false}),
+            json!({"decisionId":decision,"attemptId":id,"studyId":study,"task":task,"state":state,"errorClass":class,"error":error,"result":result.map(|s|parse(s.as_bytes())).transpose()?,"measurement":measurement.map(|s|parse(s.as_bytes())).transpose()?,"retryOf":retry_of,"pollAfterMs":1000,"workerAliveIsScientificProgress":false}),
         )
     }
     pub fn preparation_state(&self, id: &str, state: &str) -> Result<()> {

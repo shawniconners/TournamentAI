@@ -38,7 +38,7 @@ async fn setup() -> (Client, String, PathBuf, Value, Guard) {
     let root = std::env::temp_dir().join(format!("TournamentAI-8d-{}", nonce().unwrap()));
     let c = Client::with_workspace(&namespace, root.clone()).unwrap();
     c.launch_resident(&exe(), "release").await.unwrap();
-    let view = c.monitor_observe(0).await.unwrap().unwrap();
+    let view = c.monitor_observe().await.unwrap().unwrap();
     let guard = Guard {
         process: ControlledProcess::pin(
             view["pid"].as_u64().unwrap() as u32,
@@ -70,31 +70,35 @@ fn phase8d_native_pause_restart_and_bound_identity() {
     rt().block_on(async {
         let (c, namespace, root, view, _guard) = setup().await;
         assert_eq!(view["dispatchPaused"], true);
+        assert!(!view.as_object().unwrap().contains_key("operations"));
+        assert!(!view.as_object().unwrap().contains_key("problems"));
+        assert!(view["ownerSettings"]["logicalProcessors"].as_u64().unwrap() > 0);
+        assert!(c.monitor_control(control(&view, "cancel")).await.is_err());
         let start = Instant::now();
         c.monitor_control(control(&view, "resume")).await.unwrap();
         assert!(start.elapsed() < Duration::from_secs(1));
-        let v = c.monitor_observe(0).await.unwrap().unwrap();
+        let v = c.monitor_observe().await.unwrap().unwrap();
         assert_eq!(v["dispatchPaused"], false);
         let mut wrong = control(&v, "stop_now");
         wrong.workspace_id = "f".repeat(64);
         assert!(c.monitor_control(wrong).await.is_err());
-        assert!(c.monitor_observe(0).await.unwrap().is_some());
+        assert!(c.monitor_observe().await.unwrap().is_some());
         let before = Instant::now();
         let stopped = c.monitor_control(control(&v, "shutdown")).await.unwrap();
         assert_eq!(stopped["terminated"], true);
         assert!(before.elapsed() < Duration::from_secs(15));
         c.launch_resident(&exe(), "release").await.unwrap();
-        let next = c.monitor_observe(0).await.unwrap().unwrap();
+        let next = c.monitor_observe().await.unwrap().unwrap();
         assert_eq!(next["dispatchPaused"], true);
         assert_ne!(next["instance"], v["instance"]);
         assert!(c.monitor_control(control(&v, "stop_now")).await.is_err());
-        assert!(c.monitor_observe(0).await.unwrap().is_some());
+        assert!(c.monitor_observe().await.unwrap().is_some());
         c.monitor_control(control(&next, "resume")).await.unwrap();
         // A controlled crash uses the exact child handle, never a PID selected by name.
         c.monitor_control(control(&next, "stop_now")).await.unwrap();
         let restarted = Client::with_workspace(&namespace, root).unwrap();
         restarted.launch_resident(&exe(), "release").await.unwrap();
-        let final_view = restarted.monitor_observe(0).await.unwrap().unwrap();
+        let final_view = restarted.monitor_observe().await.unwrap().unwrap();
         assert_eq!(final_view["dispatchPaused"], true);
         restarted
             .monitor_control(control(&final_view, "shutdown"))
@@ -150,7 +154,7 @@ fn phase8d_unclean_exit_starts_paused_without_requiring_a_pause_write() {
             spawn_engine_with_residency(&exe(), Some(&namespace), Some(&root), true).unwrap();
         let deadline = Instant::now() + Duration::from_secs(10);
         let view = loop {
-            if let Ok(Some(v)) = c.monitor_observe(0).await {
+            if let Ok(Some(v)) = c.monitor_observe().await {
                 break v;
             }
             assert!(Instant::now() < deadline);
@@ -159,7 +163,7 @@ fn phase8d_unclean_exit_starts_paused_without_requiring_a_pause_write() {
         c.monitor_control(control(&view, "resume")).await.unwrap();
         child.terminate().unwrap();
         c.launch_resident(&exe(), "release").await.unwrap();
-        let v = c.monitor_observe(0).await.unwrap().unwrap();
+        let v = c.monitor_observe().await.unwrap().unwrap();
         assert_eq!(v["dispatchPaused"], true);
         assert_eq!(v["ownerSettings"]["recovery"], "unclean_exit");
         c.monitor_control(control(&v, "shutdown")).await.unwrap();

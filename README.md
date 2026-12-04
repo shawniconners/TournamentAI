@@ -2,13 +2,13 @@
 
 **An open-source scientific laboratory that AI agents can operate.**
 
-This unreleased development branch implements [Phase 8D Monitor and controls](docs/phase8/PHASE8D.md).
+This unreleased development branch implements [Phase 8D Control Panel refinement](docs/phase8/PHASE8D-REFINEMENT.md).
 **Development releases may require a new empty workspace.** Previous user-data,
 archive and configuration compatibility is not supported; existing data is never
 deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
 New acquisition uses complete public HTTPS files only. Scientific grants,
 credentials and arbitrary local imports are removed. The published installer below
-remains the earlier baseline. The simplified Monitor, persistent pause and bounded
+remains the earlier baseline. The compact Control Panel, persistent pause and bounded
 shutdown are implemented locally; comprehensive Phase 8E verification is pending.
 
 Created by [Shawn Conners](https://shawnconners.com).
@@ -51,7 +51,7 @@ AI agents communicate with TournamentAI through the Model Context Protocol (MCP)
 
 The scientific runtime operates independently of the AI and does not require ongoing language-model inference to conduct evolutionary experiments.
 
-Close your AI conversation. Close the Desktop Monitor. Accepted computational work can continue.
+Close your AI conversation. Close the Control Panel. Accepted computational work can continue.
 
 Your research archives remain on your computer.
 
@@ -66,7 +66,7 @@ The current implementation supports:
 - Held-out scientific evaluation.
 - Persistent local research archives.
 - Owner-controlled computational capacity.
-- Background operation with a lightweight monitoring interface.
+- Independent machine control through a compact Control Panel.
 
 TournamentAI is intended to become an environment for sustained scientific investigation rather than simply a tool for running isolated experiments.
 

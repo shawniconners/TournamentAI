@@ -245,15 +245,6 @@ impl Archive {
                 uid()?,
                 uid()?,
                 self.put(&db, setup, "effective-league-setup")?,
-                format!(
-                    "Testing predictions · {}",
-                    v["source"]["name"]
-                        .as_str()
-                        .unwrap_or("research data")
-                        .chars()
-                        .take(100)
-                        .collect::<String>()
-                ),
             ));
         }
         self.capacity(&db, 0, (spec.jobs.len() * 2 * package::MAX_RESULT) as i64)?;
@@ -282,12 +273,12 @@ impl Archive {
             ],
         ))?;
         let mut jobs = Vec::new();
-        for (job, league, attempt, setup, label) in prepared {
+        for (job, league, attempt, setup) in prepared {
             sql(tx.execute(
                 "INSERT INTO leagues VALUES(?1,?2,?3,?4)",
                 params![league, experiment, job, setup],
             ))?;
-            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state,label) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7)",params![attempt,league,operation.map(|op|op.key()).unwrap_or_else(||key.to_string()),job,input_hash,setup,label]))?;
+            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state) VALUES(?1,?2,?3,?4,?5,?6,'queued')",params![attempt,league,operation.map(|op|op.key()).unwrap_or_else(||key.to_string()),job,input_hash,setup]))?;
             jobs.push(AcceptedJob {
                 legacy_job: job,
                 league,
@@ -447,6 +438,7 @@ impl Archive {
         let db = self.db.lock().unwrap();
         let data:Option<AttemptRow>=sql(db.query_row("SELECT league_id,legacy_job,state,setup_hash,result_hash,champion_id,input_hash FROM attempts WHERE id=?1",[id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?))).optional())?;
         let (league, job, state, setup, result, champion, input) = data.ok_or("unknown_attempt")?;
+        let decision: Option<String> = sql(db.query_row("SELECT o.decision_id FROM attempts a LEFT JOIN operations o ON o.id=a.operation_id WHERE a.id=?1",[id],|r|r.get(0)))?;
         let implementation: Option<String> = sql(db
             .query_row(
                 "SELECT implementation_id FROM attempt_implementations WHERE attempt_id=?1",
@@ -455,7 +447,7 @@ impl Archive {
             )
             .optional())?;
         Ok(
-            json!({"workspaceId":self.id,"attemptId":id,"leagueId":league,"legacyJob":job,"state":state,"setupHash":setup,"setup":parse(&self.read_hash(&setup)?)?,"inputHash":input,"resultHash":result,"championId":champion,"implementationId":implementation}),
+            json!({"decisionId":decision,"workspaceId":self.id,"attemptId":id,"leagueId":league,"legacyJob":job,"state":state,"setupHash":setup,"setup":parse(&self.read_hash(&setup)?)?,"inputHash":input,"resultHash":result,"championId":champion,"implementationId":implementation}),
         )
     }
     pub fn result(&self, id: &str) -> Result<Vec<u8>> {
@@ -585,7 +577,7 @@ impl Archive {
         let outcome = json!({"attemptId":attempt,"leagueId":league,"job":job,"batch":batch});
         let tx = sql(db.transaction())?;
         if retry {
-            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state,retry_of,label) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![attempt,league,operation.map(|op|op.key()).unwrap_or_else(||key.to_string()),job,input_hash,setup_hash,source,format!("Testing predictions · {}",meta["source"]["name"].as_str().unwrap_or("research data").chars().take(100).collect::<String>())]))?;
+            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state,retry_of) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7)",params![attempt,league,operation.map(|op|op.key()).unwrap_or_else(||key.to_string()),job,input_hash,setup_hash,source]))?;
         } else {
             sql(tx.execute(
                 "UPDATE attempts SET state='queued',error=NULL WHERE id=?1",

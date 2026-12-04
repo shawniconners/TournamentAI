@@ -1,5 +1,7 @@
 # Phase 8D — Desktop Monitor and operational controls
 
+Historical completion record. The [December 4 Control Panel refinement](PHASE8D-REFINEMENT.md) supersedes its graphical design; these screenshots preserve the earlier evidence.
+
 Completed December 3, 2026, on Windows x64, Rust 1.100.0 and Node 22.19.0
 (shipped preparation worker: Node 26.13.1; 16 logical CPUs).
 Local branch: `codex/phase8d-monitor-controls`, based on accepted Phase 8C

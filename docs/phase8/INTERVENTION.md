@@ -12,17 +12,17 @@ forced termination, with associated contained child processes terminated as well
 
 | Human action | Running activity | Waiting activity | Persistence and visible outcome |
 | --- | --- | --- | --- |
-| Close the monitor | Continues. | Continues scheduling normally unless already paused. | Releases the monitor/WebView. Runtime and tray remain. Closing a window never means stop or shutdown. |
-| Pause new activity | Continues to completion or an explicit stop. | Remains waiting; no new computational lease is granted. | Save human pause before acknowledging success. It survives monitor/client/runtime restart and Windows sign-in. |
+| Close the Control Panel | Continues. | Continues scheduling normally unless already paused. | Releases the Control Panel/WebView. Runtime and tray remain. Closing a window never means stop or shutdown. |
+| Pause new activity | Continues to completion or an explicit stop. | Remains waiting; no new computational lease is granted. | Save human pause before acknowledging success. It survives Control Panel/client/runtime restart and Windows sign-in. |
 | Resume | Continues. | Eligible accepted work may start within owner capacity. | Only an owner control clears human pause; MCP cannot clear it. Resume does not retry interrupted scientific attempts. |
-| Stop an activity | Request cancellation and stop at an operational interruption boundary. | Cancel that accepted attempt without starting it. | Acknowledge request separately from confirmed stopped. Preserve attempt and completed earlier research. |
-| Shut down TournamentAI | Stop all unfinished activity, then exit runtime and owned workers. | Cancel accepted waiting work. | Persist pause, reject new submissions, finish bounded shutdown, close tray and monitor only after exit is observed. |
-| Stop now | Immediately terminate the identified runtime and its contained workers. | No work starts. Reconcile incomplete queue records on restart. | Emergency intervention affects all current science because Leagues share a process. Keep the monitor open to report the outcome. |
+| Stop an activity through MCP | Request cancellation and stop at an operational interruption boundary. | Cancel that accepted attempt without starting it. | Acknowledge request separately from confirmed stopped. Preserve attempt and completed earlier research. |
+| Shut down TournamentAI | Stop all unfinished activity, then exit runtime and owned workers. | Cancel accepted waiting work. | Persist pause, reject new submissions, finish bounded shutdown, close tray and Control Panel only after exit is observed. |
+| Stop now | Immediately terminate the identified runtime and its contained workers. | No work starts. Reconcile incomplete queue records on restart. | Emergency intervention affects all current science because Leagues share a process. Keep the Control Panel open to report the outcome. |
 
 Pause prevents computation, including new acquisitions, rather than merely hiding
 or disconnecting clients. Metadata reads and small Decision records remain possible;
 new supported scientific submissions may be durably queued under bounded queue
-capacity. Show that they are waiting because the human paused activity. The AI is
+capacity. MCP reports that they are waiting because the human paused activity. The AI is
 guided to respect the intervention and not accumulate unnecessary queued work.
 
 A download already running when Pause is clicked remains that one activity and
@@ -65,7 +65,7 @@ The implemented normal shutdown sequence is:
 3. If still active or unresponsive, terminate only the identified runtime using a
    pinned process handle; contained child job objects end its workers. Observe exit
    before reporting that TournamentAI has shut down. This is the accepted forced fallback.
-4. Close the owned tray and monitor. Keep startup preference unchanged, but start
+4. Close the owned tray and Control Panel. Keep startup preference unchanged, but start
    paused at a later owner launch/sign-in. No watchdog or client read restarts work.
 
 The shutdown control states its consequence in ordinary language before use:
@@ -83,7 +83,7 @@ terminated. If identity or termination cannot be verified, keep an explicit fail
 visible. Do not kill processes by executable name or terminate the AI host.
 
 The shutdown scope is the scientific runtime, contained workers, launcher/tray and
-monitor belonging to this instrument. A client-owned stdio adapter can remain idle
+Control Panel belonging to this instrument. A client-owned stdio adapter can remain idle
 or be relaunched by its AI host; it can neither compute nor restart the instrument.
 Describe the instrument as stopped, rather than claiming every third-party-owned
 transport process has vanished. Adding adapter registration/watchdog infrastructure

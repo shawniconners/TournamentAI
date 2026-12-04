@@ -2,7 +2,7 @@
 
 Phase 8D is unreleased. Development builds may require a **new empty workspace**;
 never delete existing data or run a production migration. See [development policy](phase8/DEVELOPMENT-POLICY.md)
-and [Phase 8D verification](phase8/PHASE8D.md). The current fresh schema is 9;
+and [Phase 8D refinement verification](phase8/PHASE8D-REFINEMENT.md). The current fresh schema is 10;
 the default workspace and Monitor preferences use a new preview-specific location.
 Use targeted stage checks; comprehensive
 regression/scientific verification belongs to Phase 8E and release gates.
@@ -71,11 +71,11 @@ omitting it exits 10. Do not put an unconditional silent-accept assertion in a
 download script. Distributors must review the applicable publisher grants.
 
 Use `npm run dev` for frontend development and `npm run tauri -- dev` for the native
-monitor after building the runtime. Start a resident runtime explicitly from the
+Control Panel after building the runtime. Start a resident runtime explicitly from the
 known built CLI when needed. Observation never launches/upgrades it. Use unique
 `desktop-test-*` namespaces and temporary workspaces for integration tests.
 The focused [8D harness](../tools/phase8d/README.md) exercises the actual native
-Monitor without installation or changes to an existing client profile. Automatic
+Control Panel without installation or changes to an existing client profile. Automatic
 connection setup currently supports Codex; the scientific interface remains
 provider-neutral.
 

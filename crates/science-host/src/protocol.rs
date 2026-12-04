@@ -8,14 +8,6 @@ pub const MAX_CONTROL: usize = 64 * 1024;
 pub enum Request {
     MonitorObserve {
         workspace_path: Option<String>,
-        offset: usize,
-        limit: usize,
-    },
-    MonitorDetail {
-        instance: String,
-        workspace_id: String,
-        view: String,
-        id: Option<String>,
     },
     MonitorControl {
         instance: String,

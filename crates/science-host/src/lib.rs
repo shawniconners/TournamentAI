@@ -10,7 +10,6 @@ pub mod local_input;
 pub mod manager;
 #[cfg(windows)]
 pub mod monitor;
-pub mod observation;
 pub mod owner_settings;
 pub mod package;
 pub mod preparation;

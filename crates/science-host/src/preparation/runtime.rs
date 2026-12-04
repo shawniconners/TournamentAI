@@ -111,12 +111,6 @@ impl Host {
             .insert(job.id.clone(), cancel.clone());
         let host = self.clone();
         let fallback = job.clone();
-        let activity =
-            self.compute
-                .activity
-                .track(job.id.clone(), "preparation", &job.task, cancel.clone());
-        self.describe_activity(&activity, &job.id);
-        let operation = activity.clone();
         let started = std::thread::Builder::new()
             .name("local-preparation".into())
             .spawn(move || {
@@ -124,11 +118,8 @@ impl Host {
                 let mut held_lease = None;
                 let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> std::result::Result<(Value, Value), worker::Failure> {
-                        held_lease = Some(host.compute.preparation_for(
-                            &cancel,
-                            job.limits.concurrency,
-                            Some(&operation),
-                        )?);
+                        held_lease =
+                            Some(host.compute.preparation(&cancel, job.limits.concurrency)?);
                         if a.preparation_attempt(&job.id)?["state"] == "stopped" {
                             return Err("cancelled".into());
                         }
@@ -145,7 +136,6 @@ impl Host {
                     Ok((v, m)) => (Ok(v), m, None),
                     Err(e) => (Err(e.code), e.measurement, Some(e.class)),
                 };
-                let error = value.as_ref().err().copied();
                 let failed = a
                     .preparation_finish(&job, value, measurement, class)
                     .is_err();
@@ -153,15 +143,9 @@ impl Host {
                     let _ = a.preparation_state(&job.id, "interrupted");
                 }
                 drop(held_lease);
-                operation.finish(if failed {
-                    Some("publication_failed")
-                } else {
-                    error
-                });
                 host.preparation_controls.lock().unwrap().remove(&job.id);
             });
         if started.is_err() {
-            activity.finish(Some("worker_spawn"));
             let a = self.archive.as_ref().unwrap();
             let _ = a.preparation_finish(
                 &fallback,

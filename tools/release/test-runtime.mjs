@@ -5,4 +5,4 @@ const env={...cargoEnv(),RUST_TEST_THREADS:'1',TOURNAMENTAI_HOST_EXE:path.join(b
 run('cargo',['test','--offline','--locked','--release','--manifest-path','crates/science-host/Cargo.toml'],{env});
 // Explicit public HTTPS verification; writes only a fresh isolated workspace.
 run(process.execPath,['tools/phase8b/workflow.mjs'],{env});
-run(process.execPath,['tools/release/monitor-model.test.mjs']);
+run(process.execPath,['tools/release/control-panel.test.mjs']);

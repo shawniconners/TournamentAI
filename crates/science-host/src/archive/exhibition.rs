@@ -757,8 +757,9 @@ impl Archive {
             [&row.0],
             |r| r.get(0),
         ))?;
+        let decision: Option<String> = sql(db.query_row("SELECT o.decision_id FROM evaluation_attempts a LEFT JOIN operations o ON o.id=a.operation_key WHERE a.id=?1",[id],|r|r.get(0)))?;
         Ok(
-            json!({"attemptId":id,"evaluationId":row.0,"state":row.1,"executionLimits":parse(row.2.as_bytes())?,"implementationId":row.3,"operationKey":row.4,"retryOf":row.5,"error":row.6,"errorClass":row.7,"measurement":row.8.map(|s|parse(s.as_bytes())).transpose()?,"exposure":exposure,"externalExposure":"unknown","resultAvailable":row.1=="completed","partialMetricsAvailable":false}),
+            json!({"decisionId":decision,"attemptId":id,"evaluationId":row.0,"state":row.1,"executionLimits":parse(row.2.as_bytes())?,"implementationId":row.3,"operationKey":row.4,"retryOf":row.5,"error":row.6,"errorClass":row.7,"measurement":row.8.map(|s|parse(s.as_bytes())).transpose()?,"exposure":exposure,"externalExposure":"unknown","resultAvailable":row.1=="completed","partialMetricsAvailable":false}),
         )
     }
     pub fn evaluation_inspect(&self, q: &exhibition::Inspect) -> Result<Value> {

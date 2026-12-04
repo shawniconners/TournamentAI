@@ -41,7 +41,6 @@ impl Phase {
 }
 pub struct Record {
     pub raw_package: Option<Arc<Vec<u8>>>,
-    pub activity: Option<crate::observation::Operation>,
     pub archive_attempt: Option<String>,
     pub phase: Phase,
     pub job: String,
@@ -122,7 +121,6 @@ impl Host {
             batch_error: Mutex::new(None),
             state: Mutex::new(Record {
                 raw_package: None,
-                activity: None,
                 archive_attempt: None,
                 phase: Phase::Idle,
                 job: String::new(),
@@ -252,12 +250,6 @@ impl Host {
         s.length = length;
         s.offer = None;
         s.cancel = Arc::new(AtomicBool::new(false));
-        let activity = self
-            .compute
-            .activity
-            .track(job.into(), "league", "input", s.cancel.clone());
-        activity.stage("preparing");
-        s.activity = Some(activity);
         s.progress = None;
         s.details = None;
         s.error = None;
@@ -296,9 +288,6 @@ impl Host {
                     s.input = Some(prepared.input);
                     s.details = prepared.details;
                     s.phase = Phase::Ready;
-                    if let Some(o) = &s.activity {
-                        o.stage("ready");
-                    }
                 }
                 Err(e) => {
                     s.phase = Phase::Failed;
@@ -308,9 +297,6 @@ impl Host {
         }
         s.active = false;
         if matches!(s.phase, Phase::Failed | Phase::Stopped) {
-            if let Some(o) = &s.activity {
-                o.finish(s.error);
-            }
             s.terminal = Some(Instant::now());
         }
     }
@@ -359,19 +345,6 @@ impl Host {
             totals: Default::default(),
         });
         let cancel = s.cancel.clone();
-        if let Some(old) = s.activity.take() {
-            old.finish(None);
-        }
-        let activity = self.compute.activity.track(
-            s.archive_attempt.clone().unwrap_or_else(|| s.job.clone()),
-            "league",
-            "",
-            cancel.clone(),
-        );
-        if let Some(id) = &s.archive_attempt {
-            self.describe_activity(&activity, id);
-        }
-        s.activity = Some(activity.clone());
         s.phase = Phase::Running;
         s.active = true;
         s.since = Instant::now();
@@ -381,7 +354,7 @@ impl Host {
                 .name("tournamentai-science".into())
                 .spawn(move || {
                     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                        let _lease = host.compute.scientific_for(&cancel, Some(&activity))?;
+                        let _lease = host.compute.scientific(&cancel)?;
                         tournamentai_execution_control::scoped(cancel.clone(), || {
                             run(&host, input, &cancel)
                         })
@@ -441,16 +414,12 @@ impl Host {
                             }
                         }
                     }
-                    activity.finish(s.error);
                     s.active = false;
                     s.terminal = Some(Instant::now());
                 })
                 .map_err(|_| {
                     s.active = false;
                     s.phase = Phase::Failed;
-                    if let Some(o) = &s.activity {
-                        o.finish(Some("worker_spawn"));
-                    }
                     s.error = Some("worker_spawn");
                     if let (Some(archive), Some(attempt)) = (&self.archive, &s.archive_attempt) {
                         if let Err(error) = archive.state(attempt, "failed", s.error) {
@@ -477,9 +446,6 @@ impl Host {
                 s.cancel.store(true, Ordering::Release);
                 s.input = None;
                 s.phase = Phase::Stopped;
-                if let Some(o) = &s.activity {
-                    o.finish(None);
-                }
                 s.terminal = Some(Instant::now());
             }
             Phase::Stopped => {}
@@ -632,9 +598,6 @@ fn run(host: &Host, input: Arc<MicroInput>, cancel: &AtomicBool) -> Result<Vec<u
         }
         if last.elapsed() >= Duration::from_millis(200) {
             let mut state = host.state.lock().unwrap();
-            if let Some(activity) = &state.activity {
-                activity.progress(json!({"completed":p.completed,"total":p.total,"stage":p.stage}));
-            }
             state.progress = Some(p);
             last = Instant::now();
         }

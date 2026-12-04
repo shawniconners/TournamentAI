@@ -92,7 +92,7 @@ impl Client {
         Ok(dto(&status))
     }
     pub async fn owner_shutdown_runtime(&self) -> Result<Value> {
-        let current = self.monitor_observe(0).await?.ok_or("runtime_offline")?;
+        let current = self.monitor_observe().await?.ok_or("runtime_offline")?;
         self.monitor_control(crate::monitor::Control {
             instance: current["instance"]
                 .as_str()

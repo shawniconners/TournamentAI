@@ -17,10 +17,12 @@ Existing installed data and credentials are not modified by this development wor
 the new runtime has no credential acquisition pathway. Do not build an installed
 credential/configuration migration or cleanup service.
 
-Phase 8D creates schema 9 directly, adding activity labels and query indexes.
-It uses `research/preview-9`, Monitor preferences/cache `preview-9`, and owner
-settings version 2. Previous locations remain untouched. There is no schema-8
-migration, old settings reader or client descriptor translator.
+The original Phase 8D created schema 9 with graphical activity labels/indexes.
+The Control Panel refinement removes those unused fields and creates schema 10
+directly, using `research/preview-10` and Control Panel preferences/cache `preview-10`.
+Decisions and their scientific associations are unchanged.
+Owner settings remain version 2. Previous locations remain untouched. No prior-schema
+migration, old settings reader or client descriptor translator is added.
 
 Same-version persistence, archive verification, backup/restore, operation replay
 and interrupted-work semantics remain reliability requirements. They do not imply

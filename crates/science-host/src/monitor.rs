@@ -1,22 +1,9 @@
-//! Owner monitor boundary. Observation never queries the archive or reads artifacts.
+//! Machine controls only. Status never queries scientific records or artifacts.
 use crate::core::Shared;
 use serde_json::{json, Value};
 use std::sync::atomic::Ordering;
 impl crate::core::Host {
-    pub(crate) fn describe_activity(&self, activity: &crate::observation::Operation, id: &str) {
-        if let Some(a) = &self.archive {
-            if let Ok(info) = a.activity_brief(id) {
-                activity.describe(info);
-            }
-        }
-    }
-
-    pub fn monitor_observe(
-        &self,
-        path: Option<&str>,
-        offset: usize,
-        limit: usize,
-    ) -> Result<Value, &'static str> {
+    pub fn monitor_observe(&self, path: Option<&str>) -> Result<Value, &'static str> {
         if let Some(expected) = path {
             let actual = self
                 .archive
@@ -34,8 +21,8 @@ impl crate::core::Host {
                 return Err("workspace_mismatch");
             }
         }
-        let mut v = self.compute.monitor(offset, limit)?;
-        v["monitorApi"] = json!(2);
+        let mut v = json!({"ownerSettings":self.compute.panel_status()?,"dispatchPaused":self.compute.admission_capacity()==0});
+        v["monitorApi"] = json!(3);
         v["instance"] = json!(self.instance);
         v["pid"] = json!(std::process::id());
         v["processIdentity"] =
@@ -45,15 +32,33 @@ impl crate::core::Host {
             .as_ref()
             .map_or(Value::Null, |a| a.build["executableSha256"].clone());
         v["workspaceId"] = json!(self.archive.as_ref().map(|a| &a.id));
-        v["workspacePath"] = json!(self.archive.as_ref().map(|a| &a.root));
-        v["uptimeMs"] = json!(self.started.elapsed().as_millis() as u64);
         v["resident"] = json!(self.resident);
         v["shuttingDown"] = json!(self.shutting_down.load(Ordering::Acquire));
-        v["checkpointProblem"] = json!(self.measurement_persistence_error.load(Ordering::Acquire));
         v["maintenance"] = json!(self
             .archive
             .as_ref()
             .is_some_and(|a| a.maintenance.load(Ordering::Acquire)));
+        let state = self.state.try_lock().map_err(|_| "runtime_status_busy")?;
+        v["busy"] = json!(
+            state.active
+                || matches!(
+                    state.phase,
+                    crate::core::Phase::Preparing
+                        | crate::core::Phase::Ready
+                        | crate::core::Phase::Running
+                        | crate::core::Phase::StopRequested
+                )
+                || self
+                    .batch_upload
+                    .try_lock()
+                    .map_err(|_| "runtime_status_busy")?
+                    .is_some()
+                || self.manager.busy()
+                || self.archive_uploading.load(Ordering::Acquire)
+                || !self.preparation_controls.lock().unwrap().is_empty()
+                || !self.evaluation_controls.lock().unwrap().is_empty()
+                || !self.acquisition_controls.lock().unwrap().is_empty()
+        );
         Ok(v)
     }
     pub fn monitor_control(
@@ -86,52 +91,6 @@ impl crate::core::Host {
             "shutdown" => {
                 self.owner_shutdown(instance)?;
                 Ok(json!({"shutdownRequested":true}))
-            }
-            "cancel" => {
-                let id = args["id"].as_str().ok_or("operation_identity")?;
-                let kind = self
-                    .compute
-                    .activity
-                    .kind(id)
-                    .map(str::to_string)
-                    .or_else(|| {
-                        a.activity_brief(id)
-                            .ok()?
-                            .get("kind")?
-                            .as_str()
-                            .map(str::to_string)
-                    })
-                    .ok_or("operation_no_longer_current")?;
-                {
-                    let state = self.state.lock().unwrap();
-                    if state.job == id && state.archive_attempt.is_none() {
-                        drop(state);
-                        self.cancel(id)?;
-                        return Ok(json!({"cancellationRequested":true}));
-                    }
-                }
-                let tool = match kind.as_str() {
-                    "acquisition" => "tournamentai_acquisition_control",
-                    "exhibition" => "tournamentai_evaluation_control",
-                    _ => "tournamentai_attempt_cancel",
-                };
-                let h = crate::nonce().map_err(|_| "operation_identity")?;
-                let operation = format!(
-                    "{}-{}-4{}-a{}-{}",
-                    &h[..8],
-                    &h[8..12],
-                    &h[13..16],
-                    &h[17..20],
-                    &h[20..32]
-                );
-                let access = crate::research::Access {
-                    workspace_path: a.root.to_string_lossy().into_owned(),
-                };
-                self.research(&access,tool,&json!({"workspaceId":a.id,"operationId":operation,"attemptId":id,"action":if kind=="acquisition"||kind=="exhibition"{Some("cancel")}else{None}}).as_object().map(|m|Value::Object(m.iter().filter(|(_,v)|!v.is_null()).map(|(k,v)|(k.clone(),v.clone())).collect())).unwrap())
-            }
-            "clear_problems" => {
-                self.compute.activity.clear_problems();
-                Ok(json!({"cleared":true}))
             }
             _ => Err("monitor_action"),
         }

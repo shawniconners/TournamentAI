@@ -323,11 +323,16 @@ fn decisions_preparation_admission_and_retry_use_the_fresh_schema() {
     let job = a
         .preparation_admit(&execute, &check, checked["checkDigest"].as_str().unwrap())
         .unwrap();
+    assert_eq!(
+        a.preparation_attempt(&job.id).unwrap()["decisionId"],
+        decision
+    );
     a.preparation_state(&job.id, "interrupted").unwrap();
     let retry = op_with_kind(4, None, "tournamentai_attempt_recover");
     let retried = a.preparation_recover(&retry, &job.id, "retry").unwrap();
     assert_ne!(retried.id, job.id);
     assert_eq!(retried.arguments, job.arguments);
+    assert!(a.preparation_attempt(&retried.id).unwrap()["decisionId"].is_null());
     assert_eq!(a.public_get(&execute.id).unwrap()["decisionId"], decision);
     assert!(a.public_get(&retry.id).unwrap()["decisionId"].is_null());
 }

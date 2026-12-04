@@ -31,3 +31,8 @@ rationale and optional opaque conversation reference. They are never interpreted
 as authority or included in scientific identity. Use focused stage checks;
 comprehensive regression/scientific verification belongs to Phase 8E and release
 gates. See [Development policy](DEVELOPMENT-POLICY.md).
+
+On December 4 the owner refined Phase 8D: the AI is the scientific interface and
+the TournamentAI Control Panel controls the machine. Remove graphical science and
+Decision views; retain scientific MCP access and unchanged Decisions. See the
+[Control Panel contract](CONTROL-PANEL.md). This authorizes no Phase 8E work.

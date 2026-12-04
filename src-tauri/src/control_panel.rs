@@ -1,11 +1,11 @@
 use serde_json::Value;
 use std::path::PathBuf;
 use tournamentai_application_api::Application;
-pub struct Monitor {
+pub struct ControlPanel {
     pub client: Result<Application, String>,
     pub emergency: std::sync::atomic::AtomicBool,
 }
-impl Default for Monitor {
+impl Default for ControlPanel {
     fn default() -> Self {
         Self {
             client: (|| {
@@ -22,27 +22,26 @@ fn allowed(window: &tauri::WebviewWindow) -> Result<(), String> {
     if window.label() == "main" {
         Ok(())
     } else {
-        Err("Owner commands require the main monitor window".into())
+        Err("Owner commands require the Control Panel window".into())
     }
 }
 #[tauri::command]
-pub async fn monitor_observe(
+pub async fn panel_status(
     window: tauri::WebviewWindow,
-    state: tauri::State<'_, Monitor>,
-    offset: Option<usize>,
+    state: tauri::State<'_, ControlPanel>,
 ) -> Result<Option<Value>, String> {
     allowed(&window)?;
     state
         .client
         .as_ref()
         .map_err(Clone::clone)?
-        .monitor_observe(offset.unwrap_or(0))
+        .monitor_observe()
         .await
 }
 #[tauri::command]
-pub async fn monitor_control(
+pub async fn panel_control(
     window: tauri::WebviewWindow,
-    state: tauri::State<'_, Monitor>,
+    state: tauri::State<'_, ControlPanel>,
     request: tournamentai_science_desktop_client::monitor::Control,
 ) -> Result<Value, String> {
     allowed(&window)?;
@@ -77,9 +76,9 @@ fn host() -> Result<PathBuf, String> {
     }
 }
 #[tauri::command]
-pub async fn monitor_launch(
+pub async fn panel_launch(
     window: tauri::WebviewWindow,
-    state: tauri::State<'_, Monitor>,
+    state: tauri::State<'_, ControlPanel>,
 ) -> Result<(), String> {
     allowed(&window)?;
     state
@@ -95,9 +94,9 @@ pub async fn monitor_launch(
     Ok(())
 }
 #[tauri::command]
-pub async fn monitor_installation(
+pub async fn panel_application(
     window: tauri::WebviewWindow,
-    _state: tauri::State<'_, Monitor>,
+    _state: tauri::State<'_, ControlPanel>,
     request: crate::installation::Action,
 ) -> Result<Value, String> {
     allowed(&window)?;
@@ -107,8 +106,10 @@ pub async fn monitor_installation(
             crate::installation::startup_set_for(enabled, workspace)?;
             Ok(serde_json::json!({"autostart":crate::installation::startup_read()?}))
         }
-        crate::installation::Action::Read => {
-            Ok(serde_json::json!({"autostart":crate::installation::startup_read()?}))
+        crate::installation::Action::Read => Ok(crate::installation::preferences()?),
+        crate::installation::Action::Documentation => {
+            crate::installation::documentation()?;
+            Ok(serde_json::json!({}))
         }
         crate::installation::Action::ConnectionStatus => {
             crate::installation::connection(workspace, false)
@@ -117,21 +118,4 @@ pub async fn monitor_installation(
     })
     .await
     .map_err(|_| "Connection setup unavailable".to_string())?
-}
-#[tauri::command]
-pub async fn monitor_detail(
-    window: tauri::WebviewWindow,
-    state: tauri::State<'_, Monitor>,
-    instance: String,
-    workspace_id: String,
-    view: String,
-    id: Option<String>,
-) -> Result<Value, String> {
-    allowed(&window)?;
-    state
-        .client
-        .as_ref()
-        .map_err(Clone::clone)?
-        .monitor_detail(&instance, &workspace_id, &view, id.as_deref())
-        .await
 }

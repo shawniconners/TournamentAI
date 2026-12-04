@@ -1,6 +1,6 @@
 mod background;
+mod control_panel;
 mod installation;
-mod monitor;
 use tauri::Emitter;
 
 pub fn entry() {
@@ -50,15 +50,15 @@ pub fn run() {
     let namespace = installation::namespace().expect("Validated namespace");
     let profile = if namespace.starts_with("desktop-test-") {
         std::env::temp_dir()
-            .join("TournamentAI-monitor-tests")
+            .join("TournamentAI-control-panel-tests")
             .join(namespace)
     } else {
         std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA").expect("Windows profile"))
-            .join("TournamentAI/monitor/preview-9")
+            .join("TournamentAI/control-panel/preview-10")
     };
     context.config_mut().app.windows[0].data_directory = Some(profile);
     tauri::Builder::default()
-        .manage(monitor::Monitor::default())
+        .manage(control_panel::ControlPanel::default())
         .on_window_event(|window, event| {
             if matches!(
                 event,
@@ -66,15 +66,14 @@ pub fn run() {
             ) {
                 let visible =
                     window.is_visible().unwrap_or(false) && !window.is_minimized().unwrap_or(true);
-                let _ = window.emit("monitor-visibility", visible);
+                let _ = window.emit("panel-visibility", visible);
             }
         })
         .invoke_handler(tauri::generate_handler![
-            monitor::monitor_observe,
-            monitor::monitor_control,
-            monitor::monitor_launch,
-            monitor::monitor_detail,
-            monitor::monitor_installation
+            control_panel::panel_status,
+            control_panel::panel_control,
+            control_panel::panel_launch,
+            control_panel::panel_application
         ])
         .run(context)
         .expect("Unable to start TournamentAI");

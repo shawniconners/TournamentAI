@@ -18,14 +18,12 @@ pub(crate) struct Target {
     process: ControlledProcess,
 }
 impl Client {
-    pub async fn monitor_observe(&self, offset: usize) -> Result<Option<Value>> {
+    pub async fn monitor_observe(&self) -> Result<Option<Value>> {
         let request = Request::MonitorObserve {
             workspace_path: self
                 .workspace
                 .as_ref()
                 .map(|p| p.to_string_lossy().into_owned()),
-            offset,
-            limit: 32,
         };
         let mut pipe = match ClientOptions::new().open(self.endpoint.pipe_name()) {
             Ok(p) => p,
@@ -51,10 +49,7 @@ impl Client {
                 .into());
         }
         let data = v["observation"].clone();
-        if data["monitorApi"] != 2
-            || data["operations"].as_array().is_none_or(|a| a.len() > 32)
-            || data["pid"].as_u64() != Some(server as u64)
-        {
+        if data["monitorApi"] != 3 || data["pid"].as_u64() != Some(server as u64) {
             return Err(err("monitor_contract"));
         }
         let mut cached = self.monitor_target.lock().unwrap();
@@ -102,7 +97,7 @@ impl Client {
         if c.action == "shutdown" {
             return self.terminate_runtime(&c, false).await;
         }
-        let current = self.monitor_observe(0).await?.ok_or("runtime_offline")?;
+        let current = self.monitor_observe().await?.ok_or("runtime_offline")?;
         if current["instance"] != c.instance || current["workspaceId"] != c.workspace_id {
             return Err(err("Runtime identity changed; refresh before acting."));
         }
@@ -203,32 +198,5 @@ impl Client {
         Ok(
             serde_json::json!({"terminated":true,"forced":forced,"pauseSaved":pause_saved,"nextStartPaused":true}),
         )
-    }
-    pub async fn monitor_detail(
-        &self,
-        instance: &str,
-        workspace: &str,
-        view: &str,
-        id: Option<&str>,
-    ) -> Result<Value> {
-        let v = transport::request_timeout(
-            &self.endpoint,
-            &Request::MonitorDetail {
-                instance: instance.into(),
-                workspace_id: workspace.into(),
-                view: view.into(),
-                id: id.map(str::to_string),
-            },
-            Duration::from_secs(2),
-        )
-        .await
-        .map_err(|_| err("Details are unavailable. Activity may still be running."))?;
-        if v["ok"] != true {
-            return Err(v["error"]
-                .as_str()
-                .unwrap_or("monitor_detail_failed")
-                .into());
-        }
-        Ok(v["result"].clone())
     }
 }

@@ -281,8 +281,9 @@ impl Archive {
     pub fn acquisition_attempt(&self, id: &str) -> Result<Value> {
         let db = self.db.lock().unwrap();
         let(row,state,result,measurement,progress,error):(String,String,Option<String>,Option<String>,String,Option<String>)=sql(db.query_row("SELECT run_id,state,result,measurement,progress,error FROM acquisition_attempts WHERE id=?1",[id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?))))?;
+        let decision: Option<String> = sql(db.query_row("SELECT o.decision_id FROM acquisition_attempts a LEFT JOIN operations o ON o.id=a.operation_key WHERE a.id=?1",[id],|r|r.get(0)))?;
         Ok(
-            json!({"attemptId":id,"acquisitionId":row,"state":state,"error":error,"result":result.map(|s|parse(s.as_bytes())).transpose()?,"measurement":measurement.map(|s|parse(s.as_bytes())).transpose()?,"progress":parse(progress.as_bytes())?}),
+            json!({"decisionId":decision,"attemptId":id,"acquisitionId":row,"state":state,"error":error,"result":result.map(|s|parse(s.as_bytes())).transpose()?,"measurement":measurement.map(|s|parse(s.as_bytes())).transpose()?,"progress":parse(progress.as_bytes())?}),
         )
     }
     pub fn acquisition_inspect(&self, q: &Inspect) -> Result<Value> {

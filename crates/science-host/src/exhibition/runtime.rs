@@ -91,12 +91,6 @@ impl Host {
             .insert(job.id.clone(), cancel.clone());
         let host = self.clone();
         let fallback = job.clone();
-        let activity =
-            self.compute
-                .activity
-                .track(job.id.clone(), "exhibition", "", cancel.clone());
-        self.describe_activity(&activity, &job.id);
-        let operation = activity.clone();
         let started = std::thread::Builder::new()
             .name("local-exhibition".into())
             .spawn(move || {
@@ -110,7 +104,7 @@ impl Host {
                             }
                             std::thread::sleep(std::time::Duration::from_millis(50));
                         }
-                        lease = Some(host.compute.evaluation_for(&cancel, Some(&operation))?);
+                        lease = Some(host.compute.evaluation(&cancel)?);
                         a.evaluation_state(&job, "running")?;
                         worker::execute(a, &job, &cancel, lease.as_ref().unwrap().slot)
                     },
@@ -124,7 +118,6 @@ impl Host {
                         Some("operational"),
                     ),
                 };
-                let error = result.as_ref().err().copied();
                 let publication_failed = a
                     .evaluation_finish(&job, result, measurement, class)
                     .is_err();
@@ -132,15 +125,9 @@ impl Host {
                     let _ = a.evaluation_interrupt(&job.id);
                 }
                 drop(lease);
-                operation.finish(if publication_failed {
-                    Some("publication_failed")
-                } else {
-                    error
-                });
                 host.evaluation_controls.lock().unwrap().remove(&job.id);
             });
         if started.is_err() {
-            activity.finish(Some("worker_spawn"));
             let _ = self.archive.as_ref().unwrap().evaluation_finish(
                 &fallback,
                 Err("worker_spawn"),

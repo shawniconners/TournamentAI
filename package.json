@@ -13,7 +13,7 @@
     "release:package": "node tools/release/package.mjs",
     "test:science": "node tools/release/test-science.mjs",
     "test:runtime": "node tools/release/test-runtime.mjs",
-    "test:monitor": "node tools/release/monitor-model.test.mjs"
+    "test:panel": "node tools/release/control-panel.test.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0"

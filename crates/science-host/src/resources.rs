@@ -8,7 +8,6 @@ use std::sync::{
 /// Small shared computational lease. League, preparation and Exhibition remain
 /// exclusive classes; one acquisition may coexist within the same owner target.
 pub struct Computation {
-    pub activity: Arc<crate::observation::Tracker>,
     state: Mutex<ComputeState>,
     changed: Condvar,
     logical_cpus: usize,
@@ -37,7 +36,6 @@ impl Default for Computation {
     }
 }
 pub struct Lease {
-    operation: Option<crate::observation::Operation>,
     owner: Arc<Computation>,
     preparation: bool,
     evaluation: bool,
@@ -51,7 +49,6 @@ impl Computation {
         store: Option<crate::owner_settings::Store>,
     ) -> Self {
         Self {
-            activity: Arc::new(crate::observation::Tracker::default()),
             state: Mutex::new(ComputeState {
                 settings,
                 science: 0,
@@ -108,7 +105,6 @@ impl Computation {
         s.settings = next;
         self.changed.notify_all();
         drop(s);
-        self.activity.invalidate();
         Ok(())
     }
     pub fn clean_exit(&self) -> std::io::Result<()> {
@@ -116,26 +112,11 @@ impl Computation {
             .as_ref()
             .map_or(Ok(()), |store| store.clean_exit())
     }
-    pub fn monitor(&self, offset: usize, limit: usize) -> Result<Value, &'static str> {
-        if limit == 0
-            || limit > crate::observation::PAGE_SIZE
-            || offset > crate::observation::MAX_OPERATIONS
-        {
-            return Err("monitor_page_limit");
-        }
-        let mut cached = self.activity.cache.lock().unwrap();
-        if cached
-            .as_ref()
-            .is_none_or(|c| !crate::observation::Tracker::fresh(c))
-        {
-            if let Ok(s) = self.state.try_lock() {
-                *cached = Some(
-                    self.activity
-                        .sample(self.settings_locked(&s), s.settings.paused),
-                );
-            }
-        }
-        Ok(cached.as_ref().map_or_else(||json!({"observationPending":true,"observationAgeMs":0,"dispatchPaused":false,"problems":[],"operations":[],"operationCount":0,"ownerSettings":Value::Null}),|c|crate::observation::Tracker::page(c,offset,limit)))
+    pub fn panel_status(&self) -> Result<Value, &'static str> {
+        let s = self.state.try_lock().map_err(|_| "runtime_status_busy")?;
+        Ok(
+            json!({"revision":s.settings.revision,"allocatedLogicalProcessors":s.settings.computational_workers.min(self.supported),"logicalProcessors":self.supported,"recovery":self.store.as_ref().and_then(|s|s.recovery)}),
+        )
     }
     pub fn authorized_capacity(&self) -> usize {
         self.state
@@ -178,7 +159,6 @@ impl Computation {
         let value = self.settings_locked(&s);
         self.changed.notify_all();
         drop(s);
-        self.activity.invalidate();
         Ok(value)
     }
     fn settings_locked(&self, s: &ComputeState) -> Value {
@@ -197,16 +177,6 @@ impl Computation {
         self.settings_locked(&self.state.lock().unwrap())
     }
     pub fn scientific(self: &Arc<Self>, cancel: &AtomicBool) -> Result<Lease, &'static str> {
-        self.scientific_for(cancel, None)
-    }
-    pub fn scientific_for(
-        self: &Arc<Self>,
-        cancel: &AtomicBool,
-        operation: Option<&crate::observation::Operation>,
-    ) -> Result<Lease, &'static str> {
-        if let Some(o) = operation {
-            o.waiting();
-        }
         let mut s = self.state.lock().unwrap();
         s.science_waiting += 1;
         while self.full(&s)
@@ -234,11 +204,7 @@ impl Computation {
         }
         s.science += 1;
         let slot = Self::reserve_slot(&mut s);
-        if let Some(o) = operation {
-            o.acquired(slot);
-        }
         Ok(Lease {
-            operation: operation.cloned(),
             owner: self.clone(),
             preparation: false,
             evaluation: false,
@@ -251,17 +217,6 @@ impl Computation {
         cancel: &AtomicBool,
         concurrency: usize,
     ) -> Result<Lease, &'static str> {
-        self.preparation_for(cancel, concurrency, None)
-    }
-    pub fn preparation_for(
-        self: &Arc<Self>,
-        cancel: &AtomicBool,
-        concurrency: usize,
-        operation: Option<&crate::observation::Operation>,
-    ) -> Result<Lease, &'static str> {
-        if let Some(o) = operation {
-            o.waiting();
-        }
         let mut s = self.state.lock().unwrap();
         s.waiting += 1;
         while self.full(&s)
@@ -289,11 +244,7 @@ impl Computation {
         }
         let slot = Self::reserve_slot(&mut s);
         s.preparation += 1;
-        if let Some(o) = operation {
-            o.acquired(slot);
-        }
         Ok(Lease {
-            operation: operation.cloned(),
             owner: self.clone(),
             preparation: true,
             evaluation: false,
@@ -302,16 +253,6 @@ impl Computation {
         })
     }
     pub fn evaluation(self: &Arc<Self>, cancel: &AtomicBool) -> Result<Lease, &'static str> {
-        self.evaluation_for(cancel, None)
-    }
-    pub fn evaluation_for(
-        self: &Arc<Self>,
-        cancel: &AtomicBool,
-        operation: Option<&crate::observation::Operation>,
-    ) -> Result<Lease, &'static str> {
-        if let Some(o) = operation {
-            o.waiting();
-        }
         let mut s = self.state.lock().unwrap();
         s.evaluation_waiting += 1;
         while self.full(&s)
@@ -338,11 +279,7 @@ impl Computation {
         }
         s.evaluation = true;
         let slot = Self::reserve_slot(&mut s);
-        if let Some(o) = operation {
-            o.acquired(slot);
-        }
         Ok(Lease {
-            operation: operation.cloned(),
             owner: self.clone(),
             preparation: false,
             evaluation: true,
@@ -351,16 +288,6 @@ impl Computation {
         })
     }
     pub fn acquisition(self: &Arc<Self>, cancel: &AtomicBool) -> Result<Lease, &'static str> {
-        self.acquisition_for(cancel, None)
-    }
-    pub fn acquisition_for(
-        self: &Arc<Self>,
-        cancel: &AtomicBool,
-        operation: Option<&crate::observation::Operation>,
-    ) -> Result<Lease, &'static str> {
-        if let Some(o) = operation {
-            o.waiting();
-        }
         let mut s = self.state.lock().unwrap();
         s.acquisition_waiting += 1;
         while self.full(&s) || s.acquisition {
@@ -382,11 +309,7 @@ impl Computation {
         }
         s.acquisition = true;
         let slot = Self::reserve_slot(&mut s);
-        if let Some(o) = operation {
-            o.acquired(slot);
-        }
         Ok(Lease {
-            operation: operation.cloned(),
             owner: self.clone(),
             preparation: false,
             evaluation: false,
@@ -412,9 +335,6 @@ impl Drop for Lease {
             s.science -= 1;
         }
         s.slots.remove(&self.slot);
-        if let Some(o) = &self.operation {
-            o.released();
-        }
         self.owner.changed.notify_all();
     }
 }
@@ -515,6 +435,7 @@ mod tests {
             crate::owner_settings::Settings::initial(60),
             None,
         ));
+        owner.dispatch(false).unwrap();
         let stop = AtomicBool::new(false);
         let mut held: Vec<_> = (0..59).map(|_| owner.scientific(&stop).unwrap()).collect();
         let acquisition = owner.acquisition(&stop).unwrap();
@@ -715,6 +636,7 @@ mod tests {
             crate::owner_settings::Settings::initial(1),
             None,
         ));
+        owner.dispatch(false).unwrap();
         let cancel = Arc::new(AtomicBool::new(false));
         let science = owner.scientific(&cancel).unwrap();
         let (o, c) = (owner.clone(), cancel.clone());
@@ -824,85 +746,5 @@ mod tests {
         drop(second);
         drop(replacement);
         assert_eq!(owner.snapshot()["preparationComputing"], 0);
-    }
-}
-#[cfg(test)]
-mod monitor_tests {
-    use super::*;
-    #[test]
-    fn cached_observation_tracks_actual_leases_and_dispatch_without_archive_access() {
-        let owner = Arc::new(Computation::default());
-        let stop = Arc::new(AtomicBool::new(false));
-        let op = owner
-            .activity
-            .track("test-operation".into(), "league", "input", stop.clone());
-        let held = owner.scientific_for(&stop, Some(&op)).unwrap();
-        let view = owner.monitor(0, 32).unwrap();
-        assert_eq!(view["ownerSettings"]["computation"]["occupiedSlots"], 1);
-        assert_eq!(view["operations"][0]["slot"], held.slot);
-        drop(held);
-        // The cache remains a coherent historical observation until expiry/invalidation.
-        assert_eq!(
-            owner.monitor(0, 32).unwrap()["operations"][0]["occupied"],
-            true
-        );
-        owner.dispatch(true).unwrap();
-        let view = owner.monitor(0, 32).unwrap();
-        assert_eq!(view["ownerSettings"]["computation"]["occupiedSlots"], 0);
-        assert_eq!(view["operations"][0]["state"], "publishing");
-        assert_eq!(owner.admission_capacity(), 0);
-        let waiting =
-            owner
-                .activity
-                .track("waiting-operation".into(), "acquisition", "", stop.clone());
-        let compute = owner.clone();
-        let ticket = waiting.clone();
-        let cancel = stop.clone();
-        let thread = std::thread::spawn(move || compute.acquisition_for(&cancel, Some(&ticket)));
-        while owner.owner_settings()["computation"]["waiting"]["acquisition"] == 0 {
-            std::thread::yield_now();
-        }
-        owner.activity.invalidate();
-        let view = owner.monitor(0, 32).unwrap();
-        assert!(view["operations"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .any(|o| o["waitingReason"] == "dispatch_paused"));
-        owner.dispatch(false).unwrap();
-        drop(thread.join().unwrap().unwrap());
-        op.finish(None);
-        waiting.finish(None);
-        owner.activity.invalidate();
-        assert_eq!(owner.monitor(0, 32).unwrap()["operationCount"], 0);
-        assert!(owner.monitor(0, 33).is_err());
-    }
-    #[test]
-    fn observation_is_bounded_paginated_and_finish_is_idempotent() {
-        let tracker = Arc::new(crate::observation::Tracker::default());
-        let tickets: Vec<_> = (0..520)
-            .map(|n| {
-                tracker.track(
-                    format!("{n:04}"),
-                    "preparation",
-                    "task",
-                    Arc::new(AtomicBool::new(false)),
-                )
-            })
-            .collect();
-        let sample = tracker.sample(json!({}), false);
-        let page = crate::observation::Tracker::page(&sample, 0, 32);
-        assert_eq!(page["operations"].as_array().unwrap().len(), 32);
-        assert_eq!(page["operationCount"], 520);
-        assert_eq!(page["omittedOperations"], 8);
-        assert_eq!(page["nextOffset"], 32);
-        for op in &tickets {
-            op.finish(Some("test_problem"));
-            op.finish(None);
-        }
-        let sample = tracker.sample(json!({}), false);
-        let page = crate::observation::Tracker::page(&sample, 0, 32);
-        assert_eq!(page["operationCount"], 0);
-        assert_eq!(page["problems"].as_array().unwrap().len(), 8);
     }
 }

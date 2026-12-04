@@ -8,7 +8,7 @@ CREATE TABLE dataset_versions(id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL REFE
 CREATE TABLE experiments(id TEXT PRIMARY KEY, legacy_batch TEXT NOT NULL, specification_hash TEXT NOT NULL REFERENCES artifacts(hash), dataset_version_id TEXT NOT NULL REFERENCES dataset_versions(id));
 CREATE TABLE leagues(id TEXT PRIMARY KEY, experiment_id TEXT NOT NULL REFERENCES experiments(id), legacy_job TEXT NOT NULL, setup_hash TEXT NOT NULL REFERENCES artifacts(hash));
 CREATE TABLE attempts(seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, league_id TEXT NOT NULL REFERENCES leagues(id), operation_id TEXT NOT NULL,
- legacy_job TEXT NOT NULL, input_hash TEXT NOT NULL REFERENCES artifacts(hash), setup_hash TEXT NOT NULL REFERENCES artifacts(hash), state TEXT NOT NULL, label TEXT NOT NULL DEFAULT 'Testing predictions',
+ legacy_job TEXT NOT NULL, input_hash TEXT NOT NULL REFERENCES artifacts(hash), setup_hash TEXT NOT NULL REFERENCES artifacts(hash), state TEXT NOT NULL,
  result_hash TEXT REFERENCES artifacts(hash), champion_id TEXT, error TEXT, retry_of TEXT REFERENCES attempts(id), created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
 CREATE INDEX attempts_league ON attempts(league_id,seq);
 CREATE INDEX attempts_state ON attempts(state,seq);
@@ -73,10 +73,5 @@ CREATE TABLE acquisition_responses(attempt_id TEXT NOT NULL REFERENCES acquisiti
 CREATE TABLE acquisition_artifacts(attempt_id TEXT NOT NULL REFERENCES acquisition_attempts(id), hash TEXT NOT NULL REFERENCES artifacts(hash), PRIMARY KEY(attempt_id,hash));
 CREATE TABLE acquisition_events(sequence INTEGER PRIMARY KEY, run_id TEXT NOT NULL REFERENCES acquisition_runs(id), attempt_id TEXT REFERENCES acquisition_attempts(id), kind TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
 
-CREATE INDEX attempts_operation ON attempts(operation_id);
-CREATE INDEX attempts_recent ON attempts(created_at DESC);
-CREATE INDEX preparation_recent ON preparation_attempts(created_at DESC);
-CREATE INDEX evaluation_recent ON evaluation_attempts(created_at DESC);
-CREATE INDEX acquisition_recent ON acquisition_attempts(created_at DESC);
-PRAGMA user_version=9;
+PRAGMA user_version=10;
 COMMIT;

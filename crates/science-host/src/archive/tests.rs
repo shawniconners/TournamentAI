@@ -19,7 +19,7 @@ fn root() -> PathBuf {
 }
 
 #[test]
-fn phase8d_monitor_explanations_and_shutdown_preserve_science_and_unstarted_identity() {
+fn phase8d_shutdown_preserves_science_and_unstarted_identity() {
     use crate::research::PublicOperation;
     let path = root();
     let a = Archive::open(path.clone()).unwrap();
@@ -55,19 +55,7 @@ fn phase8d_monitor_explanations_and_shutdown_preserve_science_and_unstarted_iden
     a.state(&accepted[0], "running", None).unwrap();
     a.complete(&accepted[0], &result).unwrap();
     a.state(&accepted[2], "running", None).unwrap();
-    let info = a.monitor_detail(&accepted[0]).unwrap();
-    assert_eq!(
-        info["decision"]["basis"],
-        "<script>untrusted label</script>"
-    );
-    assert_eq!(info["relatedActivities"].as_array().unwrap().len(), 2);
-    assert_eq!(
-        a.monitor_recent().unwrap()["activities"]
-            .as_array()
-            .unwrap()
-            .len(),
-        1
-    );
+    assert_eq!(a.attempt(&accepted[0]).unwrap()["decisionId"], decision);
     a.shutdown_waiting().unwrap();
     assert_eq!(a.attempt(&accepted[1]).unwrap()["state"], "stopped");
     assert_eq!(a.result(&accepted[0]).unwrap(), result);

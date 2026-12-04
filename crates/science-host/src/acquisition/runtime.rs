@@ -79,12 +79,6 @@ impl Host {
             .insert(job.id.clone(), cancel.clone());
         let host = self.clone();
         let fallback = job.clone();
-        let activity =
-            self.compute
-                .activity
-                .track(job.id.clone(), "acquisition", "", cancel.clone());
-        self.describe_activity(&activity, &job.id);
-        let operation = activity.clone();
         let task = std::thread::Builder::new()
             .name("remote-acquisition".into())
             .spawn(move || {
@@ -98,14 +92,13 @@ impl Host {
                             }
                             std::thread::sleep(std::time::Duration::from_millis(50));
                         }
-                        lease = Some(host.compute.acquisition_for(&cancel, Some(&operation))?);
+                        lease = Some(host.compute.acquisition(&cancel)?);
                         a.acquisition_running(&job)?;
                         Ok(supervisor::execute(
                             a,
                             &job,
                             &cancel,
                             lease.as_ref().unwrap().slot,
-                            &operation,
                         ))
                     },
                 ));
@@ -121,15 +114,9 @@ impl Host {
                     let _ = a.acquisition_interrupt(&job.id);
                 }
                 drop(lease);
-                operation.finish(if publication_failed {
-                    Some("publication_failed")
-                } else {
-                    error
-                });
                 host.acquisition_controls.lock().unwrap().remove(&job.id);
             });
         if task.is_err() {
-            activity.finish(Some("worker_spawn"));
             let a = self.archive.as_ref().unwrap();
             let _ = a.acquisition_finish(
                 &fallback,

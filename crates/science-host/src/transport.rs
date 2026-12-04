@@ -504,43 +504,12 @@ async fn dispatch(
         return error("shutting_down");
     }
     match req {
-        Request::MonitorDetail {
-            instance,
-            workspace_id,
-            view,
-            id,
-        } => {
-            if instance != host.instance {
-                return error("instance_mismatch");
-            }
-            let Some(a) = host
-                .archive
-                .as_ref()
-                .filter(|a| a.id == workspace_id)
-                .cloned()
-            else {
-                return error("workspace_mismatch");
-            };
-            match tokio::task::spawn_blocking(move || match view.as_str() {
-                "recent" => a.monitor_recent(),
-                "activity" => a.monitor_detail(id.as_deref().ok_or("activity_identity")?),
-                _ => Err("monitor_view"),
-            })
-            .await
-            .unwrap_or(Err("monitor_details_failed"))
-            {
-                Ok(v) => json!({"ok":true,"result":v}),
+        Request::MonitorObserve { workspace_path } => {
+            match host.monitor_observe(workspace_path.as_deref()) {
+                Ok(v) => json!({"ok":true,"observation":v}),
                 Err(code) => error(code),
             }
         }
-        Request::MonitorObserve {
-            workspace_path,
-            offset,
-            limit,
-        } => match host.monitor_observe(workspace_path.as_deref(), offset, limit) {
-            Ok(v) => json!({"ok":true,"observation":v}),
-            Err(code) => error(code),
-        },
         Request::MonitorControl {
             instance,
             workspace_id,

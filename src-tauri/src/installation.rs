@@ -191,7 +191,7 @@ fn run_set(enabled: bool) -> Result<(), String> {
 }
 fn preference_key() -> Result<Vec<u16>, String> {
     Ok(wide(format!(
-        "Software\\TournamentAI\\Desktop\\preview-9\\{}",
+        "Software\\TournamentAI\\Desktop\\preview-10\\{}",
         namespace()?
     )))
 }
@@ -383,11 +383,33 @@ pub fn connection(workspace: PathBuf, connect: bool) -> Result<Value, String> {
     });
     Ok(json!({"autostart":startup_read()?,"connectionReady":ready}))
 }
+pub fn preferences() -> Result<Value, String> {
+    Ok(json!({"autostart":startup_read()?,"version":env!("CARGO_PKG_VERSION")}))
+}
+pub fn documentation() -> Result<(), String> {
+    // Fixed public documentation URL; no renderer-supplied paths or schemes.
+    let result = unsafe {
+        windows_sys::Win32::UI::Shell::ShellExecuteW(
+            ptr::null_mut(),
+            wide("open").as_ptr(),
+            wide("https://github.com/shawniconners/TournamentAI#readme").as_ptr(),
+            ptr::null(),
+            ptr::null(),
+            1,
+        )
+    };
+    if result as isize > 32 {
+        Ok(())
+    } else {
+        Err("Documentation could not be opened".into())
+    }
+}
 #[derive(Deserialize, Serialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
     Read,
     ConnectionStatus,
+    Documentation,
     Startup { enabled: bool },
     Connect,
 }

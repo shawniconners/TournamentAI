@@ -96,7 +96,6 @@ mod cli {
             "attempt",
             "champion",
             "operation",
-            "offset",
             "cache-dir",
             "snapshot",
         ];
@@ -127,7 +126,7 @@ mod cli {
         let request = || required(&args, "request").map(Path::new);
         let value = match command.as_str() {
             "monitor" => {
-                json!({"observation":app.monitor_observe(args.get("offset").map_or(Ok(0),|v|v.parse::<usize>().map_err(|_|"Invalid offset"))?).await?})
+                json!({"observation":app.monitor_observe().await?})
             }
             "monitor-control" => {
                 json!({"result":app.monitor_control(read_json::<tournamentai_science_desktop_client::monitor::Control>(request()?)?).await?})

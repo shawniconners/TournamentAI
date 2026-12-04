@@ -84,7 +84,6 @@ impl Phase {
     }
 }
 struct Job {
-    activity: Option<crate::observation::Operation>,
     archive_attempt: Option<String>,
     archive_league: Option<String>,
     metadata: Arc<Vec<u8>>,
@@ -355,7 +354,6 @@ impl Manager {
             jobs.push((
                 j.id.clone(),
                 Job {
-                    activity: None,
                     archive_attempt: None,
                     archive_league: None,
                     metadata: Arc::new(metadata),
@@ -463,20 +461,7 @@ impl Manager {
                 terminal: None,
             },
         );
-        for (id, mut job) in jobs {
-            job.activity = Some(self.inner.compute.activity.track(
-                job.archive_attempt.clone().unwrap_or_else(|| id.clone()),
-                "league",
-                "",
-                job.cancel.clone(),
-            ));
-            if let (Some(a), Some(activity), Some(attempt)) =
-                (&self.inner.archive, &job.activity, &job.archive_attempt)
-            {
-                if let Ok(info) = a.activity_brief(attempt) {
-                    activity.describe(info);
-                }
-            }
+        for (id, job) in jobs {
             s.queue.push_back(id.clone());
             s.jobs.insert(id, job);
         }
@@ -669,7 +654,6 @@ impl Manager {
         s.jobs.insert(
             recovered.job,
             Job {
-                activity: None,
                 archive_attempt: Some(recovered.attempt),
                 archive_league: Some(recovered.league),
                 metadata: Arc::new(recovered.metadata),
@@ -686,25 +670,6 @@ impl Manager {
                 terminal: None,
             },
         );
-        if let Some(j) = s
-            .jobs
-            .values_mut()
-            .find(|j| j.archive_attempt.as_deref() == outcome["attemptId"].as_str())
-        {
-            j.activity = Some(self.inner.compute.activity.track(
-                j.archive_attempt.clone().unwrap(),
-                "league",
-                "",
-                j.cancel.clone(),
-            ));
-            if let (Some(a), Some(activity), Some(attempt)) =
-                (&self.inner.archive, &j.activity, &j.archive_attempt)
-            {
-                if let Ok(info) = a.activity_brief(attempt) {
-                    activity.describe(info);
-                }
-            }
-        }
         self.grow_locked(&mut s);
         self.inner.ready.notify_all();
         Ok(outcome)
@@ -801,9 +766,6 @@ fn cancel_job(j: &mut Job) {
             j.cancel.store(true, Ordering::Release);
             j.input = None;
             j.phase = Phase::Stopped;
-            if let Some(o) = &j.activity {
-                o.finish(j.error);
-            }
             j.terminal = Some(Instant::now());
         }
         Phase::Running | Phase::StopRequested => {
@@ -815,7 +777,7 @@ fn cancel_job(j: &mut Job) {
 }
 fn worker(inner: Arc<Inner>) {
     loop {
-        let (id, input, cancel, attempt, activity) = {
+        let (id, input, cancel, attempt) = {
             let mut s = inner.state.lock().unwrap();
             let idle_since = Instant::now();
             while !s.stopping && (s.active >= s.limit || s.queue.is_empty()) {
@@ -845,13 +807,12 @@ fn worker(inner: Arc<Inner>) {
             let input = j.input.take().unwrap();
             let cancel = j.cancel.clone();
             let attempt = j.archive_attempt.clone();
-            let j_activity = j.activity.clone();
             s.active += 1;
             s.peak_active = s.peak_active.max(s.active);
-            (id, input, cancel, attempt, j_activity)
+            (id, input, cancel, attempt)
         };
         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let _lease = inner.compute.scientific_for(&cancel, activity.as_ref())?;
+            let _lease = inner.compute.scientific(&cancel)?;
             if let (Some(archive), Some(attempt)) = (&inner.archive, &attempt) {
                 archive.state(attempt, "running", None)?;
             }
@@ -903,9 +864,6 @@ fn worker(inner: Arc<Inner>) {
                 }
             }
         }
-        if let Some(operation) = &j.activity {
-            operation.finish(j.error);
-        }
         j.terminal = Some(Instant::now());
         s.active -= 1;
         update_terminals(&mut s);
@@ -955,9 +913,6 @@ fn run(
         if last.elapsed() >= Duration::from_millis(200) {
             let mut state = inner.state.lock().unwrap();
             let job = state.jobs.get_mut(id).unwrap();
-            if let Some(activity) = &job.activity {
-                activity.progress(json!({"completed":p.completed,"total":p.total,"stage":p.stage}));
-            }
             job.progress = Some(p);
             last = Instant::now();
         }

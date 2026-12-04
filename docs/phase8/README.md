@@ -6,10 +6,10 @@ development repository preserves historical verification evidence and Phase 7’
 actual completion status. No publication, release or installation is authorized by this development work.
 
 See [Contract](CONTRACT.md), [Acquisition](ACQUISITION.md),
-[Intervention](INTERVENTION.md), [Monitor](MONITOR.md),
+[Intervention](INTERVENTION.md), [Control Panel](CONTROL-PANEL.md),
 [Acceptance](ACCEPTANCE.md), [Product decisions](PRODUCT-DECISIONS.md) and
 [Phase 8B results](PHASE8B.md), [Phase 8C results](PHASE8C.md) and
-[Phase 8D results and screenshots](PHASE8D.md). Phase 8D implements the Monitor
+[original Phase 8D results](PHASE8D.md) and [Control Panel refinement](PHASE8D-REFINEMENT.md). Phase 8D implements the Control Panel
 and operational controls; stop before Phase 8E pending owner review.
 
 [Retained limits](LIMITS.md), [development policy](DEVELOPMENT-POLICY.md) and [Phase 7 continuity](HISTORY.md)
