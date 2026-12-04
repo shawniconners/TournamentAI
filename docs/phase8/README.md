@@ -10,8 +10,10 @@ See [Contract](CONTRACT.md), [Acquisition](ACQUISITION.md),
 [Acceptance](ACCEPTANCE.md), [Product decisions](PRODUCT-DECISIONS.md) and
 [Phase 8B results](PHASE8B.md), [Phase 8C results](PHASE8C.md) and
 [original Phase 8D results](PHASE8D.md), [Control Panel refinement](PHASE8D-REFINEMENT.md)
-and [Phase 8E verification](PHASE8E.md). Phase 8E verifies the current scientific,
-security and machine-control contract; stop before Phase 8F pending owner review.
+and [Phase 8E verification](PHASE8E.md). The requested small
+[Phase 8F actual Codex investigation](PHASE8F.md) and fresh-conversation recovery
+are now complete, with unsampled behavioral scenarios explicitly listed.
+Stop before Phase 8G pending owner review.
 
 [Retained limits](LIMITS.md), [development policy](DEVELOPMENT-POLICY.md) and [Phase 7 continuity](HISTORY.md)
 record the implementation boundaries and historical obligations.

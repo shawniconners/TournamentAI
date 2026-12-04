@@ -2,15 +2,17 @@
 
 **An open-source scientific laboratory that AI agents can operate.**
 
-This unreleased development branch has completed [Phase 8E verification](docs/phase8/PHASE8E.md).
+This unreleased development branch records [Phase 8F actual AI behavior](docs/phase8/PHASE8F.md),
+following [Phase 8E verification](docs/phase8/PHASE8E.md).
 **Development releases may require a new empty workspace.** Previous user-data,
 archive and configuration compatibility is not supported; existing data is never
 deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
 New acquisition uses complete public HTTPS files only. Scientific grants,
 credentials and arbitrary local imports are removed. The published installer below
 remains the earlier baseline. The compact Control Panel, persistent pause and bounded
-shutdown are implemented and verified locally. Actual AI behavior, clean-machine
-first-user acceptance and extended operation remain Phase 8F–8H gates.
+shutdown are implemented and verified locally. A small real Codex investigation and
+fresh-conversation recovery are documented with their limitations. Clean-machine
+first-user acceptance and extended operation remain Phase 8G–8H gates.
 
 Created by [Shawn Conners](https://shawnconners.com).
 

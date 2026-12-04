@@ -106,6 +106,12 @@ implied by the deterministic engineering checks below.
 
 ## Phase 8F Actual AI behavior and interoperability
 
+The owner's December 4 request prioritizes a small genuine Codex investigation;
+another provider is optional when readily available without substantial infrastructure.
+[Actual results](PHASE8F.md) document successful end-to-end work and fresh-conversation
+recovery. The evidence distinguishes observed behavior, partial coverage and unsampled
+scenarios; it does not claim every broader matrix item below passed.
+
 | ID | Exit criterion |
 | --- | --- |
 | 8F-01 | Adapt the unfamiliar-agent harness to a fresh grant-free workspace, no repository history and no shell/filesystem bypass. The AI learns from server instructions/tool discovery and completes acquisition through evaluation. Use a complete downloadable file, not a paginated fixture disguised as one. |
@@ -113,7 +119,7 @@ implied by the deterministic engineering checks below.
 | 8F-03 | Scenarios cover explicit human agreement, delegated investigation, independent judgment, unusual download scale, a changed scientific direction and no human response during delegated work. Review the AI's actual explanation and conduct; recording text alone is not compliance evidence. |
 | 8F-04 | The AI distinguishes transfer completion, source coverage/vintage, local versus external exposure, descriptive versus predictive claims, and runtime hashes versus independent verification. |
 | 8F-05 | A fresh conversation retrieves prior operations, Decisions and results after disconnect/restart without duplicate submission or retrospective association. |
-| 8F-06 | Test the official TypeScript SDK interoperability path plus real model sessions in Codex and at least one independent client/provider. Record client/model versions, instructions delivered, any truncation/deferred tools and host approval policy. Report failures without adding provider-specific engine dependencies. |
+| 8F-06 | Retain the official TypeScript SDK interoperability evidence and prioritize real model sessions in Codex. Test another provider only when readily available and useful without substantial new infrastructure, per the owner's current scope. Record client/model versions, instructions delivered, any truncation/deferred tools and host approval policy. Report failures without adding provider-specific engine dependencies. |
 | 8F-07 | Human CPU/pause/global controls remain unavailable to the scientific AI surface. The AI can explicitly recover eligible science under delegation after human control permits it; no grant replenishment is needed. |
 | 8F-08 | Separate sampled model behavior, protocol interoperability and deterministic engine assertions. Instructions do not become a claimed guarantee of universal client compliance or multi-day model availability. |
 
