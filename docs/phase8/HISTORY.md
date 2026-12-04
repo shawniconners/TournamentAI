@@ -22,3 +22,9 @@ extended operation; and honestly bounded hardware evidence. These are assigned t
 The early preview's unsigned installer, unestablished predictive effectiveness and
 limited hardware evidence remain historical/product facts. Phase 8B makes no new
 release, signing, predictive-superiority or multi-day autonomy claim.
+
+On December 4, 2026 the owner accepted the actual local first-user journey on
+0.3.0-dev.1 in Phase 8G, including scientific work, Decisions, fresh-conversation
+recovery and physical machine controls. This closes those carried-forward gaps;
+clean-machine and other unsampled scenarios remain explicitly limited in the
+[acceptance record](PHASE8G.md). Phase 7 itself remains historically partially complete.

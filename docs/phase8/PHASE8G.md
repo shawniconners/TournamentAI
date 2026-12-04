@@ -1,5 +1,27 @@
 # Phase 8G — Local first-user candidate
 
+## Owner acceptance — December 4, 2026
+
+**Phase 8G is accepted by the owner for 0.3.0-dev.1.** The owner reports actual
+successful installation/Codex connection, public-data acquisition/preparation, an
+initial precipitation experiment followed by eight 10,000-cycle Leagues, and natural
+recording/retrieval of six Decisions. A fresh AI conversation reconstructed the
+entire investigation using MCP and persistent records alone. Physical Control Panel
+and tray interaction, CPU allocation, pause, resume, shutdown, restart and Start
+with Windows worked.
+
+This closes the real-human local installation/connection/scientific journey and
+physical machine-control gaps carried forward from Phase 7. Evidence is the owner's
+report, distinct from developer tests. It does not establish 72-hour operation or
+unattended AI reasoning. Clean/disposable Windows and missing-WebView2 installation,
+repair/uninstall/reinstall, explicit emergency termination, and exact sign-out/sign-in
+or reboot scenarios are not newly claimed from this report. The unpublished candidate's
+public-download handoff remains untested. Historical Phase 7 status is unchanged.
+
+Phase 8H is being planned; no extended run has been started by this documentation.
+
+## Candidate preparation record (before owner acceptance)
+
 Prepared December 4, 2026: **0.3.0-dev.1**, Windows 10/11 x64, unsigned.
 Candidate source: `f1ec735164881011bfbb3336d456aee2b143579b`.
 
@@ -28,7 +50,7 @@ read-only archive integrity check succeeded; 7-Zip reported an NSIS parser compa
 note, so that check is not a claim of complete installer-command interpretation.
 Raw logs are in `target/phase8g`; scientific regression was not repeated.
 
-**Candidate preparation is complete; actual human acceptance is pending.** No installer
+At this preparation checkpoint, actual human acceptance was pending. No installer
 was executed, no existing research was deleted, no client connection was changed, and
 nothing was published or released. Physical installation/tray/sign-in and the genuine
 Codex first-user journey remain for the owner. Windows reputation/policy warnings may

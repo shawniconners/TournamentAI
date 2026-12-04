@@ -4,7 +4,7 @@
 
 This unreleased development branch records [Phase 8F actual AI behavior](docs/phase8/PHASE8F.md),
 following [Phase 8E verification](docs/phase8/PHASE8E.md).
-A [local 0.3.0-dev.1 Windows candidate](docs/phase8/PHASE8G.md) is prepared for human acceptance.
+The owner has [accepted actual first-user use of 0.3.0-dev.1](docs/phase8/PHASE8G.md).
 **Development releases may require a new empty workspace.** Previous user-data,
 archive and configuration compatibility is not supported; existing data is never
 deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
@@ -13,7 +13,7 @@ credentials and arbitrary local imports are removed. The published installer bel
 remains the earlier baseline. The compact Control Panel, persistent pause and bounded
 shutdown are implemented and verified locally. A small real Codex investigation and
 fresh-conversation recovery are documented with their limitations. Clean-machine
-first-user acceptance and extended operation remain Phase 8G–8H gates.
+installation scenarios remain known limitations; extended operation remains the Phase 8H gate.
 
 Created by [Shawn Conners](https://shawnconners.com).
 

@@ -125,6 +125,10 @@ scenarios; it does not claim every broader matrix item below passed.
 
 ## Phase 8G First user installation
 
+Accepted by the owner on December 4, 2026 for actual use of 0.3.0-dev.1; see
+[owner-reported outcomes and remaining limitations](PHASE8G.md). Acceptance does
+not imply every clean-machine/installer edge case below was exercised.
+
 | ID | Exit criterion |
 | --- | --- |
 | 8G-01 | Use the exact candidate installer in a disposable clean supported Windows environment, including missing WebView2. Record OS/build, component agreement flow, installer identity and actual installed file hashes. An isolated profile/PATH on a development host is insufficient. |
@@ -137,6 +141,10 @@ scenarios; it does not claim every broader matrix item below passed.
 | 8G-08 | Record the exact Phase 7 acceptance gaps closed and still open. A local model harness, Win32 message test or successful build does not close the real human/clean-machine requirements. |
 
 ## Phase 8H Extended operation and final architectural acceptance
+
+See the [research-based completion recommendation](PHASE8H-PLAN.md). This is planning,
+not evidence of an extended run. Reuse applicable 8E/8G evidence for unchanged behavior;
+do not treat it as newly observed multi-day behavior or silently waive untested cases.
 
 | ID | Exit criterion |
 | --- | --- |

@@ -13,9 +13,9 @@ See [Contract](CONTRACT.md), [Acquisition](ACQUISITION.md),
 and [Phase 8E verification](PHASE8E.md). The requested small
 [Phase 8F actual Codex investigation](PHASE8F.md) and fresh-conversation recovery
 are now complete, with unsampled behavioral scenarios explicitly listed.
-The [Phase 8G local candidate](PHASE8G.md) is prepared for the owner's actual human
-acceptance experience. Installation and physical acceptance remain pending;
-Phase 8H is not authorized.
+The owner has [accepted Phase 8G actual first-user use](PHASE8G.md) on 0.3.0-dev.1.
+Clean-machine scenarios remain qualified limitations. The [Phase 8H recommendation](PHASE8H-PLAN.md)
+uses real research on the installed product; execution has not begun.
 
 [Retained limits](LIMITS.md), [development policy](DEVELOPMENT-POLICY.md) and [Phase 7 continuity](HISTORY.md)
 record the implementation boundaries and historical obligations.
