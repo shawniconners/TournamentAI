@@ -338,7 +338,7 @@ fn unsupported_catalog_schema_is_refused_without_catalog_writes() {
     let before = std::fs::read(path.join("catalog.sqlite")).unwrap();
     assert!(matches!(
         Archive::open(path.clone()),
-        Err("unsupported_storage_schema")
+        Err(e) if e.starts_with("fresh_workspace_required:")
     ));
     assert_eq!(std::fs::read(path.join("catalog.sqlite")).unwrap(), before);
 }
@@ -458,9 +458,12 @@ fn public_operation_replay_and_retry_need_no_grant() {
     assert_ne!(retry.attempt, id);
     let db = archive.db.lock().unwrap();
     assert_eq!(
-        db.query_row("SELECT COUNT(*) FROM attempt_funding", [], |r| r
-            .get::<_, u64>(0))
-            .unwrap(),
+        db.query_row(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='attempt_funding'",
+            [],
+            |r| r.get::<_, u64>(0)
+        )
+        .unwrap(),
         0
     );
 }

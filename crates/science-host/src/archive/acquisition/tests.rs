@@ -55,6 +55,34 @@ fn whole_file_snapshot_preserves_exact_bytes_private_provenance_and_time() {
     assert_eq!(a.verify().unwrap()["complete"], true);
 }
 #[test]
+fn source_headers_counters_and_body_values_never_become_public_metadata() {
+    let (a, j) = fixture();
+    let bytes = b"date,value\n2025-01-01,NEVER_DISCLOSE_CANARY\n";
+    let mut manifest = stage(&a, &j, bytes);
+    manifest["responseHeaders"] = json!({"etag":"NEVER_DISCLOSE_CANARY","x-source-counter":734128});
+    manifest["sourceCounter"] = json!(734128);
+    a.acquisition_finish(&j, Some(manifest), json!({}), None)
+        .unwrap();
+    let public = a.acquisition_attempt(&j.id).unwrap();
+    let text = public.to_string();
+    assert!(
+        !text.contains("NEVER_DISCLOSE_CANARY")
+            && !text.contains("sourceCounter")
+            && !text.contains("private-query")
+    );
+    let provenance = public["result"]["privateProvenanceArtifact"]
+        .as_str()
+        .unwrap();
+    assert_eq!(
+        a.artifact_chunk(provenance, 0, 1024).unwrap_err(),
+        "artifact_access_denied"
+    );
+    assert_eq!(
+        a.artifact_chunk(&digest(bytes), 0, 1024).unwrap_err(),
+        "artifact_access_denied"
+    );
+}
+#[test]
 fn cancellation_and_incomplete_transfers_never_publish_ready_snapshots() {
     for cancel in [false, true] {
         let (a, j) = fixture();
@@ -131,9 +159,12 @@ fn pending_queue_is_a_simultaneous_bound_not_a_lifetime_allowance() {
     a.acquisition_admit(&op, &first.definition).unwrap();
     let db = a.db.lock().unwrap();
     assert_eq!(
-        db.query_row("SELECT COUNT(*) FROM acquisition_grants", [], |r| r
-            .get::<_, u64>(0))
-            .unwrap(),
+        db.query_row(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='acquisition_grants'",
+            [],
+            |r| r.get::<_, u64>(0)
+        )
+        .unwrap(),
         0
     );
 }
@@ -172,13 +203,13 @@ fn later_download_cannot_reinterpret_an_immutable_snapshot() {
 }
 
 #[test]
-fn new_retrieval_does_not_relabel_historical_snapshot_provenance() {
+fn missing_snapshot_format_is_not_relabelled_or_reported_as_ready() {
     let (a, first) = fixture();
     let bytes = b"date,value\n2025-01-01,1\n";
     let manifest = stage(&a, &first, bytes);
     a.acquisition_finish(&first, Some(manifest), json!({}), None)
         .unwrap();
-    // Controlled fixture for a historical manifest, never a user import path.
+    // Controlled malformed current-workspace fixture, never a compatibility reader.
     {
         let db = a.db.lock().unwrap();
         let hash: String = db
@@ -211,10 +242,13 @@ fn new_retrieval_does_not_relabel_historical_snapshot_provenance() {
     let manifest = stage(&a, &second, bytes);
     a.acquisition_finish(&second, Some(manifest), json!({}), None)
         .unwrap();
-    assert!(a.preparation_snapshot(&digest(bytes)).unwrap()["publicFileFormat"].is_null());
     assert_eq!(
-        a.preparation_snapshot(&digest(bytes)).unwrap()["filename"],
-        "acquired.csv"
+        a.preparation_snapshot(&digest(bytes)).unwrap_err(),
+        "raw_snapshot_format_corrupt"
     );
+    let second = a.acquisition_attempt(&second.id).unwrap();
+    assert_eq!(second["state"], "failed");
+    assert_eq!(second["error"], "acquisition_snapshot_format_conflict");
+    assert_eq!(second["result"]["completeTransfer"], false);
     assert_eq!(a.verify().unwrap()["complete"], true);
 }

@@ -509,6 +509,7 @@ impl Host {
         {
             return Err("busy");
         }
+        self.compute.dispatch(true)?;
         self.shutting_down.store(true, Ordering::Release);
         Ok(())
     }

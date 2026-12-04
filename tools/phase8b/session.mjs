@@ -37,5 +37,11 @@ export async function session(){
   for(const a of leagues.records??[]){const id=a.attemptId??a.id;const v=await call('tournamentai_research_get',{workspaceId:wid,kind:'attempt',id});if(['queued','running','stop_requested'].includes(v.state))await call('tournamentai_attempt_cancel',{workspaceId:wid,operationId:randomUUID(),attemptId:id});}
   await sleep(500);child.stdin.end();await until(()=>child.exitCode!==null,5000);await run('owner-shutdown');await until(async()=>!(await run('status')).status,10000);
  }
- return {area,workspace,namespace,bin,call,request,run,close};
+ async function owner(action,arguments_={}) {
+  const view=(await run('monitor')).observation;assert(view);
+  const file=path.join(area,'owner-'+randomUUID()+'.json');
+  fs.writeFileSync(file,JSON.stringify({instance:view.instance,workspaceId:view.workspaceId,action,arguments:arguments_}));
+  return run('monitor-control','--request',file);
+ }
+ return {area,workspace,namespace,bin,call,request,run,owner,close};
 }

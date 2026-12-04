@@ -1,6 +1,7 @@
 // Legacy bulk dataset transport is a controlled verification fixture only.
 #![cfg(feature = "verification-fixtures")]
 #![cfg(windows)]
+mod support;
 use serde_json::{json, Value};
 use std::{
     io,
@@ -33,6 +34,7 @@ impl Server {
         )
         .unwrap();
         let s = Self { endpoint, child };
+        support::resume(&s.endpoint).await;
         let r = transport::request(&s.endpoint, &Request::Status)
             .await
             .unwrap();

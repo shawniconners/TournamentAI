@@ -70,7 +70,7 @@ fn assert_owner_dacl(path: &std::path::Path) {
 }
 
 #[test]
-fn resident_does_not_expire_and_owner_shutdown_refuses_work() {
+fn resident_does_not_expire_and_owner_shutdown_cancels_work() {
     for resident in [false, true] {
         let host = Host::with_residency(None, resident).unwrap();
         for phase in [
@@ -95,12 +95,8 @@ fn resident_does_not_expire_and_owner_shutdown_refuses_work() {
         let mut s = host.state.lock().unwrap();
         s.phase = Phase::Ready;
     }
-    assert_eq!(host.owner_shutdown(&host.instance), Err("runtime_busy"));
-    {
-        let mut s = host.state.lock().unwrap();
-        s.phase = Phase::Idle;
-    }
     host.owner_shutdown(&host.instance).unwrap();
+    assert_eq!(host.compute.admission_capacity(), 0);
     assert!(host.reserve("late", 1, &"a".repeat(64)).is_err());
 }
 

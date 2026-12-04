@@ -199,14 +199,40 @@ pub(crate) mod windows {
                 .encode_utf16()
                 .chain(Some(0))
                 .collect();
+            // Job limits and ownership exist before the child. Windows attaches
+            // the job atomically with creation, including the suspended interval.
+            let job = Handle(unsafe { CreateJobObjectW(ptr::null(), ptr::null()) });
+            if job.0.is_null() {
+                return Err("worker_job");
+            }
+            let mut limits: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = unsafe { std::mem::zeroed() };
+            limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_PROCESS_MEMORY
+                | JOB_OBJECT_LIMIT_JOB_MEMORY
+                | JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+                | JOB_OBJECT_LIMIT_ACTIVE_PROCESS;
+            limits.BasicLimitInformation.ActiveProcessLimit = 1;
+            limits.ProcessMemoryLimit = memory as usize * 1024 * 1024;
+            limits.JobMemoryLimit = limits.ProcessMemoryLimit;
+            if unsafe {
+                SetInformationJobObject(
+                    job.0,
+                    JobObjectExtendedLimitInformation,
+                    (&limits as *const JOBOBJECT_EXTENDED_LIMIT_INFORMATION).cast(),
+                    std::mem::size_of_val(&limits) as u32,
+                )
+            } == 0
+            {
+                return Err("worker_containment_unavailable");
+            }
+            let jobs = [job.0];
             let handles = [child_in.0, child_out.0, child_err.0];
             let mut size = 0;
             unsafe {
-                InitializeProcThreadAttributeList(ptr::null_mut(), 1, 0, &mut size);
+                InitializeProcThreadAttributeList(ptr::null_mut(), 2, 0, &mut size);
             }
             let mut attributes = vec![0usize; size.div_ceil(std::mem::size_of::<usize>())];
             let attr = attributes.as_mut_ptr().cast();
-            if unsafe { InitializeProcThreadAttributeList(attr, 1, 0, &mut size) } == 0 {
+            if unsafe { InitializeProcThreadAttributeList(attr, 2, 0, &mut size) } == 0 {
                 return Err("worker_handles");
             }
             struct Attr(LPPROC_THREAD_ATTRIBUTE_LIST);
@@ -231,6 +257,20 @@ pub(crate) mod windows {
             } == 0
             {
                 return Err("worker_handles");
+            }
+            if unsafe {
+                UpdateProcThreadAttribute(
+                    attr,
+                    0,
+                    PROC_THREAD_ATTRIBUTE_JOB_LIST as usize,
+                    jobs.as_ptr().cast(),
+                    std::mem::size_of_val(&jobs),
+                    ptr::null_mut(),
+                    ptr::null(),
+                )
+            } == 0
+            {
+                return Err("worker_containment_unavailable");
             }
             let mut start: STARTUPINFOEXW = unsafe { std::mem::zeroed() };
             start.StartupInfo.cb = std::mem::size_of::<STARTUPINFOEXW>() as u32;
@@ -280,32 +320,7 @@ pub(crate) mod windows {
             }
             let process = Handle(info.hProcess);
             let thread = Handle(info.hThread);
-            let job = Handle(unsafe { CreateJobObjectW(ptr::null(), ptr::null()) });
             let contain = (|| {
-                if job.0.is_null() {
-                    return Err("worker_job");
-                }
-                let mut limits: JOBOBJECT_EXTENDED_LIMIT_INFORMATION =
-                    unsafe { std::mem::zeroed() };
-                limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_PROCESS_MEMORY
-                    | JOB_OBJECT_LIMIT_JOB_MEMORY
-                    | JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
-                    | JOB_OBJECT_LIMIT_ACTIVE_PROCESS;
-                limits.BasicLimitInformation.ActiveProcessLimit = 1;
-                limits.ProcessMemoryLimit = memory as usize * 1024 * 1024;
-                limits.JobMemoryLimit = limits.ProcessMemoryLimit;
-                if unsafe {
-                    SetInformationJobObject(
-                        job.0,
-                        JobObjectExtendedLimitInformation,
-                        (&limits as *const JOBOBJECT_EXTENDED_LIMIT_INFORMATION).cast(),
-                        std::mem::size_of_val(&limits) as u32,
-                    )
-                } == 0
-                    || unsafe { AssignProcessToJobObject(job.0, process.0) } == 0
-                {
-                    return Err("worker_containment_unavailable");
-                }
                 let mut allowed = 0;
                 let mut system = 0;
                 if unsafe { GetProcessAffinityMask(GetCurrentProcess(), &mut allowed, &mut system) }
@@ -398,6 +413,67 @@ pub(crate) mod windows {
     mod tests {
         use super::*;
         use std::io::Read;
+        #[test]
+        #[ignore = "explicit normal candidate via TOURNAMENTAI_HOST_EXE"]
+        fn native_worker_entry_points_are_contained_while_waiting_for_input() {
+            let executable = PathBuf::from(
+                std::env::var_os("TOURNAMENTAI_HOST_EXE").expect("normal host candidate"),
+            );
+            for native in [false, true] {
+                let mode = if native {
+                    "--acquisition-worker"
+                } else {
+                    "--exhibition-worker"
+                };
+                let args = format!("\"{}\" {mode}", executable.display());
+                let p = if native {
+                    Process::spawn_native_command(&executable, &args, 256, 0)
+                } else {
+                    Process::spawn_command(&executable, &args, 256, 0)
+                }
+                .unwrap();
+                // Both real entry points wait on their bounded input frame. No URL,
+                // dataset or externally supplied executable is needed for this check.
+                assert_eq!(
+                    unsafe { WaitForSingleObject(p.process.0, 100) },
+                    WAIT_TIMEOUT
+                );
+                let mut allowed = 0;
+                let mut system = 0;
+                assert_ne!(
+                    unsafe { GetProcessAffinityMask(p.process.0, &mut allowed, &mut system) },
+                    0
+                );
+                assert_eq!(allowed.count_ones(), 1);
+                let mut duplicate = ptr::null_mut();
+                assert_ne!(
+                    unsafe {
+                        DuplicateHandle(
+                            GetCurrentProcess(),
+                            p.process.0,
+                            GetCurrentProcess(),
+                            &mut duplicate,
+                            0,
+                            0,
+                            DUPLICATE_SAME_ACCESS,
+                        )
+                    },
+                    0
+                );
+                let survivor = Handle(duplicate);
+                let start = Instant::now();
+                drop(p);
+                assert_eq!(
+                    unsafe { WaitForSingleObject(survivor.0, 5000) },
+                    WAIT_OBJECT_0
+                );
+                assert!(start.elapsed() < Duration::from_secs(5));
+                println!(
+                    "{mode}: contained input-waiting child exited in {:?}",
+                    start.elapsed()
+                );
+            }
+        }
         #[test]
         fn shipped_node_permissions_job_memory_and_parent_drop() {
             let package = super::super::files().unwrap();

@@ -1,6 +1,7 @@
 // Legacy bulk dataset transport is a controlled verification fixture only.
 #![cfg(feature = "verification-fixtures")]
 #![cfg(windows)]
+mod support;
 use serde_json::{json, Value};
 use std::{
     os::windows::process::CommandExt,
@@ -63,6 +64,7 @@ impl Server {
             assert!(started.elapsed() < Duration::from_secs(10));
             tokio::time::sleep(Duration::from_millis(25)).await;
         };
+        support::resume(&ep).await;
         Self {
             child,
             ep,
@@ -231,7 +233,7 @@ fn fully_offline_import_complete_champion_release_restart_and_durable_duplicate(
     let mut direct=MicroEngine::new_versioned(package::admit_job(&body).unwrap().input,ScientificVersion::V8).unwrap();for _ in 0..3{direct.cycle().unwrap();}
     assert_eq!(canonical(&result),canonical(&direct.finish(0.).unwrap().to_value()));
     let champion=server.read(Request::ArchiveChampion{champion:done["championId"].as_str().unwrap().into()}).await;assert_eq!(champion["player"],result["champion"]);
-    assert_eq!(server.req(Request::JobRelease{instance:server.instance.clone(),job:done["legacyJob"].as_str().unwrap().into()}).await["ok"],true);
+    // Verified terminal state is released automatically; archive reads remain available.
     assert_eq!(server.req(Request::ManagerStatus).await["manager"]["jobs"],json!([]));
     assert_eq!(server.read(Request::ArchiveResult{attempt:attempt.clone()}).await,result);server.kill();drop(server);
     let server=Server::new(path,None).await;let replay=server.read(submit_request()).await;assert_eq!(replay,accepted);

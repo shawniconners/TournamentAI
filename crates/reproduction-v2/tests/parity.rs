@@ -271,6 +271,58 @@ fn only(n: usize, i: usize) -> Vec<f64> {
 }
 
 #[test]
+fn human_stop_interrupts_inheritance_and_mutation_without_changing_parents() {
+    use std::{
+        sync::{
+            atomic::{AtomicBool, Ordering},
+            Arc,
+        },
+        time::{Duration, Instant},
+    };
+    let s = Shape {
+        code_lines: 1000,
+        constants: 1000,
+        variables: 1000,
+    };
+    let key = "a".repeat(32);
+    let (a, b, birth) = setup(s, 10., 0., &key);
+    let before = (canonical_player(&a), canonical_player(&b));
+    for mutation in [false, true] {
+        let cancel = Arc::new(AtomicBool::new(false));
+        let flag = cancel.clone();
+        let mut observed = false;
+        let mut observer = |_: StreamEvent| {
+            observed = true;
+            flag.store(true, Ordering::Release);
+        };
+        let now = Instant::now();
+        let result = tournamentai_execution_control::scoped(cancel, || {
+            if mutation {
+                mutate_observed(
+                    &a,
+                    s,
+                    &ReproductionBirth::from(&birth),
+                    &key,
+                    Version::V2,
+                    &mut observer,
+                )
+            } else {
+                inherit_observed(&a, &b, s, &key, Version::V2, &mut observer)
+            }
+        });
+        assert!(observed);
+        assert!(result.unwrap_err().0.contains("execution interrupted"));
+        assert!(now.elapsed() < Duration::from_secs(5));
+        assert_eq!((canonical_player(&a), canonical_player(&b)), before);
+        println!(
+            "active {} cancellation confirmed in {:?}",
+            if mutation { "mutation" } else { "inheritance" },
+            now.elapsed()
+        );
+    }
+}
+
+#[test]
 fn frozen_javascript_vectors_regenerate_byte_exactly_and_match_rust() {
     let bytes = fs::read(
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/reference-vectors.json"),

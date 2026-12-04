@@ -125,6 +125,30 @@ pub fn public(ip: IpAddr) -> bool {
         }
     }
 }
+fn checked_addresses(addrs: &[std::net::SocketAddr]) -> Result<()> {
+    if addrs.is_empty()
+        || addrs.len() > 128
+        || addrs.iter().any(|a| a.port() != 443 || !public(a.ip()))
+    {
+        Err("acquisition_destination_blocked")
+    } else {
+        Ok(())
+    }
+}
+fn checked_peer(peer: Option<std::net::SocketAddr>, addrs: &[std::net::SocketAddr]) -> Result<()> {
+    if peer.is_none_or(|a| !addrs.contains(&a) || !public(a.ip())) {
+        Err("acquisition_peer_unverified")
+    } else {
+        Ok(())
+    }
+}
+fn visit(current: &url::Url, seen: &mut std::collections::BTreeSet<String>) -> Result<()> {
+    if !seen.insert(current.to_string()) {
+        Err("acquisition_redirect_loop")
+    } else {
+        Ok(())
+    }
+}
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Input {
@@ -143,9 +167,7 @@ async fn download(input: &Input) -> Result<Value> {
     let mut seen = std::collections::BTreeSet::new();
     for hop in 0..=3 {
         progress(0)?;
-        if !seen.insert(current.to_string()) {
-            return Err("acquisition_redirect_loop");
-        }
+        visit(&current, &mut seen)?;
         chain.push(current.to_string());
         let host = current.host_str().ok_or("acquisition_url")?;
         let addrs = tokio::time::timeout(
@@ -156,9 +178,7 @@ async fn download(input: &Input) -> Result<Value> {
         .map_err(|_| "acquisition_dns_deadline")?
         .map_err(|_| "acquisition_dns_failed")?
         .collect::<Vec<_>>();
-        if addrs.is_empty() || addrs.len() > 128 || addrs.iter().any(|a| !public(a.ip())) {
-            return Err("acquisition_destination_blocked");
-        }
+        checked_addresses(&addrs)?;
         let client = reqwest::Client::builder()
             .no_proxy()
             .redirect(reqwest::redirect::Policy::none())
@@ -181,12 +201,7 @@ async fn download(input: &Input) -> Result<Value> {
         .await
         .map_err(|_| "acquisition_headers_deadline")?
         .map_err(|_| "acquisition_network_or_tls_failed")?;
-        if response
-            .remote_addr()
-            .is_none_or(|a| !addrs.contains(&a) || !public(a.ip()))
-        {
-            return Err("acquisition_peer_unverified");
-        }
+        checked_peer(response.remote_addr(), &addrs)?;
         if response
             .headers()
             .iter()

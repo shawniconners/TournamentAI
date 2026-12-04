@@ -223,6 +223,38 @@ fn request(seed: &str, index: f64, l: usize, c: usize, v: usize, m: f64, passes:
 }
 
 #[test]
+fn human_stop_interrupts_active_generation_zero_diversity() {
+    use std::{
+        sync::{
+            atomic::{AtomicBool, Ordering},
+            Arc,
+        },
+        time::{Duration, Instant},
+    };
+    let seed = "a".repeat(32);
+    let q = request(&seed, 0., 1000, 1000, 1000, 10., 100000.);
+    let s = shape(&q["shape"]);
+    let b = birth(&q, s).unwrap();
+    let cancel = Arc::new(AtomicBool::new(false));
+    let flag = cancel.clone();
+    let timer = std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(20));
+        let now = Instant::now();
+        flag.store(true, Ordering::Release);
+        now
+    });
+    let result =
+        tournamentai_execution_control::scoped(cancel, || create_initial_player(s, &b, &seed, 0.));
+    let stopped = timer.join().unwrap();
+    assert!(result.unwrap_err().0.contains("execution interrupted"));
+    assert!(stopped.elapsed() < Duration::from_secs(5));
+    println!(
+        "active initialization cancellation confirmed in {:?}",
+        stopped.elapsed()
+    );
+}
+
+#[test]
 fn frozen_new_vectors_match_unchanged_reference_byte_exactly() {
     let bytes = fs::read(
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/reference-vectors.json"),

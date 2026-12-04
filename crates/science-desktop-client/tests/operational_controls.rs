@@ -21,6 +21,9 @@ fn rt() -> tokio::runtime::Runtime {
         .unwrap()
 }
 fn exe() -> PathBuf {
+    if let Some(p) = std::env::var_os("TOURNAMENTAI_HOST_EXE") {
+        return p.into();
+    }
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../target/native/release/tournamentai-science-host.exe")
 }

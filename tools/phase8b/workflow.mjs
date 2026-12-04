@@ -15,7 +15,8 @@ try{
  const call=(name,args={})=>s.call(name,{workspaceId:wid,...args});
  const write=(name,value)=>{const f=path.join(s.area,name);fs.writeFileSync(f,JSON.stringify(value));return f;};
  const settings=(await s.run('owner-settings')).ownerSettings;
- await s.run('owner-settings','--request',write('owner-settings.json',{expectedRevision:settings.revision,computationalWorkers:1,preferredAcquisitionBytes:null}));
+ await s.run('owner-settings','--request',write('owner-settings.json',{expectedRevision:settings.revision,computationalWorkers:1}));
+ await s.owner('resume');
  const definition={version:'file-acquisition-v2',url:'https://raw.githubusercontent.com/jbrownlee/Datasets/master/daily-total-female-births.csv',format:'csv'},acquire={operationId:randomUUID(),definition};
  const accepted=await call('tournamentai_acquisition_submit',acquire);
  assert.equal((await call('tournamentai_acquisition_submit',acquire)).attemptId,accepted.attemptId);
@@ -25,6 +26,7 @@ try{
  await s.call('tournamentai_acquisition_submit',{workspaceId:wid,operationId:randomUUID(),definition:{...definition,pagination:{}}},true);
  let study=await call('tournamentai_preparation_define',{operationId:randomUUID(),action:'study',snapshotId:raw.snapshotId,definition:{title:'Phase8B birth-count verification',goal:'Verify the complete public-data scientific workflow; no scientific claim from this software test.',researchUse:'predictive'}});
  const studyId=study.studyId;
+ await s.call('tournamentai_preparation_check',{workspaceId:wid,studyId,task:'profile',options:{}},true);
  async function execute(task,options={}){
   const q={studyId,task,options},checked=await call('tournamentai_preparation_check',q);
   const a=await call('tournamentai_preparation_execute',{...q,operationId:randomUUID(),expectedCheckDigest:checked.checkDigest});console.log('START',task,a.attemptId);
@@ -37,6 +39,13 @@ try{
  const partition={contract:'predictive-preparation-v2',researchUse:'predictive',timeColumn:'Date',targetColumn:'Births',groupColumns:[],practiceEnd:'1959-05-01',championshipEnd:'1959-09-01',availability:'at-observation',bucketFrequency:null,cadence:'day',observationUnit:'daily total female births',sourceVintage:'Public full-file export acquired at the recorded retrieval time; historical vintage unverified.'};
  await define('partition',partition);await execute('partition');
  await check('Practice profile without disclosure allowances',()=>execute('profile'));
+ await check('partition and role changes refused after disclosure',async()=>{
+  const current=await call('tournamentai_preparation_inspect',{view:'study',id:studyId});
+  for(const changed of [{...partition,practiceEnd:'1959-04-01'},{...partition,timeColumn:'Births',targetColumn:'Date'}]){
+   await s.call('tournamentai_preparation_define',{workspaceId:wid,operationId:randomUUID(),action:'partition',studyId,expectedRevision:current.revision,definition:changed},true);
+  }
+  return {profileBeforePartitionRefused:true,postDisclosureChangesRefused:2};
+ });
  const plan={schemaVersion:1,planVersion:1,title:'daily birth-count sequence',intent:'predict next daily birth-count reading',operations:[{type:'cast',column:'Date',as:'date',onInvalid:'null'},{type:'cast',column:'Births',as:'number',onInvalid:'null'},{type:'sort',columns:[{column:'Date',direction:'asc',as:'date'}]}],expectedOutput:{keyColumns:['Date'],timeColumn:'Date',valueColumn:'Births',groupColumns:[],expectedGranularity:'day'},rationale:[],assumptions:[],warnings:[]};
  await define('plan',plan);await execute('practice');
  const finalized=await check('sealed three-stage finalization',()=>execute('finalize'));
@@ -73,5 +82,5 @@ try{
  await check('archive verification',async()=>{const v=await s.run('archive-verify');assert.equal((v.verification??v.verify).complete,true,JSON.stringify(v));return v;});
  evidence.passed=true;
 }catch(e){console.error('WORKFLOW ERROR',e);throw e;}finally{
- try{await s.close();}catch(e){console.error('CLEANUP ERROR',e);}fs.mkdirSync(path.join(s.bin,'../../phase8b-evidence'),{recursive:true});fs.writeFileSync(path.join(s.bin,'../../phase8b-evidence/workflow.json'),JSON.stringify(evidence,null,2));
+ try{await s.close();}catch(e){console.error('CLEANUP ERROR',e);}const out=process.env.TOURNAMENTAI_PHASE8E_EVIDENCE_DIR??path.join(s.bin,'../../phase8b-evidence');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'workflow.json'),JSON.stringify(evidence,null,2));
 }

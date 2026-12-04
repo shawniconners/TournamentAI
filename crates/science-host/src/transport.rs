@@ -787,12 +787,8 @@ async fn dispatch(
             {
                 return error("preparation_busy");
             }
-            if host.resident {
-                if let Err(code) = host.owner_shutdown(&host.instance) {
-                    return error(code);
-                }
-            } else {
-                host.cancel_all();
+            if let Err(code) = host.owner_shutdown(&host.instance) {
+                return error(code);
             }
             shutdown.store(true, Ordering::Release);
             json!({"ok":true,"status":host.snapshot()})

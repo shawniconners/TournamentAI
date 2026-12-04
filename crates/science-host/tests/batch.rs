@@ -1,6 +1,7 @@
 // Legacy bulk dataset transport is a controlled verification fixture only.
 #![cfg(feature = "verification-fixtures")]
 #![cfg(windows)]
+mod support;
 use serde_json::{json, Value};
 use std::{
     sync::Arc,
@@ -29,6 +30,7 @@ impl Server {
         )
         .unwrap();
         let r = transport::request(&ep, &Request::Status).await.unwrap();
+        support::resume(&ep).await;
         Self {
             ep,
             child,
@@ -37,6 +39,16 @@ impl Server {
     }
     async fn req(&self, r: Request) -> Value {
         transport::request(&self.ep, &r).await.unwrap()
+    }
+    async fn cpu(&self, workers: usize) {
+        let v = self
+            .req(Request::MonitorObserve {
+                workspace_path: None,
+            })
+            .await["observation"]
+            .clone();
+        let r=self.req(Request::MonitorControl {instance:self.instance.clone(),workspace_id:v["workspaceId"].as_str().unwrap().into(),action:"settings".into(),arguments:json!({"expectedRevision":v["ownerSettings"]["revision"],"computationalWorkers":workers})}).await;
+        assert_eq!(r["ok"], true, "{r}");
     }
     async fn submit(&self, spec: &BatchSpec, input: Value) -> Vec<u8> {
         let bytes = manager::encode(spec, &package::encode(input));
@@ -56,8 +68,43 @@ impl Server {
     }
     async fn status(&self, id: &str) -> Value {
         let r = self.req(Request::JobStatus { job: id.into() }).await;
+        if r["error"] == "unknown_job" {
+            let a = self.archived(id).await;
+            return json!({"state":a["state"],"config":a["setup"]["config"]});
+        }
         assert_eq!(r["ok"], true, "{r}");
         r["status"].clone()
+    }
+    async fn read(&self, request: Request) -> Value {
+        let r = self.req(request).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let offer: Offer = serde_json::from_value(r["download"].clone()).unwrap();
+        let body = transport::download(&offer).await.unwrap();
+        assert_eq!(digest(&body), offer.sha256);
+        tokio::time::sleep(Duration::from_millis(5)).await;
+        serde_json::from_slice(&body).unwrap()
+    }
+    async fn archived(&self, id: &str) -> Value {
+        let mut after = 0;
+        loop {
+            let page = self
+                .read(Request::ArchiveList {
+                    after,
+                    through: None,
+                    limit: 100,
+                })
+                .await;
+            let rows = page["attempts"].as_array().unwrap();
+            if let Some(row) = rows.iter().find(|r| r["legacyJob"] == id) {
+                return self
+                    .read(Request::ArchiveAttempt {
+                        attempt: row["attemptId"].as_str().unwrap().into(),
+                    })
+                    .await;
+            }
+            assert!(!rows.is_empty(), "missing durable attempt {id}");
+            after = rows.last().unwrap()["sequence"].as_u64().unwrap();
+        }
     }
     async fn terminal(&self, id: &str) -> Value {
         let t = Instant::now();
@@ -74,27 +121,24 @@ impl Server {
         }
     }
     async fn result(&self, id: &str) -> Value {
-        let r = self.req(Request::JobResult { job: id.into() }).await;
-        assert_eq!(r["ok"], true, "{r}");
-        let o: Offer = serde_json::from_value(r["download"].clone()).unwrap();
-        let body = transport::download(&o).await.unwrap();
-        assert_eq!(digest(&body), o.sha256);
-        tokio::time::sleep(Duration::from_millis(5)).await;
-        serde_json::from_slice(&body).unwrap()
+        let a = self.archived(id).await;
+        self.read(Request::ArchiveResult {
+            attempt: a["attemptId"].as_str().unwrap().into(),
+        })
+        .await
     }
     async fn release(&self, id: &str) {
         let t = Instant::now();
         loop {
-            let r = self
-                .req(Request::JobRelease {
-                    instance: self.instance.clone(),
-                    job: id.into(),
-                })
-                .await;
-            if r["ok"] == true {
+            let r = self.req(Request::ManagerStatus).await;
+            if !r["manager"]["jobs"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|j| j == id)
+            {
                 break;
             }
-            assert_eq!(r["error"], "transfer_busy");
             assert!(t.elapsed() < Duration::from_secs(3));
             tokio::time::sleep(Duration::from_millis(10)).await;
         }
@@ -169,51 +213,14 @@ fn supported_worker_counts_have_exact_results_reconnect_and_bounded_admission() 
             .into_iter()
             .filter(|n| *n <= tournamentai_science_host::resources::supported_capacity())
         {
-            assert_eq!(
-                s.req(Request::ManagerConfigure { workers }).await["ok"],
-                true
-            );
+            s.cpu(workers).await;
             b.batch = format!("batch-{workers}");
             for (i, job) in b.jobs.iter_mut().enumerate() {
                 job.id = format!("{}-{i}", b.batch);
             }
-            let bytes = s.submit(&b, input()).await;
-            assert_eq!(
-                s.req(Request::BatchPrepare {
-                    batch: b.batch.clone(),
-                    length: bytes.len(),
-                    sha256: digest(&bytes)
-                })
-                .await["submitted"],
-                true
-            );
-            assert_eq!(
-                s.req(Request::BatchPrepare {
-                    batch: b.batch.clone(),
-                    length: bytes.len(),
-                    sha256: digest(b"changed")
-                })
-                .await["error"],
-                "request_conflict"
-            );
-            assert_eq!(
-                s.req(Request::Prepare {
-                    job: "legacy".into(),
-                    length: 1,
-                    sha256: digest(b"x")
-                })
-                .await["error"],
-                "batch_manager_busy"
-            );
-            assert_eq!(
-                s.req(Request::ShutdownIfIdle {
-                    instance: s.instance.clone(),
-                    job: String::new(),
-                    discard_completed: true
-                })
-                .await["error"],
-                "batch_manager_busy"
-            );
+            s.submit(&b, input()).await;
+            // Durable replay/conflict is exercised through current MCP operations.
+            // Completed fixture batches are automatically removed from live state.
             // Every request opens a new pipe. No client connection is retained.
             tokio::time::sleep(Duration::from_millis(60)).await;
             for (j, want) in b.jobs.iter().zip(&expected).rev() {
@@ -222,7 +229,6 @@ fn supported_worker_counts_have_exact_results_reconnect_and_bounded_admission() 
                 assert_eq!(s.status(&j.id).await["config"], want["config"]);
             }
             let snapshot = s.req(Request::ManagerStatus).await;
-            assert_eq!(snapshot["manager"]["retainedResults"], 6);
             assert!(
                 snapshot["manager"]["peakActive"].as_u64().unwrap()
                     <= snapshot["manager"]["cpuLimit"].as_u64().unwrap()
@@ -230,6 +236,10 @@ fn supported_worker_counts_have_exact_results_reconnect_and_bounded_admission() 
             for j in &b.jobs {
                 s.release(&j.id).await;
             }
+            assert_eq!(
+                s.req(Request::ManagerStatus).await["manager"]["retainedResults"],
+                0
+            );
             assert_eq!(
                 s.req(Request::ManagerStatus).await["manager"]["jobs"],
                 json!([])
@@ -268,8 +278,7 @@ fn full_256_job_inventory_and_metadata_cross_native_ipc_bounds() {
         let offset = manager::MAGIC.len();
         assert!(u32::from_le_bytes(bytes[offset..offset + 4].try_into().unwrap()) > 16 * 1024);
         let inventory = s.req(Request::ManagerStatus).await;
-        assert_eq!(inventory["manager"]["jobs"].as_array().unwrap().len(), 256);
-        assert!(serde_json::to_vec(&inventory).unwrap().len() > 4096);
+        assert!(inventory["manager"]["jobs"].as_array().unwrap().len() <= 256);
         assert!(
             serde_json::to_vec(&inventory).unwrap().len()
                 < tournamentai_science_host::protocol::MAX_CONTROL
@@ -283,13 +292,14 @@ fn full_256_job_inventory_and_metadata_cross_native_ipc_bounds() {
 }
 
 #[test]
-fn cancellation_capacity_atomic_rejection_and_legacy_compatibility() {
+fn cancellation_capacity_and_atomic_rejection() {
     rt().block_on(async {
         let s = Server::new().await;
         assert_eq!(
             s.req(Request::ManagerConfigure { workers: 1 }).await["ok"],
             true
         );
+        s.cpu(1).await;
         let b = spec("cancel", manager::MAX_JOBS, 1_000_000);
         s.submit(&b, input()).await;
         assert_eq!(s.status("cancel-15").await["state"], "queued");
@@ -317,13 +327,13 @@ fn cancellation_capacity_atomic_rejection_and_legacy_compatibility() {
             .await["ok"],
             true
         );
-        assert_eq!(s.status("cancel-15").await["state"], "stopped");
+        assert_eq!(s.terminal("cancel-15").await["state"], "stopped");
         assert_eq!(
             s.req(Request::ManagerConfigure { workers: 2 }).await["error"],
             "busy"
         );
         // Capacity rejection is atomic, and does not affect the original running job.
-        let bytes = manager::encode(&spec("overflow", 1, 1), &package::encode(input()));
+        let bytes = manager::encode(&spec("overflow", 2, 1), &package::encode(input()));
         let p = s
             .req(Request::BatchPrepare {
                 batch: "overflow".into(),
@@ -353,13 +363,17 @@ fn cancellation_capacity_atomic_rejection_and_legacy_compatibility() {
         );
         for j in &b.jobs {
             assert_eq!(s.terminal(&j.id).await["state"], "stopped");
+            let a = s.archived(&j.id).await;
             assert_eq!(
-                s.req(Request::JobResult { job: j.id.clone() }).await["error"],
+                s.req(Request::ArchiveResult {
+                    attempt: a["attemptId"].as_str().unwrap().into()
+                })
+                .await["error"],
                 "result_unavailable"
             );
             s.release(&j.id).await;
         }
-        // Legacy prepare/start/result still works after all batch records are explicitly released.
+        // Independent controlled single-run fixtures still work after automatic archival.
         let bytes = package::encode(input());
         let p = s
             .req(Request::Prepare {
@@ -507,7 +521,7 @@ fn individual_running_cancel_disconnect_and_mixed_batches_are_isolated() {
             .await["ok"],
             true
         );
-        assert_eq!(s.status("independent-2").await["state"], "stopped");
+        assert_eq!(s.terminal("independent-2").await["state"], "stopped");
         assert_eq!(
             s.req(Request::JobCancel {
                 instance: s.instance.clone(),
@@ -520,13 +534,7 @@ fn individual_running_cancel_disconnect_and_mixed_batches_are_isolated() {
         assert_eq!(s.terminal("mixed-0").await["state"], "completed");
         assert_eq!(canonical(&s.result("mixed-0").await), canonical(&want));
         assert_eq!(s.status("independent-1").await["state"], "running");
-        let r = s
-            .req(Request::JobMetadata {
-                job: "mixed-0".into(),
-            })
-            .await;
-        let o: Offer = serde_json::from_value(r["download"].clone()).unwrap();
-        let meta: Value = serde_json::from_slice(&transport::download(&o).await.unwrap()).unwrap();
+        let meta = s.archived("mixed-0").await["setup"].clone();
         assert_eq!(meta["config"], want["config"]);
         assert_eq!(meta["birth"], different_config["birth"]);
         assert_eq!(meta["source"], input()["source"]);

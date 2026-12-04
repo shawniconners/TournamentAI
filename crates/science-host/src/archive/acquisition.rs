@@ -164,10 +164,7 @@ impl Archive {
             previous
                 .map(|hash| self.read_hash(&hash).and_then(|b| parse(&b)))
                 .transpose()?
-                .is_some_and(|m| {
-                    !m["publicFileFormat"].is_null()
-                        && m["publicFileFormat"] != json!(job.definition.format)
-                })
+                .is_some_and(|m| m["publicFileFormat"] != json!(job.definition.format))
         } else {
             false
         };
