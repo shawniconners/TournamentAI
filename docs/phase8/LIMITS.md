@@ -26,11 +26,14 @@ population coverage, historical availability, source truth or global blindness.
 Headers, complete URLs and bodies remain private; ordinary acquisition metadata
 exposes measured bytes, hashes, timestamps, constant errors and source origin.
 
-The full schema, hostile-network, installer and extended-operation matrices remain
-separate 8E–8H acceptance work. These bounds do not claim support beyond the tested
-Windows host or processor group.
+Scientific, hostile-network, archive and intervention checks are recorded in
+[Phase 8E](PHASE8E.md). Clean-machine installation and extended operation remain
+8G/8H gates. These bounds do not claim support beyond the tested Windows host or
+processor group.
 
 A new snapshot's declared public-file format is immutable manifest metadata. A later
 retrieval cannot change interpretation of the same bytes; conflicting format labels
-fail explicitly. Historical manifests without that marker keep their original
-parsing contract. This is covered by native provenance regression tests.
+fail explicitly. Missing format markers in a current workspace are corrupt and
+cannot be relabelled or reported ready. Historical datasets remain with their
+historical versions; no compatibility reader or migration is provided. Native
+provenance regression tests cover both format conflicts and missing markers.

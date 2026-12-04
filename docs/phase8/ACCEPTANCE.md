@@ -69,7 +69,7 @@ limit inventory. Do not begin 8B as part of closing 8A.
 
 Refined December 4: [Control Panel contract](CONTROL-PANEL.md) and
 [focused results/screenshots](PHASE8D-REFINEMENT.md) supersede the original graphical
-observation requirements. Stop before Phase 8E pending owner review.
+observation requirements. Owner acceptance authorized Phase 8E; its results are below.
 
 | ID | Exit criterion |
 | --- | --- |
@@ -84,6 +84,11 @@ observation requirements. Stop before Phase 8E pending owner review.
 | 8D-09 | Affected builds, focused control/lease/Decision checks, actual MCP/desktop walkthrough and main/Settings/Help screenshots pass. Full regression, fault matrices and clean-machine installation remain later gates. |
 
 ## Phase 8E Scientific security and reliability verification
+
+Completed on the declared development host; see [results, corrections and evidence](PHASE8E.md).
+Physical Windows sign-in/reboot and clean-machine first-user checks remain 8G;
+real model behavior remains 8F and 72-hour operation remains 8H. These are not
+implied by the deterministic engineering checks below.
 
 | ID | Exit criterion |
 | --- | --- |
@@ -158,5 +163,5 @@ that checkpoint and are now resolved by the owner; this does not rewrite past
 verification. Phase 8B results are recorded separately.
 
 Phase 8B schema-7 source/evidence remains historical. Phase 8C creates schema 8
-from scratch and Phase 8D creates schema 9; prior data stays with its prior
+from scratch, original Phase 8D creates schema 9 and its refinement creates schema 10; prior data stays with its prior
 version. See [Development policy](DEVELOPMENT-POLICY.md).

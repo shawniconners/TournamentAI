@@ -1,7 +1,7 @@
 # Human intervention and restart
 
-Implemented in [Phase 8D](PHASE8D.md). Broader fault and release timing matrices
-remain Phase 8E/8G requirements.
+Implemented in [Phase 8D](PHASE8D.md), with fault and timing verification in
+[Phase 8E](PHASE8E.md). Physical sign-in/reboot and first-user acceptance remain 8G.
 
 ## Control semantics
 

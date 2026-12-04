@@ -1,0 +1,2037 @@
+{
+  "schema": "tournamentai-phase8e-verification-v1",
+  "verifiedAt": "2026-12-04T09:57:47.012Z",
+  "implementationCommit": "433a6001a3c72087e968613f1fc96f6634c26211",
+  "baseline": "4139bbcef7a44cdd62e983637a3d349838be30c0",
+  "branch": "codex/phase8e-verification",
+  "published": false,
+  "released": false,
+  "installedRuntimeChanged": false,
+  "phase8fStarted": false,
+  "workspacePolicy": "fresh isolated temporary test workspaces; no migration or existing user-data edits",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.19.0",
+    "rust": "1.100.0",
+    "logicalProcessors": 16,
+    "preparationNode": "26.13.1"
+  },
+  "candidate": {
+    "directory": "target/phase8e/bin-final",
+    "build": "Normal optimized binaries built from the implementation working tree based on baseline; exact binaries identified by hashes, not a release claim.",
+    "binaries": [
+      {
+        "file": "tournamentai-mcp.exe",
+        "sha256": "d7769298650afcc23ad4b056242c854f2ce6210ac863c53031efdfa4ec0b036b",
+        "bytes": 5677568
+      },
+      {
+        "file": "tournamentai-science-cli.exe",
+        "sha256": "5106edc10c51b918cf8d366da7cc03fe543f4ce3a73460a52d6a73aa960669d6",
+        "bytes": 3383296
+      },
+      {
+        "file": "tournamentai-science-host.exe",
+        "sha256": "428eb27cafe4bdce2500630bb9111c995cfeefb4295aaf3a536bca3c6d0d6851",
+        "bytes": 10977792
+      }
+    ],
+    "preparationManifestSha256": "5074b397d4183189c7f2faf24f003f1818d3155c5c6acad330ad305db5d05e32"
+  },
+  "coverage": {
+    "8E-01": "passed: full versioned/reference/preparation gate and complete native/MCP/Player comparison, added native Exhibition numeric gate",
+    "8E-02": "passed: partition/role/lookahead/target/exposure checks",
+    "8E-03": "passed: exploratory qualification, full cohort commitments and sealed failure rules",
+    "8E-04": "passed: strict removed fields and private artifact/canary protections",
+    "8E-05": "passed: offline DNS/peer/URL/stream and live TLS/network gate; private redirect parser + actual DNS tested directly",
+    "8E-06": "passed: archive/disk fault/replay/crash/backup/restore fixtures",
+    "8E-07": "passed: leases, affinity, contained memory, parsers, queues and reservations",
+    "8E-08": "passed: real native/MCP boundary checks and annotations",
+    "8E-09": "passed: actual native controls, suspended preparation worker, both native child entry points, scientific interruption, queues and publication boundaries",
+    "8E-10": "passed for runtime/client/settings restart; physical Windows restart/sign-in explicitly deferred to 8G",
+    "8E-11": "passed: source/dependency inspection, normal protocol and current Control Panel/bridge checks"
+  },
+  "frozenScientificChanges": [],
+  "lockfileChanges": [],
+  "newRuntimeDependencies": [],
+  "deferred": [
+    {
+      "stage": "8F",
+      "checks": "actual model/client/provider behavior, optional Python SDK interoperability"
+    },
+    {
+      "stage": "8G/release",
+      "checks": "clean-machine installer, physical first-user/tray/window/sign-in/reboot, physical power-loss/storage behavior"
+    },
+    {
+      "stage": "8H",
+      "checks": "72-hour runtime and continuing AI investigations, sustained resource/fault sampling"
+    }
+  ],
+  "commands": [
+    "node tools/release/test-science.mjs (initial full gate; later additions run separately)",
+    "cargo test --offline --locked --release --manifest-path crates/science-host/Cargo.toml",
+    "cargo test --offline --locked --release --manifest-path crates/science-host/Cargo.toml --features verification-fixtures,durability-test --test archive --test lifecycle -- --test-threads=1 --nocapture",
+    "cargo test --offline --locked --release --manifest-path crates/science-host/Cargo.toml --features verification-fixtures --test batch -- --test-threads=1 --nocapture (five pass; corrected cancellation case run separately)",
+    "cargo test --offline --locked --release --manifest-path crates/science-host/Cargo.toml --features alloc-count --test memory --test local_memory -- --test-threads=1 --nocapture",
+    "cargo test --offline --locked --release --manifest-path crates/science-desktop-client/Cargo.toml -- --test-threads=1 --nocapture (TOURNAMENTAI_HOST_EXE=normal candidate)",
+    "cargo test --offline --locked --release --manifest-path crates/file-acquisition/Cargo.toml public_network_tls_peer_and_redirect_boundaries -- --ignored --nocapture",
+    "cargo test --offline --locked --release --manifest-path crates/science-host/Cargo.toml native_worker_entry_points_are_contained_while_waiting_for_input -- --ignored --nocapture (TOURNAMENTAI_HOST_EXE=normal candidate)",
+    "cargo test --offline --locked --release --manifest-path crates/gen0-v2/Cargo.toml human_stop -- --nocapture; equivalent reproduction-v2 human_stop check",
+    "cargo test --offline --locked --release --manifest-path crates/tennis-v9/Cargo.toml reconstructed_160751 -- --ignored --nocapture (private TAI_RALLY_FIXTURE); repeat with --features alloc-count",
+    "cargo test --offline --locked --release --manifest-path crates/tennis-v9/Cargo.toml ordinary_match_performance -- --ignored --nocapture",
+    "cargo build --offline --locked --release --manifest-path crates/exhibition-v1/Cargo.toml --example parity; node tests/parity/scripts/check-exhibition-parity.mjs",
+    "TOURNAMENTAI_BIN=normal candidate: node tools/production-mcp/tests/runtime.mjs; parity.mjs; clients.mjs; node tools/phase8c/decisions.mjs; node tools/phase8b/workflow.mjs",
+    "npm run test:panel; npx tsc --noEmit; cargo check --offline --locked --release --manifest-path src-tauri/Cargo.toml",
+    "cargo tree --offline --locked --edges normal for science-host, production-mcp and src-tauri; source/bridge/protocol review; git diff --check"
+  ],
+  "rawLogsDirectory": "target/phase8e",
+  "logs": [
+    {
+      "file": "acquisition-offline-3.log",
+      "sha256": "f1129336737cef50789656d7de84fc4801e418750a1fd445ac82616818cb01b6",
+      "bytes": 1422,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 1
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "application-api-3.log",
+      "sha256": "96c3831942f62ab4740c86bf08591274a0183731258959ee1be6c322c8df239e",
+      "bytes": 1515,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "archive-lifecycle-3.log",
+      "sha256": "c5dac3549949adc2a5ed0dbf4704cd6c78271fcd708469565694491214f8342e",
+      "bytes": 4230,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "batch-3.log",
+      "sha256": "938f98e91bec279011335abf5df264c8f7b25dc65156e16d2ff0f8ab5e587d09",
+      "bytes": 2294,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 2,
+          "failed": 4,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Obsolete retained-live-state and immediate-stop assertions."
+    },
+    {
+      "file": "batch-4.log",
+      "sha256": "f06e5dae230442e0b838b2a92376f8907388acbf325a9912de1216f2efdacc9f",
+      "bytes": 1316,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 5,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Prototype worker setting was incorrectly assumed to configure owner CPU."
+    },
+    {
+      "file": "batch-5.log",
+      "sha256": "b3c699f2396b53d4b6607c9620f127b325d7bc9b93e429a9f87d0891ed140105",
+      "bytes": 1294,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 5,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Test waited for automatic release before triggering new admission; corrected case passed separately."
+    },
+    {
+      "file": "batch-cancellation-6.log",
+      "sha256": "0516494f7b36ca74e97b63f43308745edff072e35a245ab45ade2f27d54aaa73",
+      "bytes": 551,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passing correction to batch-5.log"
+    },
+    {
+      "file": "build-3.log",
+      "sha256": "46a7e4b119268fd164efea180d2383f99545f81f343d298720935f284b956ad2",
+      "bytes": 363,
+      "disposition": "superseded; preserved",
+      "correction": "Verification driver used an incorrect MCP manifest path; corrected to tools/production-mcp/Cargo.toml."
+    },
+    {
+      "file": "build-final.log",
+      "sha256": "6c239e0a8117939126d043924108e506d39689f60eb097b13a0c818b80efd221",
+      "bytes": 1301,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "build-mcp-3.log",
+      "sha256": "e31adae4ddb1d08037a517338b0c33c3f4300a90d51980c5cf4e495c8b2509eb",
+      "bytes": 656,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "client-final.log",
+      "sha256": "480f5de2ee1e7015ee9417ee7a9523297fd9905ec8f065edf187664554edbf4f",
+      "bytes": 2305,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "client-unit-3.log",
+      "sha256": "f834f90a41a4853fba96ee151133fb6554b8ce99b725efd03870ffe7345ad275",
+      "bytes": 793,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "controls-1.log",
+      "sha256": "cc2624bf7f7f6d8b178e00db8eb68354fdb34408550d1da75e5890d85c479836",
+      "bytes": 2441,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "FAILED",
+          "passed": 0,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Test suspended child before affinity setup; wait for configured affinity. Also closed actual creation/containment gap."
+    },
+    {
+      "file": "controls-3.log",
+      "sha256": "a0e7d02a0b006d3ae7203d962d37d076c8b9db47517bef6fc13c683b363f3d09",
+      "bytes": 1606,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "decisions-3.log",
+      "sha256": "25b7925bec1a6fb59b1e3f3cbdd6b39caa4d1c4fef91ef304fdb0897d5643efc",
+      "bytes": 289,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "decisions-final.log",
+      "sha256": "76ae2896bd444343950da496f02ee6b7a201b418c4af87780523fd9bf2776c69",
+      "bytes": 289,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "exhibition-parity.log",
+      "sha256": "9ae193c9244e2129a42334100b03562a4fd2013d37398b5676e8221526ea5809",
+      "bytes": 425,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "host-dependencies.log",
+      "sha256": "7abd339e65011e2dd0847cb6be3a4a036565d4662c17c476ede50893be099c6c",
+      "bytes": 9639,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "host-final-2.log",
+      "sha256": "b2fb52c2555e11eef82fe5bd489b1880615b8ca3a6b300ec703fc623d301a444",
+      "bytes": 9448,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 55,
+          "failed": 0,
+          "ignored": 1
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "host-final.log",
+      "sha256": "c0244909a4d85c155fc9fce1e5fc2bf54da9c57cf1c29660edbdb7ca668601c7",
+      "bytes": 8578,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 55,
+          "failed": 0,
+          "ignored": 1
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "FAILED",
+          "passed": 1,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "New regression fixture ID exceeded the retained endpoint bound; shortened fixture ID."
+    },
+    {
+      "file": "host-memory-3.log",
+      "sha256": "91653e215b5cad1b450d7fa0cb2693599d9953c4268b8beef37f14c68a6780c4",
+      "bytes": 2921,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "host-normal-1.log",
+      "sha256": "ab5ff4dea9affa1acdf3e16d0739a35d2f92ae3ff3c52c7abacfc527fc1c3579",
+      "bytes": 7798,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 50,
+          "failed": 4,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Stale removed-table/schema/shutdown assertions and malformed-format regression; corrected tests and format refusal."
+    },
+    {
+      "file": "host-normal-2.log",
+      "sha256": "014a1fe60e98efbb732b1a47f86888815f8f981789d5c973a2035fcc8bd664c6",
+      "bytes": 9095,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 54,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "host-normal-3.log",
+      "sha256": "a65f9251b44d64667077025b125113b7a14f31efa437c0e72235fa46f510c182",
+      "bytes": 9205,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 55,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "initialization-stop-3.log",
+      "sha256": "6bd73e03fceccf5f0fbb3b6b8b52d5655ee207dc0b5626d0d1c6b7ea48f31f86",
+      "bytes": 1197,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-clients-1.log",
+      "sha256": "5902f67f868754d717d26ecfcef30d8d7e93c52ba6971d934d4ec2af333e54ee",
+      "bytes": 1269,
+      "disposition": "superseded; preserved",
+      "correction": "Locked engineering SDK dependencies missing; restored test dependencies."
+    },
+    {
+      "file": "mcp-clients-2.log",
+      "sha256": "2cb1391c40bc137180b3af039e857a18f84a8c839d644e222717e3f1410d4d58",
+      "bytes": 110,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-clients-3.log",
+      "sha256": "2cb1391c40bc137180b3af039e857a18f84a8c839d644e222717e3f1410d4d58",
+      "bytes": 110,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-clients-final.log",
+      "sha256": "2cb1391c40bc137180b3af039e857a18f84a8c839d644e222717e3f1410d4d58",
+      "bytes": 110,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-dependencies.log",
+      "sha256": "54ac0dbe841df7b3c7b1128e50b8d6a726b39cde7b2a97bc4d5d55931ec8ef20",
+      "bytes": 12599,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-parity-1.log",
+      "sha256": "4ec3bd2208f16e88f9f1f0bbd9c20725d0419f9f0940b8c6c6e40d38d4ba80fe",
+      "bytes": 156,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-parity-3.log",
+      "sha256": "4ec3bd2208f16e88f9f1f0bbd9c20725d0419f9f0940b8c6c6e40d38d4ba80fe",
+      "bytes": 156,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-parity-final.log",
+      "sha256": "4ec3bd2208f16e88f9f1f0bbd9c20725d0419f9f0940b8c6c6e40d38d4ba80fe",
+      "bytes": 156,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-runtime-1.log",
+      "sha256": "a2d50cbbe4748b7fffe2497e7ff430730651732522f46fec2bf40dc0112755f4",
+      "bytes": 711,
+      "disposition": "superseded; preserved",
+      "correction": "Cancellation request was incorrectly equated with confirmed stop; bounded poll added."
+    },
+    {
+      "file": "mcp-runtime-2.log",
+      "sha256": "2fa29de6e7f317444726c35568bf4ffcdccc36e0d1de017dac2ea14fd7c2ff24",
+      "bytes": 651,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-runtime-3.log",
+      "sha256": "fed78018931b8dfaf9aeb65a97d02c247074d6c33043934dd4d41caff03af0a7",
+      "bytes": 766,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-runtime-final.log",
+      "sha256": "fed78018931b8dfaf9aeb65a97d02c247074d6c33043934dd4d41caff03af0a7",
+      "bytes": 766,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "mcp-unit-3.log",
+      "sha256": "5daf75dca411c87e06fe33f0dc8761e7696d89a146cca467eedab24ee77c1d7a",
+      "bytes": 551,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "native-children-3.log",
+      "sha256": "62bc6fba12caca679374a5823aefd2cb6645fa5389a05e844e148c9868d1c6e8",
+      "bytes": 3134,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "native-children-final.log",
+      "sha256": "d2a12d2ecae7429a4ef16b8bb056ab2736a75d8b49cd333fb26d4c4117eba18c",
+      "bytes": 3001,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "native-fixtures-1.log",
+      "sha256": "daf9f25c7bdf77b377815d1196cf318480047210d60649dd04dafee61482e704",
+      "bytes": 1409,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 3,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Obsolete manual terminal unload assertion; now verify archive and automatic live release."
+    },
+    {
+      "file": "network-1.log",
+      "sha256": "6ebddc11b196ab338ab6681f9be693288d18bb6c02d349296fd35996a57f373b",
+      "bytes": 2692,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 0,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "External bad-certificate reachability control timed out; bounded test-only retries."
+    },
+    {
+      "file": "network-2.log",
+      "sha256": "55d75f87bb524e56849fd715dea6783db543105bf73018eb1c16395a5a7cbfee",
+      "bytes": 2070,
+      "rustGroups": [
+        {
+          "result": "FAILED",
+          "passed": 0,
+          "failed": 1,
+          "ignored": 0
+        }
+      ],
+      "disposition": "superseded; preserved",
+      "correction": "Public fixture server refused off-site redirect; use production redirect parser plus real private DNS."
+    },
+    {
+      "file": "network-3.log",
+      "sha256": "a8a24209763891a147a62ac0fbf883f7bb40e338cfffa3ebf3ce1beb89110aa9",
+      "bytes": 1387,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "paired-performance-1.log",
+      "sha256": "1a6ece419c9fed955653452e480492dfbde5c3af1bdfd1caa797f5d0274ac86d",
+      "bytes": 1445,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "panel-3.log",
+      "sha256": "02950376987721ad0d67b9f3fa4ad1466f5be6e322293a6022f508d35361c6d6",
+      "bytes": 245,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "panel-dependencies.log",
+      "sha256": "d881fd51cb34ff4011364d11eee2a4a54270cd82a53fc8668e0103581afae0e9",
+      "bytes": 19508,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "panel-native-final.log",
+      "sha256": "2ebd5db57166501c995b3eb1f907b83de9b78cc48a41f4efb054abc82028546e",
+      "bytes": 8131,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "private-rally-1.log",
+      "sha256": "c89eabe905cc1219a4ce645c84951f9c2e26cd54062151380b91852b77bf3484",
+      "bytes": 1371,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "private-rally-memory-1.log",
+      "sha256": "cb51892cf228f64ec2e81da27ca7de29cc1c5ca2675133dd786c51e201cb0c5a",
+      "bytes": 949,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "public-workflow-1.log",
+      "sha256": "e0d24c988827d76eae002e66e87db0be8bda8cff4645497df422b6af96a0c1e7",
+      "bytes": 824,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "public-workflow-3.log",
+      "sha256": "8e27d60495826d4643e1e66a9355017dff1d93dd1ee9e93809791ce9693b1301",
+      "bytes": 882,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "public-workflow-final.log",
+      "sha256": "2057abf12a540bc0a448d28875dd15de1d6f6e9349cfebaa958b2e562d901cb6",
+      "bytes": 882,
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "reproduction-stop-3.log",
+      "sha256": "9597cf523a11df50b8f6b25108f4a6822e1fe2bdde2eec6f560b543bff1ff3a3",
+      "bytes": 979,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "science-1.log",
+      "sha256": "6a6dbe7f4c37a4c86cf756cde897b035c230fd25f780fd08e7604a83d336d704",
+      "bytes": 24498,
+      "rustGroups": [
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 7,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 2
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "disposition": "passed; scope stated in report"
+    },
+    {
+      "file": "typescript-3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "disposition": "passed; scope stated in report"
+    }
+  ],
+  "reports": {
+    "mcp-runtime.json": {
+      "sha256": "7bcf47ca789f166642151760c5726cd7173e95321f8b0d4ecfedb73c26ef4cb6",
+      "bytes": 846,
+      "result": {
+        "schema": "phase8e-mcp-runtime",
+        "passed": true,
+        "checks": [
+          "strict discovery/output schemas and truthful read/write/remote annotations; no authorization or owner controls",
+          "retired flags/fields, wrong workspace and oversized query rejected through actual MCP",
+          "paused admission, durable replay/conflict, optional Decision, queued cancellation without execution",
+          "CPU lease cap, live progress, responsive cancellation/no partial Champion and fresh original-spec retry",
+          "bounded honest receipts, complete metadata pagination, query-bound cursors and automatic terminal archival",
+          "four-batch/256-job physical queue bounds, atomic overflow refusal and never-started work stopped by shutdown",
+          "reconnect persistence, paused restart, negotiated wire versions and read/discovery never launching runtime"
+        ]
+      }
+    },
+    "cross-path.json": {
+      "sha256": "56b38725c7932001af91032b040d0913bb330eff5fb1afce0593b2b5ff550e38",
+      "bytes": 255,
+      "result": {
+        "schema": "phase8e-cross-path-science",
+        "passed": true,
+        "resultAndFullPlayerIdentical": true,
+        "standaloneV8Identical": true,
+        "onlyExcludedField": "elapsedMs",
+        "resultHash": "17645ea2afc8ff1b1583fa5fc870c0d834cb3f20a7b4f13bb79d66c2231ee8c1"
+      }
+    },
+    "independent-sdks.json": {
+      "sha256": "e73b5e840a3e9adefa9d3c0daeb366932c5f4bcc591c1593dfabad3f97903ccf",
+      "bytes": 1771,
+      "result": {
+        "schema": "tournamentai-phase8e-independent-sdks",
+        "date": "2026-12-04T09:49:29.429Z",
+        "passed": true,
+        "clients": [
+          {
+            "client": "Official TypeScript SDK",
+            "version": "1.32.2",
+            "connections": [
+              {
+                "tools": 21,
+                "protocol": {
+                  "name": "tournamentai-mcp",
+                  "version": "0.1.0"
+                },
+                "workspaceId": "5c2729d1cbfb96b1d4230c634b45e52aa0084d3604cf39a5ae511eacb449b283",
+                "runtimeInstanceId": "293b18ba960bfb03ddbfdc5d414e2944b9c445f9357e0a3d0d0fe51fe27fc7b7"
+              },
+              {
+                "tools": 21,
+                "protocol": {
+                  "name": "tournamentai-mcp",
+                  "version": "0.1.0"
+                },
+                "workspaceId": "5c2729d1cbfb96b1d4230c634b45e52aa0084d3604cf39a5ae511eacb449b283",
+                "runtimeInstanceId": "293b18ba960bfb03ddbfdc5d414e2944b9c445f9357e0a3d0d0fe51fe27fc7b7"
+              }
+            ],
+            "passed": true
+          },
+          {
+            "client": "Official TypeScript SDK",
+            "version": "2.4.0",
+            "connections": [
+              {
+                "tools": 21,
+                "protocol": {
+                  "name": "tournamentai-mcp",
+                  "version": "0.1.0"
+                },
+                "workspaceId": "5c2729d1cbfb96b1d4230c634b45e52aa0084d3604cf39a5ae511eacb449b283",
+                "runtimeInstanceId": "293b18ba960bfb03ddbfdc5d414e2944b9c445f9357e0a3d0d0fe51fe27fc7b7"
+              },
+              {
+                "tools": 21,
+                "protocol": {
+                  "name": "tournamentai-mcp",
+                  "version": "0.1.0"
+                },
+                "workspaceId": "5c2729d1cbfb96b1d4230c634b45e52aa0084d3604cf39a5ae511eacb449b283",
+                "runtimeInstanceId": "293b18ba960bfb03ddbfdc5d414e2944b9c445f9357e0a3d0d0fe51fe27fc7b7"
+              }
+            ],
+            "passed": true
+          }
+        ]
+      }
+    },
+    "exhibition-parity.json": {
+      "sha256": "f468fc15989f43c71cb38c08239ba1124af0a473fbb61a782d72bc4230255615",
+      "bytes": 1477,
+      "result": {
+        "schema": "phase8e-exhibition-reference-parity",
+        "passed": true,
+        "numericCases": 36,
+        "malformedCases": 4,
+        "sourceHashes": {
+          "src/lib/exhibition/evaluator.ts": "a08fb14ea4452a34d1e208f14eaef6a668ad07efa14204c404353aa5d5a78fc8",
+          "src/lib/engine/player.ts": "877466396d32818128b8ec9fd70d6628673f3779c5c4e346daf01f5c926ecac0",
+          "src/lib/racket/felt.ts": "599133f1d047d7e245c51ce4fb5d4f98d34c434ac0569e418d318bef42f6f614",
+          "src/lib/engine/random.ts": "87dd9e54f886900d4d517f0f98e43ba97209beb2060d34ca2c5d3f5505659457",
+          "src/lib/engine/initialization.ts": "a1a7ae2cd84d3b2e34e6cae1167bf7e56ea4250f2562d0f37724cb03f3438b75",
+          "src/lib/engine/weights.ts": "7123ffda03265586c79bf6c434843cc6f35fb136650252e3ec6e76f39c94f7f5",
+          "src/lib/engine/population.ts": "403eccb39a2bae2508169c0e3ca0ddc73e28eaf79cfd3dc3f66b2e3c572792fc",
+          "src/lib/tournament/validation.ts": "39eb4d0c93b15574d3be34d6da18d36dc937626c9b23eaf2023346f582d2e53c",
+          "src/lib/tournament/tennis.ts": "b4cb5b7d6d55210e21ba5ff226b593fef956a47e7aeb3b1c55b5e527404b6840",
+          "src/lib/tournament/types.ts": "a53e8f73dd4b00b88bb11f2057ad35ef43270e32820b76e3defcc095e3aa7990",
+          "src/lib/tournament/placement.ts": "f25c128cdab493f77b7538c4f3917ddfbf286d01bde81ce8ec0f5cf0f233f72d",
+          "src/lib/universe/spec.ts": "3f84f6ed8f8602eade53aaa27ccf51bd9c2218a487726154c09dc32a7f89d769"
+        },
+        "completeSummariesSha256": "dba5268372bb21dc4126190a0b2be4e786f4096efd5cdd5e01acb98046689378"
+      }
+    },
+    "workflow.json": {
+      "sha256": "633b99bbee001ced46bd9d04f11a3a55c775720726c07d668f2c85e3c53e5700",
+      "bytes": 21647,
+      "result": {
+        "phase": "8B",
+        "checks": [
+          {
+            "name": "old connection descriptors and permission switches fail closed",
+            "result": {
+              "version": 2,
+              "tools": 21,
+              "retiredDescriptorsRejected": 4
+            }
+          },
+          {
+            "name": "complete public file without grants",
+            "result": {
+              "acquiredAt": 1796377831581,
+              "bodySha256": "7a0c1bdb32d68f7fa359e561a4f7e1fe8fb2fc26a1ea624a434a97a63735dd72",
+              "bytes": 6220,
+              "completeTransfer": true,
+              "externalExposure": "unknown",
+              "privateProvenanceArtifact": "8464f94b7a2b2f0bfd03cb47312e830a5e3054c0bafcfcde85906b7127770553",
+              "recordedAt": "2026-12-04T09:50:31.627Z",
+              "scientificCoverage": "unverified",
+              "snapshotId": "7a0c1bdb32d68f7fa359e561a4f7e1fe8fb2fc26a1ea624a434a97a63735dd72",
+              "sourceOrigin": "https://raw.githubusercontent.com"
+            }
+          },
+          {
+            "name": "Practice profile without disclosure allowances",
+            "result": {
+              "attemptId": "9857d3c6e39ea5d74c61e1b8ed26dbea2eb252cc9e0987537249a5c8d297b45a",
+              "decisionId": null,
+              "error": null,
+              "errorClass": null,
+              "measurement": {
+                "childCpu100ns": 937500,
+                "configuredCommittedBytes": 1073741824,
+                "diagnosticBytes": 0,
+                "diagnosticsRetained": false,
+                "elapsedMs": 352,
+                "exitCode": 0,
+                "final": true,
+                "peakCommittedBytes": 31256576,
+                "peakWorkingSetBytes": 37912576,
+                "scope": "one preparation worker job; CPU user plus kernel, excludes runtime; committed memory is not working set"
+              },
+              "pollAfterMs": 1000,
+              "result": {
+                "identities": "1eb82338f6c5e3c108613560cfe3afa02eaf0159abca346a97d275730aa298c7",
+                "partition": "aa79b1d8d7fdbab20383608395ea463de2e7557f596a836407b3b73d9bb917c1",
+                "profile": "3891e40e2a81e6510a66577b9bf9f65dcd38441fa292b7c6a609c594ee457c4c"
+              },
+              "retryOf": null,
+              "state": "completed",
+              "studyId": "ba2a7cb5f1da9a01e646b78a69be09ae178592758eddd4eb0ffb91c68280ba3b",
+              "task": "profile",
+              "workerAliveIsScientificProgress": false
+            }
+          },
+          {
+            "name": "partition and role changes refused after disclosure",
+            "result": {
+              "profileBeforePartitionRefused": true,
+              "postDisclosureChangesRefused": 2
+            }
+          },
+          {
+            "name": "sealed three-stage finalization",
+            "result": {
+              "attemptId": "f0a68b55ef7c95e56aef6159b760b6dcb9e1f8052cc03b3d1fdbfb2ba3eadaf7",
+              "decisionId": null,
+              "error": null,
+              "errorClass": null,
+              "measurement": {
+                "childCpu100ns": 1093750,
+                "configuredCommittedBytes": 1073741824,
+                "diagnosticBytes": 0,
+                "diagnosticsRetained": false,
+                "elapsedMs": 463,
+                "exitCode": 0,
+                "final": true,
+                "peakCommittedBytes": 33423360,
+                "peakWorkingSetBytes": 42160128,
+                "scope": "one preparation worker job; CPU user plus kernel, excludes runtime; committed memory is not working set"
+              },
+              "pollAfterMs": 1000,
+              "result": {
+                "championship": "2fc9f172665e2b639ce9eafc0346a6d0f09e29b9d5d8b61e68a1b5ed4bf8a792",
+                "championship-dataset": "68b3e97ca26b69094e75fb962b373ae2388410511cd524e7dafe8bacfcf6ed2f",
+                "championship-reconciliation": "113e44fc2766801acafa4e3bb6f18925a5f1bccfca74f5b12a02873a46dfac71",
+                "exhibition": "8ecf821a28b54533044b98d570e9910686bedce7ac0fda644cc75ecf8d8024b8",
+                "exhibition-dataset": "79cecda98afbb63706d4c9da24f23feca7c4487888b8418d6ee0417e9cf393ca",
+                "exhibition-reconciliation": "7b0bf6bef76ce2cbff242c16f9580a871e5012ac2266da2b0d2b2c44dbd49ce9",
+                "hopper": "a39ef01ecca4200a3e2be20160637532f15e62e28244d9099122376838be51fd",
+                "identities": "1eb82338f6c5e3c108613560cfe3afa02eaf0159abca346a97d275730aa298c7",
+                "partition": "aa79b1d8d7fdbab20383608395ea463de2e7557f596a836407b3b73d9bb917c1",
+                "practice": "273d21d31a6f1a35bff294334b5ddaf266255e0d4e84d7faefa0637dc9749de5",
+                "practice-dataset": "f783f1970d0ae817478bb89ab607e4325bdaef08312c6bd78c05b5bd6cb0bbed",
+                "practice-reconciliation": "aab73555cac6e777edbb9e999636f88a201141fb4717c208ac166b2c141187a2",
+                "profile": "4e0cf1acf42441496c357aa2a076b3a4e43c81ea19f27d0140682078921bfad7",
+                "publication": {
+                  "frozenDatasetId": "39ce7035554b5252f38635430c22ea4e39e75a452cfbb3c842483c5cab553fd8",
+                  "hopperId": "5cbf821a45c4344999633090b540d809d260a5b780776446a4e051c4b48ec791",
+                  "nativeCompatibilityReason": null,
+                  "nativeProjection": {
+                    "commitment": "7a92cfb7a2239a7c265516d4856eb9d4ee8c400b5c056a91c3bb5513cc23198c",
+                    "datasetId": "41977fa4c9178ae9c75493367930539119eb344f104810f4cc8a8a5c63c8451e",
+                    "datasetVersionId": "129e241f0364d75d5ba3046913e52f2b3bf28e1a118fe425043438b8120125cc",
+                    "legacySnapshotId": "7a92cfb7a2239a7c265516d4856eb9d4ee8c400b5c056a91c3bb5513cc23198c"
+                  },
+                  "recipeId": "9f18d4c5cf711159e9d3aa3a6700d2ee1d6db44d5bc9dc216d87e443093a1433",
+                  "researchUse": "predictive"
+                }
+              },
+              "retryOf": null,
+              "state": "completed",
+              "studyId": "ba2a7cb5f1da9a01e646b78a69be09ae178592758eddd4eb0ffb91c68280ba3b",
+              "task": "finalize",
+              "workerAliveIsScientificProgress": false
+            }
+          },
+          {
+            "name": "grant-free Leagues and archived results",
+            "result": [
+              {
+                "attemptId": "338a591f819a063429d6e752889d1fff0bd9d425ea336150ead59c1d8d2ad5fc",
+                "championId": "4ee83b91bab633d50006048a31905faa872a9a480cb9111dbc14f82ee054b699",
+                "configuration": {
+                  "cycles": 1,
+                  "diversityPasses": 0,
+                  "hopperId": "ef55b0f4-ca00-431b-816b-31245f71f1e7",
+                  "seed": "11111111111111111111111111111111",
+                  "shape": {
+                    "codeLines": 4,
+                    "constants": 4,
+                    "variables": 4
+                  }
+                },
+                "createdAt": "2026-12-04T09:50:39.138Z",
+                "datasetVersionId": "129e241f0364d75d5ba3046913e52f2b3bf28e1a118fe425043438b8120125cc",
+                "decisionId": null,
+                "elapsedMs": null,
+                "error": null,
+                "experimentId": "344d432424b4e064bc63cca831b6e4373be63976dd6e0b7659a50bdc6646adb4",
+                "implementationId": "2b9632384ec62428c5b1324d12feb940cbbef34ae06d0f5f0409af4ecf767143",
+                "initialization": {
+                  "allocation": "hamilton-min1-even-subset-v1",
+                  "basis": "selected-practice-p95-absolute",
+                  "ceilingExponent": 2,
+                  "combinedPracticeP95Absolute": 52.05,
+                  "constants": [
+                    {
+                      "count": 1,
+                      "end": 1,
+                      "exponent": -7,
+                      "max": 1e-7,
+                      "min": -1e-7,
+                      "start": 0
+                    },
+                    {
+                      "count": 1,
+                      "end": 2,
+                      "exponent": -4,
+                      "max": 0.0001,
+                      "min": -0.0001,
+                      "start": 1
+                    },
+                    {
+                      "count": 1,
+                      "end": 3,
+                      "exponent": -1,
+                      "max": 0.1,
+                      "min": -0.1,
+                      "start": 2
+                    },
+                    {
+                      "count": 1,
+                      "end": 4,
+                      "exponent": 2,
+                      "max": 100,
+                      "min": -100,
+                      "start": 3
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "hopperId": "ef55b0f4-ca00-431b-816b-31245f71f1e7",
+                      "valueP95Absolute": 52.05
+                    }
+                  ],
+                  "variables": [
+                    {
+                      "count": 1,
+                      "end": 1,
+                      "exponent": -4,
+                      "max": 0.0001,
+                      "min": -0.0001,
+                      "start": 0
+                    },
+                    {
+                      "count": 1,
+                      "end": 2,
+                      "exponent": -2,
+                      "max": 0.01,
+                      "min": -0.01,
+                      "start": 1
+                    },
+                    {
+                      "count": 1,
+                      "end": 3,
+                      "exponent": 0,
+                      "max": 1,
+                      "min": -1,
+                      "start": 2
+                    },
+                    {
+                      "count": 1,
+                      "end": 4,
+                      "exponent": 2,
+                      "max": 100,
+                      "min": -100,
+                      "start": 3
+                    }
+                  ],
+                  "version": "multi-scale-v1",
+                  "workingCeiling": 100
+                },
+                "inputHash": "306dfef22489f4e59561b8725d5fd4d08eccf5112ffd536889f59a0f9d5423c3",
+                "leagueId": "20764e56261501a220f574c4238255ac7488618465f8c18629bce0a12ff85591",
+                "legacyJob": "exp-31641c59-10e1-4037-9152-4775653c17c1-0",
+                "live": null,
+                "progress": null,
+                "progressTimestampRecorded": false,
+                "result": {
+                  "championFingerprint": "375c64e70cee769793d3bdc53cc6b70f258cf6c9e66058ca6feeda188201840c",
+                  "championship": {
+                    "setScores": [
+                      {
+                        "games": [
+                          6,
+                          0
+                        ],
+                        "tiebreak": null
+                      },
+                      {
+                        "games": [
+                          6,
+                          0
+                        ],
+                        "tiebreak": null
+                      }
+                    ],
+                    "sets": [
+                      2,
+                      0
+                    ]
+                  },
+                  "completedCycles": 1,
+                  "integrity": "hashes and original scientific fingerprints verified; no independent replay",
+                  "matches": 3,
+                  "points": 144,
+                  "provenanceFingerprint": "97c3885c02a228e8aabff43e7c50d8c71352a66777e678f593557682f2966677",
+                  "runtimeErrors": 0,
+                  "shots": 360
+                },
+                "resultHash": "74e0ac44f4a061efdf8eda907304560ee925366a0bb355e9d8309671d49112ee",
+                "retryOf": null,
+                "scientificVersions": {
+                  "engine": "tai-engine-v8",
+                  "micro": "micro-league-v2",
+                  "tennis": "tai-tennis-v9"
+                },
+                "setup": null,
+                "setupHash": "a4657ca20fb9c04727da97a33425cb717b7d6916f9da0430490885148bcab289",
+                "state": "completed",
+                "workspaceId": "4ef0dfec9360f602a1f9bfac9a945a636920cad2328e16638dbadb8e057dfbf0"
+              },
+              {
+                "attemptId": "3162b79a25af030d1e66f88bd91fec1ddfc3b607e5bca144957bfacb8c1ab748",
+                "championId": "943cee2d02cc0e29db17b9753e8d849cfb97eb3d8822ff06e46146f50ebe90fb",
+                "configuration": {
+                  "cycles": 1,
+                  "diversityPasses": 0,
+                  "hopperId": "ef55b0f4-ca00-431b-816b-31245f71f1e7",
+                  "seed": "22222222222222222222222222222222",
+                  "shape": {
+                    "codeLines": 4,
+                    "constants": 4,
+                    "variables": 4
+                  }
+                },
+                "createdAt": "2026-12-04T09:50:39.138Z",
+                "datasetVersionId": "129e241f0364d75d5ba3046913e52f2b3bf28e1a118fe425043438b8120125cc",
+                "decisionId": null,
+                "elapsedMs": null,
+                "error": null,
+                "experimentId": "344d432424b4e064bc63cca831b6e4373be63976dd6e0b7659a50bdc6646adb4",
+                "implementationId": "2b9632384ec62428c5b1324d12feb940cbbef34ae06d0f5f0409af4ecf767143",
+                "initialization": {
+                  "allocation": "hamilton-min1-even-subset-v1",
+                  "basis": "selected-practice-p95-absolute",
+                  "ceilingExponent": 2,
+                  "combinedPracticeP95Absolute": 52.05,
+                  "constants": [
+                    {
+                      "count": 1,
+                      "end": 1,
+                      "exponent": -7,
+                      "max": 1e-7,
+                      "min": -1e-7,
+                      "start": 0
+                    },
+                    {
+                      "count": 1,
+                      "end": 2,
+                      "exponent": -4,
+                      "max": 0.0001,
+                      "min": -0.0001,
+                      "start": 1
+                    },
+                    {
+                      "count": 1,
+                      "end": 3,
+                      "exponent": -1,
+                      "max": 0.1,
+                      "min": -0.1,
+                      "start": 2
+                    },
+                    {
+                      "count": 1,
+                      "end": 4,
+                      "exponent": 2,
+                      "max": 100,
+                      "min": -100,
+                      "start": 3
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "hopperId": "ef55b0f4-ca00-431b-816b-31245f71f1e7",
+                      "valueP95Absolute": 52.05
+                    }
+                  ],
+                  "variables": [
+                    {
+                      "count": 1,
+                      "end": 1,
+                      "exponent": -4,
+                      "max": 0.0001,
+                      "min": -0.0001,
+                      "start": 0
+                    },
+                    {
+                      "count": 1,
+                      "end": 2,
+                      "exponent": -2,
+                      "max": 0.01,
+                      "min": -0.01,
+                      "start": 1
+                    },
+                    {
+                      "count": 1,
+                      "end": 3,
+                      "exponent": 0,
+                      "max": 1,
+                      "min": -1,
+                      "start": 2
+                    },
+                    {
+                      "count": 1,
+                      "end": 4,
+                      "exponent": 2,
+                      "max": 100,
+                      "min": -100,
+                      "start": 3
+                    }
+                  ],
+                  "version": "multi-scale-v1",
+                  "workingCeiling": 100
+                },
+                "inputHash": "306dfef22489f4e59561b8725d5fd4d08eccf5112ffd536889f59a0f9d5423c3",
+                "leagueId": "abcf3d35f8e488a561f2c5299d05a7c8934d55f48e81e48156f4683822b4db9c",
+                "legacyJob": "exp-31641c59-10e1-4037-9152-4775653c17c1-1",
+                "live": null,
+                "progress": null,
+                "progressTimestampRecorded": false,
+                "result": {
+                  "championFingerprint": "c92314b6b69ec56dd18e07de02a87751a1f279d7a5e3036580dff6e5a6b8cedc",
+                  "championship": {
+                    "setScores": [
+                      {
+                        "games": [
+                          6,
+                          0
+                        ],
+                        "tiebreak": null
+                      },
+                      {
+                        "games": [
+                          6,
+                          0
+                        ],
+                        "tiebreak": null
+                      }
+                    ],
+                    "sets": [
+                      2,
+                      0
+                    ]
+                  },
+                  "completedCycles": 1,
+                  "integrity": "hashes and original scientific fingerprints verified; no independent replay",
+                  "matches": 3,
+                  "points": 144,
+                  "provenanceFingerprint": "2967e0d1aca779f62bd7166ac78517915c7100357424fa34d1ad81cee315e623",
+                  "runtimeErrors": 0,
+                  "shots": 360
+                },
+                "resultHash": "131a2e4b5957ab4bf79ca5858fb4421b96ac1cac54a93bae089defa69a426854",
+                "retryOf": null,
+                "scientificVersions": {
+                  "engine": "tai-engine-v8",
+                  "micro": "micro-league-v2",
+                  "tennis": "tai-tennis-v9"
+                },
+                "setup": null,
+                "setupHash": "358e37fed8506a99598a900a34bfb4a6c476238918a89998c1b77bd0c75b373a",
+                "state": "completed",
+                "workspaceId": "4ef0dfec9360f602a1f9bfac9a945a636920cad2328e16638dbadb8e057dfbf0"
+              }
+            ]
+          },
+          {
+            "name": "whole Exhibition cohort and result read without permission",
+            "result": {
+              "baselineVersion": "exhibition-baselines-v1",
+              "candidateCount": 2,
+              "candidates": [
+                {
+                  "champion": {
+                    "count": 23,
+                    "exactHits": 0,
+                    "mae": 18.989130351854406,
+                    "rmse": 19.933380814072756
+                  },
+                  "championFingerprint": "375c64e70cee769793d3bdc53cc6b70f258cf6c9e66058ca6feeda188201840c",
+                  "championId": "4ee83b91bab633d50006048a31905faa872a9a480cb9111dbc14f82ee054b699",
+                  "controlsSpecificationHash": "4be6d1f1712b38f2f338d0451db5323557a60286040f12f4ce9e10df5f801cc4",
+                  "kind": "archived-champion",
+                  "originalFingerprints": [
+                    "175b194a798e1a94c5a764f46779bbbcb180da4310a1d0fbe870dea43dde125d",
+                    "099313b005a58e24cdd26d1007ddc40e3ea24d3bf9f680fb6e3824cf997f3d7c"
+                  ],
+                  "references": [
+                    {
+                      "losses": 0,
+                      "maeImprovementPct": 0,
+                      "meanPairedAbsoluteErrorDifference": 0,
+                      "meanPairedSquaredErrorDifference": 0,
+                      "metrics": {
+                        "count": 23,
+                        "exactHits": 0,
+                        "mae": 18.989130351854406,
+                        "rmse": 19.933380814072756
+                      },
+                      "name": "original/0",
+                      "rmseImprovementPct": 0,
+                      "ties": 23,
+                      "wins": 0
+                    },
+                    {
+                      "losses": 0,
+                      "maeImprovementPct": 98.2702047722567,
+                      "meanPairedAbsoluteErrorDifference": -1078.7784000065017,
+                      "meanPairedSquaredErrorDifference": -1245086.4107075923,
+                      "metrics": {
+                        "count": 23,
+                        "exactHits": 0,
+                        "mae": 1097.767530358356,
+                        "rmse": 1116.0124328959203
+                      },
+                      "name": "original/1",
+                      "rmseImprovementPct": 98.21387466425011,
+                      "ties": 0,
+                      "wins": 23
+                    },
+                    {
+                      "losses": 22,
+                      "maeImprovementPct": -201.2068952363113,
+                      "meanPairedAbsoluteErrorDifference": 12.684782525767451,
+                      "meanPairedSquaredErrorDifference": 334.16575763536554,
+                      "metrics": {
+                        "count": 23,
+                        "exactHits": 2,
+                        "mae": 6.304347826086956,
+                        "rmse": 7.94820187485687
+                      },
+                      "name": "lastValue",
+                      "rmseImprovementPct": -150.79107360281677,
+                      "ties": 0,
+                      "wins": 1
+                    },
+                    {
+                      "losses": 21,
+                      "maeImprovementPct": -219.0073002995801,
+                      "meanPairedAbsoluteErrorDifference": 13.036561136660369,
+                      "meanPairedSquaredErrorDifference": 353.2957077339507,
+                      "metrics": {
+                        "count": 23,
+                        "exactHits": 0,
+                        "mae": 5.952569215194039,
+                        "rmse": 6.636562585020433
+                      },
+                      "name": "visibleMean",
+                      "rmseImprovementPct": -200.35700799484567,
+                      "ties": 0,
+                      "wins": 2
+                    },
+                    {
+                      "losses": 19,
+                      "maeImprovementPct": -50.60344761815565,
+                      "meanPairedAbsoluteErrorDifference": 6.380434699680494,
+                      "meanPairedSquaredErrorDifference": 199.77445328753944,
+                      "metrics": {
+                        "count": 23,
+                        "exactHits": 0,
+                        "mae": 12.608695652173912,
+                        "rmse": 14.055789461688175
+                      },
+                      "name": "linearExtrapolation",
+                      "rmseImprovementPct": -41.81615958609166,
+                      "ties": 1,
+                      "wins": 3
+                    }
+                  ],
+                  "totalBalls": 23
+                }
+              ],
+              "comparisonVersion": "paired-descriptive-v1",
+              "evaluationId": "d3e27c2e80487f46ab2e3cef84507fee355ed7c9f893ec60ae43ba9f0098b534",
+              "interpretation": "Descriptive paired comparisons. Negative paired error difference favors the candidate; no independence, significance or predictive-superiority claim. Exposure is supplied separately from the authoritative archive.",
+              "metricVersion": "absolute-error-v1",
+              "nextOffset": 1,
+              "offset": 0,
+              "resultHash": "552b42d801a266e24f208fdc732cc91c4334b679c8b709de5e5184999e0c1134",
+              "totalBalls": 23,
+              "version": "native-exhibition-v1"
+            }
+          },
+          {
+            "name": "queued cancellation and fresh retry preserve original scientific inputs",
+            "result": {
+              "original": "0ccddaf06d9ed34ea5243dc6f4d17178fe5fef053d757e13f86533ad4e4cb6d2",
+              "neverStarted": "1c4f396d12b67a77197bb346dcd5162c8d76fc14ce6b317a0cbd5a8ddfa385ed",
+              "retry": "2d6197c049ee26759d519c73bb7fdd635542eeb99907271883667dc699b2b1d1",
+              "originalInputsPreserved": true
+            }
+          },
+          {
+            "name": "archive verification",
+            "result": {
+              "verification": {
+                "artifactCount": 79,
+                "catalogIntegrity": "ok",
+                "complete": true,
+                "issueCount": 0,
+                "issues": [],
+                "scientificReplayPerformed": false,
+                "stagingFiles": 0,
+                "workspaceId": "4ef0dfec9360f602a1f9bfac9a945a636920cad2328e16638dbadb8e057dfbf0"
+              }
+            }
+          }
+        ],
+        "workspace": "C:\\Users\\opus\\AppData\\Local\\Temp\\TournamentAI-8b-YEGhiC\\research",
+        "structure": {
+          "chronology": null,
+          "columnCount": 2,
+          "columns": [
+            "Date",
+            "Births"
+          ],
+          "format": "preparation-structure-v1",
+          "nextCursor": null,
+          "rowCount": 365,
+          "warnings": []
+        },
+        "passed": true
+      }
+    }
+  }
+}
