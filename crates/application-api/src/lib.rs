@@ -1,5 +1,6 @@
 //! Shared application operations. Tauri and CLI are adapters; the host admits work.
 #![cfg(windows)]
+#[cfg(feature = "verification-fixtures")]
 pub mod cached_input;
 pub mod paths;
 pub mod runtime;

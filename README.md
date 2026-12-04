@@ -2,14 +2,14 @@
 
 **An open-source scientific laboratory that AI agents can operate.**
 
-This unreleased development branch implements [Phase 8C Decisions](docs/phase8/PHASE8C.md).
+This unreleased development branch implements [Phase 8D Monitor and controls](docs/phase8/PHASE8D.md).
 **Development releases may require a new empty workspace.** Previous user-data,
 archive and configuration compatibility is not supported; existing data is never
 deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
 New acquisition uses complete public HTTPS files only. Scientific grants,
 credentials and arbitrary local imports are removed. The published installer below
-remains the earlier baseline. Persistent pause and the simplified Monitor await
-later reviewed phases.
+remains the earlier baseline. The simplified Monitor, persistent pause and bounded
+shutdown are implemented locally; comprehensive Phase 8E verification is pending.
 
 Created by [Shawn Conners](https://shawnconners.com).
 

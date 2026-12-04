@@ -1202,6 +1202,7 @@ dependencies = [
  "tournamentai-gen0-v2",
  "tournamentai-micro-league-v2",
  "tournamentai-science-host",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

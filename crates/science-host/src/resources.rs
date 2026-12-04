@@ -18,7 +18,6 @@ pub struct Computation {
 }
 struct ComputeState {
     settings: crate::owner_settings::Settings,
-    dispatch_paused: bool,
     science: usize,
     science_waiting: usize,
     evaluation: bool,
@@ -32,7 +31,9 @@ struct ComputeState {
 impl Default for Computation {
     fn default() -> Self {
         let cpus = supported_capacity();
-        Self::new(cpus, crate::owner_settings::Settings::initial(cpus), None)
+        let mut settings = crate::owner_settings::Settings::initial(cpus);
+        settings.paused = false; // Nonpersistent, isolated in-process hosts.
+        Self::new(cpus, settings, None)
     }
 }
 pub struct Lease {
@@ -53,7 +54,6 @@ impl Computation {
             activity: Arc::new(crate::observation::Tracker::default()),
             state: Mutex::new(ComputeState {
                 settings,
-                dispatch_paused: false,
                 science: 0,
                 science_waiting: 0,
                 evaluation: false,
@@ -80,23 +80,41 @@ impl Computation {
         s.science + s.preparation + usize::from(s.evaluation) + usize::from(s.acquisition)
     }
     fn full(&self, s: &ComputeState) -> bool {
-        s.dispatch_paused
+        s.settings.paused
             || Self::occupied(s) >= s.settings.computational_workers.min(self.supported)
     }
     pub fn admission_capacity(&self) -> usize {
         let s = self.state.lock().unwrap();
-        if s.dispatch_paused {
+        if s.settings.paused {
             0
         } else {
             s.settings.computational_workers.min(self.supported)
         }
     }
-    pub fn dispatch(&self, paused: bool) {
+    pub fn dispatch(&self, paused: bool) -> Result<(), &'static str> {
         let mut s = self.state.lock().unwrap();
-        s.dispatch_paused = paused;
+        let mut next = s.settings.clone();
+        next.paused = paused;
+        if let Some(store) = &self.store {
+            store
+                .persist(&next)
+                .map_err(|_| "pause_persistence_failed")?;
+            if !paused {
+                store
+                    .clear_pause_request()
+                    .map_err(|_| "pause_persistence_failed")?;
+            }
+        }
+        s.settings = next;
         self.changed.notify_all();
         drop(s);
         self.activity.invalidate();
+        Ok(())
+    }
+    pub fn clean_exit(&self) -> std::io::Result<()> {
+        self.store
+            .as_ref()
+            .map_or(Ok(()), |store| store.clean_exit())
     }
     pub fn monitor(&self, offset: usize, limit: usize) -> Result<Value, &'static str> {
         if limit == 0
@@ -113,7 +131,7 @@ impl Computation {
             if let Ok(s) = self.state.try_lock() {
                 *cached = Some(
                     self.activity
-                        .sample(self.settings_locked(&s), s.dispatch_paused),
+                        .sample(self.settings_locked(&s), s.settings.paused),
                 );
             }
         }
@@ -148,7 +166,7 @@ impl Computation {
                 .checked_add(1)
                 .ok_or("owner_settings_revision_limit")?,
             computational_workers: update.computational_workers,
-            preferred_acquisition_bytes: update.preferred_acquisition_bytes,
+            paused: s.settings.paused,
         };
         next.validate(self.supported)?;
         self.store
@@ -166,15 +184,14 @@ impl Computation {
     fn settings_locked(&self, s: &ComputeState) -> Value {
         let occupied = Self::occupied(s);
         let target = s.settings.computational_workers.min(self.supported);
-        json!({"settingsApi":1,"revision":s.settings.revision,"scope":self.store.as_ref().map_or("ephemeral-test",|s|s.scope),"mcpWritable":false,
+        json!({"settingsApi":2,"paused":s.settings.paused,"recovery":self.store.as_ref().and_then(|s|s.recovery),"revision":s.settings.revision,"scope":self.store.as_ref().map_or("ephemeral-test",|s|s.scope),"mcpWritable":false,
           "computation":{"systemLogicalCpus":self.system_cpus,"availableLogicalCpus":self.logical_cpus,"cpuCountSample":"runtime startup; available parallelism intersected with current processor-group process affinity","minimumCapacity":1,"supportedMaximum":self.supported,"implementationMaximum":self.supported,
             "capacityBasis":"available logical CPUs; on Windows limited to the current processor-group affinity mask; no fixed worker ceiling","crossProcessorGroupCapacity":false,
             "requestedCapacity":s.settings.computational_workers,"authorizedCapacity":target,"effectiveCapacity":target.max(occupied),"hardwareClamped":s.settings.computational_workers>self.supported,
             "occupiedSlots":occupied,"availableSlots":target.saturating_sub(occupied),"pendingReduction":if occupied>target{Some(json!({"targetCapacity":target,"drainingSlots":occupied-target}))}else{None},
             "occupancy":{"league":s.science,"preparation":s.preparation,"exhibition":usize::from(s.evaluation),"acquisition":usize::from(s.acquisition)},
             "waiting":{"league":s.science_waiting,"preparation":s.waiting,"exhibition":s.evaluation_waiting,"acquisition":s.acquisition_waiting},
-            "enforced":true,"reductionPolicy":"natural draining; no new lease above configured capacity","effectiveCapacityMeaning":"temporary envelope including existing holders while draining; never permission for new admissions","availabilityGuaranteesCategoryEligibility":false,"dispatchPaused":s.dispatch_paused},
-          "preferredAcquisitionSize":{"bytes":s.settings.preferred_acquisition_bytes,"unit":"bytes","scope":"aggregate received response-body bytes across all requests/pages of one acquisition attempt; excludes headers/TLS","advisory":true,"enforced":false,"exceedingRequiresConfirmation":false}})
+            "enforced":true,"reductionPolicy":"natural draining; no new lease above configured capacity","effectiveCapacityMeaning":"temporary envelope including existing holders while draining; never permission for new admissions","availabilityGuaranteesCategoryEligibility":false,"dispatchPaused":s.settings.paused}})
     }
     pub fn owner_settings(&self) -> Value {
         self.settings_locked(&self.state.lock().unwrap())
@@ -526,15 +543,15 @@ mod tests {
         ));
         let (store, mut settings) = crate::owner_settings::Store::open(root, "test", cpus).unwrap();
         settings.computational_workers = capacity;
+        settings.paused = false;
         store.persist(&settings).unwrap();
         Arc::new(Computation::new(cpus, settings, Some(store)))
     }
     #[cfg(windows)]
-    fn update(c: &Computation, capacity: usize, bytes: Option<u64>) -> Value {
+    fn update(c: &Computation, capacity: usize, _bytes: Option<u64>) -> Value {
         c.owner_update(crate::owner_settings::Update {
             expected_revision: c.owner_settings()["revision"].as_u64().unwrap(),
             computational_workers: capacity,
-            preferred_acquisition_bytes: bytes,
         })
         .unwrap()
     }
@@ -626,7 +643,6 @@ mod tests {
             .owner_update(crate::owner_settings::Update {
                 expected_revision: 1,
                 computational_workers: 4,
-                preferred_acquisition_bytes: None
             })
             .is_err());
         let c = persistent(1, 8);
@@ -679,7 +695,6 @@ mod tests {
             c.owner_update(crate::owner_settings::Update {
                 expected_revision: 99,
                 computational_workers: 8,
-                preferred_acquisition_bytes: Some(1)
             })
             .unwrap_err(),
             "owner_settings_revision_conflict"
@@ -831,7 +846,7 @@ mod monitor_tests {
             owner.monitor(0, 32).unwrap()["operations"][0]["occupied"],
             true
         );
-        owner.dispatch(true);
+        owner.dispatch(true).unwrap();
         let view = owner.monitor(0, 32).unwrap();
         assert_eq!(view["ownerSettings"]["computation"]["occupiedSlots"], 0);
         assert_eq!(view["operations"][0]["state"], "publishing");
@@ -854,7 +869,7 @@ mod monitor_tests {
             .unwrap()
             .iter()
             .any(|o| o["waitingReason"] == "dispatch_paused"));
-        owner.dispatch(false);
+        owner.dispatch(false).unwrap();
         drop(thread.join().unwrap().unwrap());
         op.finish(None);
         waiting.finish(None);

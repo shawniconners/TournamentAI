@@ -474,6 +474,21 @@ fn export(host: &Shared, endpoint: &Endpoint, body: Arc<Vec<u8>>, sha: String) -
         }
     }
 }
+fn shutdown_deadline(shutdown: &AtomicBool) {
+    if !shutdown.swap(true, Ordering::AcqRel) {
+        // This is an owner-requested termination deadline, not a science limit or
+        // a background service. It survives the requesting window/client closing.
+        std::thread::spawn(|| {
+            std::thread::sleep(Duration::from_secs(10));
+            unsafe {
+                windows_sys::Win32::System::Threading::TerminateProcess(
+                    windows_sys::Win32::System::Threading::GetCurrentProcess(),
+                    1,
+                );
+            }
+        });
+    }
+}
 async fn dispatch(
     host: &Shared,
     endpoint: &Endpoint,
@@ -481,11 +496,43 @@ async fn dispatch(
     req: Request,
 ) -> Value {
     if (shutdown.load(Ordering::Acquire) || host.shutting_down.load(Ordering::Acquire))
-        && !matches!(req, Request::Status | Request::Shutdown)
+        && !matches!(
+            req,
+            Request::Status | Request::Shutdown | Request::MonitorObserve { .. }
+        )
     {
         return error("shutting_down");
     }
     match req {
+        Request::MonitorDetail {
+            instance,
+            workspace_id,
+            view,
+            id,
+        } => {
+            if instance != host.instance {
+                return error("instance_mismatch");
+            }
+            let Some(a) = host
+                .archive
+                .as_ref()
+                .filter(|a| a.id == workspace_id)
+                .cloned()
+            else {
+                return error("workspace_mismatch");
+            };
+            match tokio::task::spawn_blocking(move || match view.as_str() {
+                "recent" => a.monitor_recent(),
+                "activity" => a.monitor_detail(id.as_deref().ok_or("activity_identity")?),
+                _ => Err("monitor_view"),
+            })
+            .await
+            .unwrap_or(Err("monitor_details_failed"))
+            {
+                Ok(v) => json!({"ok":true,"result":v}),
+                Err(code) => error(code),
+            }
+        }
         Request::MonitorObserve {
             workspace_path,
             offset,
@@ -507,11 +554,11 @@ async fn dispatch(
             })
             .await
             .unwrap_or(Err("monitor_control_failed"));
+            if shutting_down && host.shutting_down.load(Ordering::Acquire) {
+                shutdown_deadline(shutdown);
+            }
             match result {
                 Ok(v) => {
-                    if shutting_down {
-                        shutdown.store(true, Ordering::Release);
-                    }
                     json!({"ok":true,"result":v})
                 }
                 Err(code) => error(code),
@@ -535,11 +582,14 @@ async fn dispatch(
             }
         }
         Request::OwnerShutdown { instance } => {
-            if let Err(code) = host.owner_shutdown(&instance) {
+            let result = host.owner_shutdown(&instance);
+            if host.shutting_down.load(Ordering::Acquire) {
+                shutdown_deadline(shutdown);
+            }
+            if let Err(code) = result {
                 return error(code);
             }
-            shutdown.store(true, Ordering::Release);
-            json!({"ok":true,"shutdown":{"accepted":true,"scientificWorkCancelled":false,"pausedArchiveWorkPreserved":true}})
+            json!({"ok":true,"shutdown":{"accepted":true,"scientificWorkCancelled":true,"nextStartPaused":true}})
         }
         Request::Research {
             access,
@@ -867,6 +917,7 @@ pub async fn serve_workspace_resident(
                 });
             },
             _=tick.tick()=>{
+                if host.shutting_down.load(Ordering::Acquire) {shutdown_deadline(&shutdown);}
                 if shutdown.load(Ordering::Acquire)||host.expired(){break;}
                 if last_sample.elapsed()>=Duration::from_millis(crate::resources::SAMPLE_INTERVAL_MS)
                     && sample_work.as_ref().is_none_or(|h|h.is_finished()) {
@@ -914,5 +965,8 @@ pub async fn serve_workspace_resident(
         .await
         .map_err(io::Error::other)?
         .map_err(io::Error::other)?;
+    if outcome.is_ok() {
+        host.compute.clean_exit()?;
+    }
     outcome
 }

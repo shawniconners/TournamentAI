@@ -14,8 +14,9 @@ an unclean exit. Preserve completed records. Retry interrupted work from origina
 scientific inputs in a fresh attempt; never-started work remains unstarted.
 
 Use published GitHub source for development, preserving the private archive.
-No publication, release or installation is authorized. Phase 8C is authorized;
-stop before Phase 8D pending owner review.
+No publication, release or installation is authorized. The owner accepted Phase
+8C and authorized Phase 8D. Its [results](PHASE8D.md) are ready for review;
+stop before Phase 8E pending owner authorization.
 
 The owner has superseded the earlier migration requirements: this remains an
 early preview until explicitly designated stable. Development releases may

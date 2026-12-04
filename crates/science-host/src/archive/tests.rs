@@ -17,6 +17,66 @@ fn orphan_registration_verifies_exact_bytes() {
 fn root() -> PathBuf {
     std::env::temp_dir().join(format!("TournamentAI-phase3-unit-{}", uid().unwrap()))
 }
+
+#[test]
+fn phase8d_monitor_explanations_and_shutdown_preserve_science_and_unstarted_identity() {
+    use crate::research::PublicOperation;
+    let path = root();
+    let a = Archive::open(path.clone()).unwrap();
+    let q = json!({"workspaceId":a.id,"operationId":"60000000-0000-4000-8000-000000000001","intent":"Compare predictions","basis":"<script>untrusted label</script>","rationale":"Use matched inputs"});
+    let op = PublicOperation::new(
+        q["operationId"].as_str().unwrap(),
+        "tournamentai_decision_record",
+        &q,
+    )
+    .unwrap();
+    let d = a
+        .decision_record(&op, &serde_json::from_value(q).unwrap())
+        .unwrap();
+    let decision = d["decisionId"].as_str().unwrap();
+    let (mut spec, body, metadata, result) = submission();
+    let mut accepted = Vec::new();
+    for n in 0..3 {
+        spec.batch = format!("monitor-test-{n}");
+        let op = PublicOperation::new(
+            &format!("70000000-0000-4000-8000-{n:012}"),
+            "tournamentai_experiment_submit",
+            &json!({"decisionId":decision}),
+        )
+        .unwrap();
+        accepted.push(
+            a.accept_batch_public(&spec, &body, &digest(&body), 1, &metadata, &op)
+                .unwrap()
+                .jobs[0]
+                .attempt
+                .clone(),
+        );
+    }
+    a.state(&accepted[0], "running", None).unwrap();
+    a.complete(&accepted[0], &result).unwrap();
+    a.state(&accepted[2], "running", None).unwrap();
+    let info = a.monitor_detail(&accepted[0]).unwrap();
+    assert_eq!(
+        info["decision"]["basis"],
+        "<script>untrusted label</script>"
+    );
+    assert_eq!(info["relatedActivities"].as_array().unwrap().len(), 2);
+    assert_eq!(
+        a.monitor_recent().unwrap()["activities"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    a.shutdown_waiting().unwrap();
+    assert_eq!(a.attempt(&accepted[1]).unwrap()["state"], "stopped");
+    assert_eq!(a.result(&accepted[0]).unwrap(), result);
+    drop(a);
+    let a = Archive::open(path).unwrap();
+    assert_eq!(a.attempt(&accepted[2]).unwrap()["state"], "interrupted");
+    assert_eq!(a.attempt(&accepted[1]).unwrap()["state"], "stopped");
+    assert_eq!(a.result(&accepted[0]).unwrap(), result);
+}
 fn input() -> Vec<u8> {
     let value: Value = serde_json::from_str(include_str!(
         "../../../../tests/reference-fixtures/micro-v2-1-cycle.json"

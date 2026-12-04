@@ -3,6 +3,14 @@ use crate::core::Shared;
 use serde_json::{json, Value};
 use std::sync::atomic::Ordering;
 impl crate::core::Host {
+    pub(crate) fn describe_activity(&self, activity: &crate::observation::Operation, id: &str) {
+        if let Some(a) = &self.archive {
+            if let Ok(info) = a.activity_brief(id) {
+                activity.describe(info);
+            }
+        }
+    }
+
     pub fn monitor_observe(
         &self,
         path: Option<&str>,
@@ -27,9 +35,15 @@ impl crate::core::Host {
             }
         }
         let mut v = self.compute.monitor(offset, limit)?;
-        v["monitorApi"] = json!(1);
+        v["monitorApi"] = json!(2);
         v["instance"] = json!(self.instance);
         v["pid"] = json!(std::process::id());
+        v["processIdentity"] =
+            crate::windows::current_process_identity().map_err(|_| "runtime_identity")?;
+        v["executableSha256"] = self
+            .archive
+            .as_ref()
+            .map_or(Value::Null, |a| a.build["executableSha256"].clone());
         v["workspaceId"] = json!(self.archive.as_ref().map(|a| &a.id));
         v["workspacePath"] = json!(self.archive.as_ref().map(|a| &a.root));
         v["uptimeMs"] = json!(self.started.elapsed().as_millis() as u64);
@@ -58,7 +72,7 @@ impl crate::core::Host {
         }
         match action {
             "pause" | "resume" => {
-                self.compute.dispatch(action == "pause");
+                self.compute.dispatch(action == "pause")?;
                 self.manager.capacity_changed();
                 Ok(json!({"dispatchPaused":action=="pause"}))
             }
@@ -79,6 +93,14 @@ impl crate::core::Host {
                     .compute
                     .activity
                     .kind(id)
+                    .map(str::to_string)
+                    .or_else(|| {
+                        a.activity_brief(id)
+                            .ok()?
+                            .get("kind")?
+                            .as_str()
+                            .map(str::to_string)
+                    })
                     .ok_or("operation_no_longer_current")?;
                 {
                     let state = self.state.lock().unwrap();
@@ -88,7 +110,7 @@ impl crate::core::Host {
                         return Ok(json!({"cancellationRequested":true}));
                     }
                 }
-                let tool = match kind {
+                let tool = match kind.as_str() {
                     "acquisition" => "tournamentai_acquisition_control",
                     "exhibition" => "tournamentai_evaluation_control",
                     _ => "tournamentai_attempt_cancel",

@@ -27,6 +27,8 @@ struct Entry {
     phase: &'static str,
     slot: Option<usize>,
     cancel: Arc<AtomicBool>,
+    detail: Value,
+    progress: Value,
 }
 pub(crate) struct Cache {
     pub at: Instant,
@@ -76,6 +78,8 @@ impl Tracker {
                     phase: "queued",
                     slot: None,
                     cancel,
+                    detail: Value::Null,
+                    progress: Value::Null,
                 },
             );
         } else {
@@ -110,7 +114,7 @@ impl Tracker {
     let o=&owner["computation"]["occupancy"];let w=&owner["computation"]["waiting"];
     Some(if e.kind=="acquisition"{"previous_acquisition"}else if w["acquisition"].as_u64().unwrap_or(0)>0{"acquisition_priority"}else if e.kind!="league"&&o["league"].as_u64().unwrap_or(0)>0{"league_exclusion"}else if e.kind!="preparation"&&(o["preparation"].as_u64().unwrap_or(0)>0||w["preparation"].as_u64().unwrap_or(0)>0){"preparation_exclusion"}else if e.kind!="exhibition"&&(o["exhibition"].as_u64().unwrap_or(0)>0||w["exhibition"].as_u64().unwrap_or(0)>0){"exhibition_exclusion"}else if e.kind=="preparation"&&o["preparation"].as_u64().unwrap_or(0)>0{"preparation_policy_limit"}else{"awaiting_dispatch"})
    };
-   json!({"id":id,"kind":e.kind,"task":e.task,"worldId":Value::Null,"state":if e.cancel.load(Ordering::Acquire){"stop_requested"}else{e.phase},"occupied":e.slot.is_some(),"slot":e.slot,"elapsedMs":e.began.elapsed().as_millis() as u64,"waitingReason":reason})
+   json!({"id":id,"kind":e.kind,"task":e.task,"label":e.detail["label"],"decisionId":e.detail["decisionId"],"createdAt":e.detail["createdAt"],"progress":e.progress,"state":if e.cancel.load(Ordering::Acquire){"stop_requested"}else{e.phase},"occupied":e.slot.is_some(),"slot":e.slot,"elapsedMs":e.began.elapsed().as_millis() as u64,"waitingReason":reason})
   }).collect();
         Cache {
             at: Instant::now(),
@@ -131,6 +135,33 @@ impl Tracker {
     }
 }
 impl Operation {
+    pub fn describe(&self, detail: Value) {
+        if let Some(e) = self
+            .0
+            .tracker
+            .state
+            .lock()
+            .unwrap()
+            .operations
+            .get_mut(&self.0.id)
+        {
+            e.detail = detail;
+        }
+    }
+    pub fn progress(&self, progress: Value) {
+        if let Some(e) = self
+            .0
+            .tracker
+            .state
+            .lock()
+            .unwrap()
+            .operations
+            .get_mut(&self.0.id)
+        {
+            e.progress = progress;
+        }
+    }
+
     pub fn id(&self) -> &str {
         &self.0.id
     }

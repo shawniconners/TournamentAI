@@ -11,6 +11,12 @@ pub enum Request {
         offset: usize,
         limit: usize,
     },
+    MonitorDetail {
+        instance: String,
+        workspace_id: String,
+        view: String,
+        id: Option<String>,
+    },
     MonitorControl {
         instance: String,
         workspace_id: String,

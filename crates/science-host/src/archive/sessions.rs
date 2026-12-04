@@ -1,5 +1,16 @@
 use super::*;
 impl Archive {
+    pub fn shutdown_waiting(&self) -> Result<()> {
+        let db = self.db.lock().unwrap();
+        sql(db.execute_batch("BEGIN IMMEDIATE;
+            UPDATE attempts SET state='stopped' WHERE state IN ('queued','paused');
+            UPDATE preparation_attempts SET state='stopped',reserved_bytes=0,temporary_reserved_bytes=0 WHERE state IN ('queued','paused');
+            UPDATE evaluation_attempts SET state='stopped',reserved_bytes=0,temporary_reserved_bytes=0 WHERE state IN ('queued','paused');
+            UPDATE acquisition_attempts SET state='stopped' WHERE state IN ('queued','paused');
+            COMMIT;"))?;
+        Ok(())
+    }
+
     pub fn begin_session(&self, id: &str, resident: bool) -> Result<()> {
         let db = self.db.lock().unwrap();
         sql(db.execute("UPDATE runtime_sessions SET exit_kind='unclean',ended_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE ended_at IS NULL",[]))?;

@@ -21,7 +21,7 @@ const sourcePath=path.join(out,'source.csv');fs.writeFileSync(sourcePath,source)
 const hash=crypto.createHash('sha256').update(source).digest('hex');
 const partition={contract:'predictive-preparation-v2',researchUse:'predictive',timeColumn:'date',targetColumn:'value',groupColumns:[],practiceEnd:date(800),championshipEnd:date(1000),availability:'at-observation',bucketFrequency:null,cadence:'day',observationUnit:'one recorded daily value',sourceVintage:'synthetic deterministic verification source'};
 const plan={schemaVersion:1,planVersion:1,title:'numeric sequence',intent:'predict next daily value',operations:[{type:'cast',column:'date',as:'date',onInvalid:'null'},{type:'cast',column:'value',as:'number',onInvalid:'null'},{type:'sort',columns:[{column:'date',direction:'asc',as:'date'}]}],expectedOutput:{keyColumns:['date'],timeColumn:'date',valueColumn:'value',groupColumns:[],expectedGranularity:'day'},rationale:[],assumptions:[],warnings:[]};
-const base={protocol:1,input:sourcePath,filename:'source.csv',sha256:hash,limits,partition,plan,stride:1,hopperId:'00000000-0000-4000-8000-000000000001',createdAt:'2026-11-29T00:00:00.000Z'};
+const base={publicFileFormat:"csv",protocol:1,input:sourcePath,filename:'source.csv',sha256:hash,limits,partition,plan,stride:1,hopperId:'00000000-0000-4000-8000-000000000001',createdAt:'2026-11-29T00:00:00.000Z'};
 const report={schema:'phase5b-worker-verification-v1',nodeVersion:JSON.parse(fs.readFileSync(path.join(pkg,'manifest.json'))).nodeVersion,checks:[]};
 function run(change={}){
  const request={...base,...change},bytes=Buffer.from(JSON.stringify(request)),head=Buffer.alloc(4);head.writeUInt32BE(bytes.length);
@@ -56,11 +56,11 @@ check('column, cell, input, cell-byte and artifact boundaries fail without trunc
  const baseStructure=run({task:'structure'});cases.push(['maxArtifactBytes',Buffer.byteLength(JSON.stringify(baseStructure.artifacts.structure)),'preparation_artifact_limit']);
  for(const [key,n,code] of cases){assert.equal(run({task:'structure',limits:{...limits,[key]:n}}).status,0,key);const failed=run({task:'structure',limits:{...limits,[key]:n-1}});assert.equal(failed.status,1,key);assert.equal(failed.frames.at(-1).code,code,key);assert(!failed.artifacts.structure,key);}
 });
-check('new public JSON is flat records; historical envelopes retain their parsing contract',()=>{
+check('public JSON requires flat records and explicit format metadata',()=>{
  const records=[{date:'2000-01-01',value:1},{date:'2000-01-02',value:2}];
  const jsonRun=(value,publicFileFormat)=>{const text=JSON.stringify(value);fs.writeFileSync(sourcePath,text);return run({task:'structure',filename:'acquired.json',sha256:crypto.createHash('sha256').update(text).digest('hex'),publicFileFormat});};
  try {assert.equal(jsonRun(records,'json-records').status,0);for(const bad of [{rows:records},[1,2],[{date:'2000-01-01',value:{nested:1}}]]){const r=jsonRun(bad,'json-records');assert.equal(r.status,1);assert(!r.artifacts.structure);}
- assert.equal(jsonRun({rows:records},undefined).status,0);
+ assert.equal(jsonRun({rows:records},undefined).status,1);
  }finally{fs.writeFileSync(sourcePath,source);}
 });
 report.passed=report.checks.every(c=>c.passed);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,evidence:path.join(out,'results.json')}));process.exitCode=report.passed?0:1;

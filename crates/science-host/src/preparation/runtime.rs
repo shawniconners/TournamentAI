@@ -115,6 +115,7 @@ impl Host {
             self.compute
                 .activity
                 .track(job.id.clone(), "preparation", &job.task, cancel.clone());
+        self.describe_activity(&activity, &job.id);
         let operation = activity.clone();
         let started = std::thread::Builder::new()
             .name("local-preparation".into())

@@ -8,8 +8,9 @@ actual completion status. No publication, release or installation is authorized 
 See [Contract](CONTRACT.md), [Acquisition](ACQUISITION.md),
 [Intervention](INTERVENTION.md), [Monitor](MONITOR.md),
 [Acceptance](ACCEPTANCE.md), [Product decisions](PRODUCT-DECISIONS.md) and
-[Phase 8B results](PHASE8B.md) and [Phase 8C results](PHASE8C.md). Phase 8C
-implements Decisions; stop before Phase 8D pending owner review.
+[Phase 8B results](PHASE8B.md), [Phase 8C results](PHASE8C.md) and
+[Phase 8D results and screenshots](PHASE8D.md). Phase 8D implements the Monitor
+and operational controls; stop before Phase 8E pending owner review.
 
 [Retained limits](LIMITS.md), [development policy](DEVELOPMENT-POLICY.md) and [Phase 7 continuity](HISTORY.md)
 record the implementation boundaries and historical obligations.

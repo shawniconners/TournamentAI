@@ -95,6 +95,7 @@ impl Host {
             self.compute
                 .activity
                 .track(job.id.clone(), "exhibition", "", cancel.clone());
+        self.describe_activity(&activity, &job.id);
         let operation = activity.clone();
         let started = std::thread::Builder::new()
             .name("local-exhibition".into())

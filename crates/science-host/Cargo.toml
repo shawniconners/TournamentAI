@@ -15,6 +15,10 @@ durability-test = []
 name = "probe"
 required-features = ["verification-fixtures"]
 
+[[example]]
+name = "monitor_fixture"
+required-features = ["verification-fixtures"]
+
 [dependencies]
 tournamentai-execution-control = { path = "../execution-control" }
 tournamentai-file-acquisition = { path = "../file-acquisition" }

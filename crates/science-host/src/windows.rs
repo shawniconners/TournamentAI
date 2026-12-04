@@ -121,6 +121,112 @@ impl ObservedProcess {
     }
 }
 
+/// A handle pins both lifetime and creation identity. Only the verified pipe server
+/// can supply a target; callers cannot turn an arbitrary PID into an emergency stop.
+pub struct ControlledProcess {
+    handle: OwnedHandle,
+    identity: serde_json::Value,
+}
+fn process_identity(
+    handle: windows_sys::Win32::Foundation::HANDLE,
+) -> io::Result<serde_json::Value> {
+    use windows_sys::Win32::{
+        Foundation::FILETIME,
+        System::Threading::{GetProcessTimes, QueryFullProcessImageNameW},
+    };
+    let mut c: FILETIME = unsafe { std::mem::zeroed() };
+    let mut e = c;
+    let mut k = c;
+    let mut u = c;
+    let mut path = vec![0u16; 32768];
+    let mut size = path.len() as u32;
+    if unsafe { GetProcessTimes(handle, &mut c, &mut e, &mut k, &mut u) } == 0
+        || unsafe { QueryFullProcessImageNameW(handle, 0, path.as_mut_ptr(), &mut size) } == 0
+    {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(
+        serde_json::json!({"created":((c.dwHighDateTime as u64)<<32)|c.dwLowDateTime as u64,"executable":String::from_utf16_lossy(&path[..size as usize])}),
+    )
+}
+pub fn current_process_identity() -> io::Result<serde_json::Value> {
+    process_identity(unsafe { GetCurrentProcess() })
+}
+pub fn pipe_server_pid(pipe: &impl AsRawHandle) -> io::Result<u32> {
+    let mut pid = 0;
+    if unsafe {
+        windows_sys::Win32::System::Pipes::GetNamedPipeServerProcessId(
+            pipe.as_raw_handle(),
+            &mut pid,
+        )
+    } == 0
+    {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(pid)
+}
+impl ControlledProcess {
+    pub fn pin(pid: u32, expected: &serde_json::Value) -> io::Result<Self> {
+        use windows_sys::Win32::System::Threading::{
+            OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE, PROCESS_TERMINATE,
+        };
+        let h = unsafe {
+            OpenProcess(
+                PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SYNCHRONIZE | PROCESS_TERMINATE,
+                0,
+                pid,
+            )
+        };
+        if h.is_null() {
+            return Err(io::Error::last_os_error());
+        }
+        let handle = unsafe { OwnedHandle::from_raw_handle(h) };
+        let actual = process_identity(handle.as_raw_handle())?;
+        let path = std::path::Path::new(
+            actual["executable"]
+                .as_str()
+                .ok_or_else(|| io::Error::other("runtime_identity"))?,
+        );
+        if actual != *expected
+            || !path
+                .file_name()
+                .is_some_and(|s| s.eq_ignore_ascii_case("tournamentai-science-host.exe"))
+        {
+            return Err(io::Error::other("runtime_identity_changed"));
+        }
+        Ok(Self {
+            handle,
+            identity: actual,
+        })
+    }
+    pub fn exited(&self) -> io::Result<bool> {
+        match unsafe { WaitForSingleObject(self.handle.as_raw_handle(), 0) } {
+            WAIT_OBJECT_0 => Ok(true),
+            WAIT_TIMEOUT => Ok(false),
+            _ => Err(io::Error::last_os_error()),
+        }
+    }
+    pub fn verify_image(&self, sha256: &str) -> io::Result<()> {
+        let actual = process_identity(self.handle.as_raw_handle())?;
+        if actual != self.identity
+            || crate::digest(&std::fs::read(actual["executable"].as_str().unwrap())?) != sha256
+        {
+            return Err(io::Error::other("runtime_installation_changed"));
+        }
+        Ok(())
+    }
+    pub fn terminate(&self, sha256: &str) -> io::Result<()> {
+        if self.exited()? {
+            return Ok(());
+        }
+        self.verify_image(sha256)?;
+        if unsafe { TerminateProcess(self.handle.as_raw_handle(), 1) } == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok(())
+    }
+}
+
 pub fn spawn_engine(executable: &Path, test_id: Option<&str>) -> io::Result<DetachedChild> {
     spawn_engine_in_workspace(executable, test_id, None)
 }

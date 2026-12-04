@@ -412,6 +412,7 @@ pub struct Client {
     endpoint: Endpoint,
     instance_name: String,
     actions: Mutex<()>,
+    monitor_target: std::sync::Mutex<Option<std::sync::Arc<monitor::Target>>>,
     results: Mutex<Option<Summary>>,
 }
 impl Client {
@@ -433,6 +434,7 @@ impl Client {
                 .map_err(|_| err("Invalid scientific namespace."))?,
             instance_name: id.into(),
             actions: Mutex::new(()),
+            monitor_target: std::sync::Mutex::new(None),
             results: Mutex::new(None),
         })
     }
@@ -1002,11 +1004,6 @@ impl Client {
         *cached = Some(summary.clone());
         Ok(summary)
     }
-}
-
-fn monitor_process(pid: u32) -> Result<tournamentai_science_host::windows::ObservedProcess> {
-    tournamentai_science_host::windows::ObservedProcess::pin(pid)
-        .map_err(|_| err("Original runtime identity unavailable."))
 }
 
 #[cfg(test)]

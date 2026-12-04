@@ -29,7 +29,7 @@ export const partitionSchema = z.object({
 type Partition = z.infer<typeof partitionSchema>;
 const bounds = z.object({maxRows:z.number().int().positive(),maxColumns:z.number().int().positive(),maxCells:z.number().int().positive(),maxGeneratedRows:z.number().int().nonnegative(),maxPeriods:z.number().int().positive(),maxSeries:z.number().int().positive(),maxBalls:z.number().int().positive(),maxMaterializedCells:z.number().int().positive(),maxInputBytes:z.number().int().positive(),maxCellBytes:z.number().int().positive(),maxArtifactBytes:z.number().int().positive()}).strict();
 const inputSchema = z.object({ protocol:z.literal(1), task:z.enum(['structure','partition','profile','practice','finalize']),
-  publicFileFormat:z.enum(["csv","tsv","json-records"]).nullish(),
+  publicFileFormat:z.enum(["csv","tsv","json-records"]),
   input: z.string().min(1), filename:z.string().max(300), sha256:z.string().regex(/^[0-9a-f]{64}$/),
   limits:bounds, partition:partitionSchema.optional(), plan:z.unknown().optional(),
   timeColumn:column.optional(), stride:z.number().int().min(1).max(100).optional(),

@@ -1089,11 +1089,9 @@ impl Archive {
             .optional())?;
         let (manifest, bytes, filename) = row.ok_or("unknown_raw_snapshot")?;
         // Interpretation belongs to the immutable snapshot, never the latest
-        // retrieval of the same bytes. Missing metadata retains the historical contract.
+        // retrieval of the same bytes. Fresh snapshots require explicit format metadata.
         let public_format = parse(&self.read_hash(&manifest)?)?["publicFileFormat"].clone();
-        if !public_format.is_null()
-            && !matches!(public_format.as_str(), Some("csv" | "tsv" | "json-records"))
-        {
+        if !matches!(public_format.as_str(), Some("csv" | "tsv" | "json-records")) {
             return Err("raw_snapshot_format_corrupt");
         }
         Ok(

@@ -14,6 +14,7 @@ pub fn execute(
     job: &Job,
     cancel: &AtomicBool,
     slot: usize,
+    activity: &crate::observation::Operation,
 ) -> (Option<Value>, Value, Option<&'static str>) {
     let started = Instant::now();
     let mut measurement = Value::Null;
@@ -90,6 +91,7 @@ pub fn execute(
                 Ok(Ok(v)) if v["event"] == "progress" => {
                     if let Some(n) = v["receivedBytes"].as_u64().filter(|n| *n >= progress) {
                         progress = n;
+                        activity.progress(json!({"receivedBytes":n}));
                         checkpoint = Instant::now();
                         if a.acquisition_progress(&job.id, n, &child.sample()).is_err() {
                             failure = Some("insufficient_storage");

@@ -67,6 +67,11 @@ limit inventory. Do not begin 8B as part of closing 8A.
 
 ## Phase 8D Operation and Desktop Monitor
 
+Implemented and verified locally: [results and screenshots](PHASE8D.md).
+The criteria below apply the accepted focused-stage development policy; broader
+fault matrices, comparative benchmarks and clean-machine setup remain 8E/8G/8H.
+Stop before Phase 8E pending owner review.
+
 | ID | Exit criterion |
 | --- | --- |
 | 8D-01 | Entire ordinary flow presents control, observation and understanding. It requires no grant, permission, access profile, operational budget, CLI command, protocol knowledge or hand-edited MCP configuration. |
@@ -74,10 +79,10 @@ limit inventory. Do not begin 8B as part of closing 8A.
 | 8D-03 | Correctly label starting/running/waiting/paused/stopping/stopped/completed/unavailable states and stale observations. A request is never displayed as confirmed completion/termination. |
 | 8D-04 | Why shows the actual associated AI statement/time or “No Decision recorded.” A claimed agreement is never styled as verified consent. Hostile labels, origin URIs and markup execute nothing. |
 | 8D-05 | Recent completed/interrupted activity and explanations remain readable after automatic release and restart. History/detail reads are bounded and on demand. |
-| 8D-06 | Close, Pause/Resume, Stop, Shutdown and Stop now match the intervention contract. Test stuck IPC, stale PIDs, swapped runtimes, wrong workspaces and unrelated processes. Native emergency control remains reachable. |
-| 8D-07 | Supported fresh-workspace setup establishes the current interface and preserves unrelated client settings. Remove old connection/configuration translators and compatibility-only endpoints. Test failed/cancelled setup, duplicate entries and custom client home. |
+| 8D-06 | Close, Pause/Resume, Stop, Shutdown and Stop now match the intervention contract. Targeted tests cover unresponsive IPC, stale instance/process-creation identity, wrong workspaces and unrelated processes. Native emergency control remains reachable. Broader replacement/fault/publication races remain 8E. |
+| 8D-07 | Supported fresh-workspace setup establishes the current interface and preserves unrelated settings in an isolated custom client home. Remove old configuration translators and compatibility-only endpoints; disclose supported clients. Full failed/cancelled/duplicate setup and install matrices remain 8G. |
 | 8D-08 | No arbitrary local dataset import, file picker, raw-upload command or alternate acquisition pathway is exposed to users or AI. Historical data, internal storage, controlled fixtures and archive restoration remain distinguishable. |
-| 8D-09 | Hidden/minimized observation suspends as intended. In three counterbalanced idle/active observations on the same host, report the full monitor/WebView tree and runtime separately against the published baseline. Any material overhead regression requires explanation and correction, not an unsupported performance claim. |
+| 8D-09 | Hidden/minimized observation suspends as intended. Measure the complete launcher/Monitor/WebView tree while visible and minimized, disclose memory and CPU scope, and verify closing releases the UI while science continues. Do not claim comparative performance from these focused samples. Broader idle/active comparative sampling belongs to 8E/8H. |
 
 ## Phase 8E Scientific security and reliability verification
 
@@ -154,4 +159,5 @@ that checkpoint and are now resolved by the owner; this does not rewrite past
 verification. Phase 8B results are recorded separately.
 
 Phase 8B schema-7 source/evidence remains historical. Phase 8C creates schema 8
-from scratch; prior data stays with its prior version. See [Development policy](DEVELOPMENT-POLICY.md).
+from scratch and Phase 8D creates schema 9; prior data stays with its prior
+version. See [Development policy](DEVELOPMENT-POLICY.md).

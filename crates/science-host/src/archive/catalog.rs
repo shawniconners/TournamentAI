@@ -245,6 +245,15 @@ impl Archive {
                 uid()?,
                 uid()?,
                 self.put(&db, setup, "effective-league-setup")?,
+                format!(
+                    "Testing predictions · {}",
+                    v["source"]["name"]
+                        .as_str()
+                        .unwrap_or("research data")
+                        .chars()
+                        .take(100)
+                        .collect::<String>()
+                ),
             ));
         }
         self.capacity(&db, 0, (spec.jobs.len() * 2 * package::MAX_RESULT) as i64)?;
@@ -273,12 +282,12 @@ impl Archive {
             ],
         ))?;
         let mut jobs = Vec::new();
-        for (job, league, attempt, setup) in prepared {
+        for (job, league, attempt, setup, label) in prepared {
             sql(tx.execute(
                 "INSERT INTO leagues VALUES(?1,?2,?3,?4)",
                 params![league, experiment, job, setup],
             ))?;
-            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state) VALUES(?1,?2,?3,?4,?5,?6,'queued')",params![attempt,league,key,job,input_hash,setup]))?;
+            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state,label) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7)",params![attempt,league,operation.map(|op|op.key()).unwrap_or_else(||key.to_string()),job,input_hash,setup,label]))?;
             jobs.push(AcceptedJob {
                 legacy_job: job,
                 league,
@@ -576,7 +585,7 @@ impl Archive {
         let outcome = json!({"attemptId":attempt,"leagueId":league,"job":job,"batch":batch});
         let tx = sql(db.transaction())?;
         if retry {
-            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state,retry_of) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7)",params![attempt,league,key,job,input_hash,setup_hash,source]))?;
+            sql(tx.execute("INSERT INTO attempts(id,league_id,operation_id,legacy_job,input_hash,setup_hash,state,retry_of,label) VALUES(?1,?2,?3,?4,?5,?6,'queued',?7,?8)",params![attempt,league,operation.map(|op|op.key()).unwrap_or_else(||key.to_string()),job,input_hash,setup_hash,source,format!("Testing predictions · {}",meta["source"]["name"].as_str().unwrap_or("research data").chars().take(100).collect::<String>())]))?;
         } else {
             sql(tx.execute(
                 "UPDATE attempts SET state='queued',error=NULL WHERE id=?1",

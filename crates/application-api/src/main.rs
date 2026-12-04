@@ -5,9 +5,7 @@ mod cli {
     use std::{
         collections::BTreeMap,
         path::{Path, PathBuf},
-        sync::Arc,
     };
-    use tournamentai_application_api::cached_input::Store;
     use tournamentai_application_api::{
         runtime::{self, Mode},
         Application,
@@ -30,17 +28,6 @@ mod cli {
         args.get(key)
             .map(String::as_str)
             .ok_or_else(|| format!("Missing --{key}."))
-    }
-
-    fn cache(args: &BTreeMap<String, String>) -> Result<Arc<Store>, String> {
-        let path = match args.get("cache-dir") {
-            Some(path) => PathBuf::from(path),
-            None => PathBuf::from(
-                std::env::var_os("LOCALAPPDATA").ok_or("Local application data unavailable.")?,
-            )
-            .join("com.tournamentai.desktop/ballhopper-snapshots-v1"),
-        };
-        Store::new(path).map(Arc::new).map_err(|e| e.to_string())
     }
 
     pub async fn run() -> Result<Option<Value>, String> {
@@ -89,9 +76,6 @@ mod cli {
             "archive-verify",
             "archive-backup",
             "archive-restore",
-            "cache-list",
-            "cache-verify",
-            "cache-export",
         ];
         if !supported.contains(&command.as_str()) {
             return Err("Retired or unknown command".into());
@@ -147,19 +131,6 @@ mod cli {
             }
             "monitor-control" => {
                 json!({"result":app.monitor_control(read_json::<tournamentai_science_desktop_client::monitor::Control>(request()?)?).await?})
-            }
-            "cache-list" => json!({"snapshots":cache(&args)?.list().map_err(|e|e.to_string())?}),
-            "cache-verify" => {
-                json!({"snapshot":cache(&args)?.verify(required(&args,"snapshot")?).map_err(|e|e.to_string())?})
-            }
-            "cache-export" => {
-                let c = cache(&args)?;
-                c.export(
-                    required(&args, "snapshot")?,
-                    Path::new(required(&args, "destination")?),
-                )
-                .map_err(|e| e.to_string())?;
-                json!({"exported":true})
             }
             "owner-settings" => json!({"ownerSettings":match args.get("request") {
                 Some(file)=>app.owner_settings_update(read_json::<tournamentai_science_host::owner_settings::Update>(Path::new(file))?).await?,

@@ -6,6 +6,7 @@ mod catalogue;
 mod decisions;
 mod exhibition;
 mod implementations;
+mod monitor;
 mod operations;
 pub(crate) mod preparation;
 mod sessions;
@@ -26,7 +27,7 @@ use std::{
 };
 
 pub type Result<T> = std::result::Result<T, &'static str>;
-pub const SCHEMA: u32 = 8;
+pub const SCHEMA: u32 = 9;
 pub const ARTIFACT_FORMAT: u32 = 1;
 pub const MAX_PAGE: usize = 100;
 /// Conservative tested root budget leaves room for immutable keys, implementation
@@ -169,7 +170,7 @@ pub fn default_path(namespace: &str) -> Result<PathBuf> {
     if namespace == "desktop-synthetic-v1" {
         Ok(
             PathBuf::from(std::env::var_os("LOCALAPPDATA").ok_or("workspace_location")?)
-                .join("TournamentAI/research/default"),
+                .join("TournamentAI/research/preview-9"),
         )
     } else {
         Ok(std::env::temp_dir()

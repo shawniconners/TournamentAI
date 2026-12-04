@@ -17,6 +17,11 @@ Existing installed data and credentials are not modified by this development wor
 the new runtime has no credential acquisition pathway. Do not build an installed
 credential/configuration migration or cleanup service.
 
+Phase 8D creates schema 9 directly, adding activity labels and query indexes.
+It uses `research/preview-9`, Monitor preferences/cache `preview-9`, and owner
+settings version 2. Previous locations remain untouched. There is no schema-8
+migration, old settings reader or client descriptor translator.
+
 Same-version persistence, archive verification, backup/restore, operation replay
 and interrupted-work semantics remain reliability requirements. They do not imply
 cross-version compatibility. Internal storage, controlled fixtures and restoration
@@ -41,10 +46,11 @@ gates. Preserve failed test findings and their corrections in the stage report.
   Test a fresh workspace and prove existing files are untouched instead.
 - Repeating full science parity and historical evidence audits at every stage.
 
-Remove remaining obsolete monitor/settings/client dependencies and legacy raw
-metadata/parser fallback during Phase 8D simplification. Do not enlarge Phase 8C
-into a monitor or preparation rewrite. Phase 8E
+Phase 8D removed the remaining obsolete monitor/settings/client dependencies and
+legacy raw metadata/parser fallback. Focused visible/minimized measurements replace
+repeated historical-baseline benchmarking at this stage; broader resource and fault
+matrices remain later verification work. Phase 8E
 still verifies deterministic science, exposure safeguards, network/security
 boundaries, archive integrity and runtime containment comprehensively. Phase 8F
 still tests actual AI interoperability; Phase 8G covers real first-user installation;
-Phase 8H retains extended operation. None is closed by Phase 8C.
+Phase 8H retains extended operation. None is closed by Phase 8D.

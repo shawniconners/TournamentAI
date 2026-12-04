@@ -191,7 +191,7 @@ fn run_set(enabled: bool) -> Result<(), String> {
 }
 fn preference_key() -> Result<Vec<u16>, String> {
     Ok(wide(format!(
-        "Software\\TournamentAI\\Desktop\\{}",
+        "Software\\TournamentAI\\Desktop\\preview-9\\{}",
         namespace()?
     )))
 }
@@ -284,11 +284,69 @@ pub fn startup_set_for(enabled: bool, workspace: PathBuf) -> Result<(), String> 
         run_set(enabled)
     }
 }
-pub fn connection(workspace: PathBuf) -> Result<Value, String> {
+fn adapter() -> Result<PathBuf, String> {
     let exe = directory()?.join("tournamentai-mcp.exe");
     if !exe.is_file() {
-        return Err("Bundled MCP adapter is missing; repair TournamentAI".into());
+        return Err("The AI connection component is missing. Repair TournamentAI.".into());
     }
+    Ok(exe)
+}
+fn codex(arguments: &[String]) -> Result<std::process::Output, String> {
+    use std::{
+        os::windows::process::CommandExt,
+        process::{Command, Stdio},
+        time::{Duration, Instant},
+    };
+    let output = std::env::temp_dir().join(format!(
+        "connection-{}.tmp",
+        tournamentai_science_host::nonce().map_err(|_| "Connection unavailable")?
+    ));
+    let file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&output)
+        .map_err(|_| "Connection setup is unavailable")?;
+    let mut command = Command::new("codex.exe");
+    command
+        .args(arguments)
+        .creation_flags(0x08000000)
+        .stdin(Stdio::null())
+        .stdout(file)
+        .stderr(Stdio::null());
+    let result = (|| {
+        let mut child = command
+            .spawn()
+            .map_err(|_| "Install Codex before connecting it to TournamentAI.")?;
+        let deadline = Instant::now() + Duration::from_secs(8);
+        loop {
+            if let Some(status) = child.try_wait().map_err(|_| "Connection setup failed")? {
+                if std::fs::metadata(&output)
+                    .map_err(|_| "Connection setup failed")?
+                    .len()
+                    > 65536
+                {
+                    return Err("Connection response is too large".into());
+                }
+                let stdout = std::fs::read(&output).map_err(|_| "Connection setup failed")?;
+                return Ok(std::process::Output {
+                    status,
+                    stdout,
+                    stderr: Vec::new(),
+                });
+            }
+            if Instant::now() >= deadline {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err("Codex did not respond. Try connecting again.".into());
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+    })();
+    let _ = std::fs::remove_file(output);
+    result
+}
+pub fn connection(workspace: PathBuf, connect: bool) -> Result<Value, String> {
+    let exe = adapter()?;
     let args = vec![
         "--workspace".to_string(),
         workspace.to_string_lossy().into_owned(),
@@ -296,51 +354,40 @@ pub fn connection(workspace: PathBuf) -> Result<Value, String> {
         namespace()?,
         "--connection-v2".into(),
     ];
-    let config = format!(
-        "[mcp_servers.tournamentai]\ncommand = {}\nargs = {}\nenabled = true\n",
-        serde_json::to_string(&exe.to_string_lossy()).unwrap(),
-        serde_json::to_string(&args).unwrap()
-    );
-    Ok(
-        json!({"config":config,"command":exe,"args":args,"autostart":startup_read()?,"configFile":"%USERPROFILE%\\.codex\\config.toml"}),
-    )
-}
-pub fn copy(text: &str) -> Result<(), String> {
-    use windows_sys::Win32::{
-        Foundation::GlobalFree,
-        System::{DataExchange::*, Memory::*},
-    };
-    unsafe {
-        let bytes = wide(text);
-        let h = GlobalAlloc(GMEM_MOVEABLE, bytes.len() * 2);
-        if h.is_null() {
-            return Err("Clipboard allocation failed".into());
+    if connect {
+        let mut command = vec![
+            "mcp".into(),
+            "add".into(),
+            "tournamentai".into(),
+            "--".into(),
+            exe.to_string_lossy().into_owned(),
+        ];
+        command.extend(args.clone());
+        if !codex(&command)?.status.success() {
+            return Err("Codex could not save the connection. Your other settings were not changed by TournamentAI.".into());
         }
-        let p = GlobalLock(h);
-        if p.is_null() {
-            GlobalFree(h);
-            return Err("Clipboard allocation failed".into());
-        }
-        ptr::copy_nonoverlapping(bytes.as_ptr(), p.cast(), bytes.len());
-        GlobalUnlock(h);
-        if OpenClipboard(ptr::null_mut()) == 0 {
-            GlobalFree(h);
-            return Err("Clipboard is busy; try Copy again".into());
-        }
-        EmptyClipboard();
-        let result = SetClipboardData(13, h);
-        CloseClipboard();
-        if result.is_null() {
-            GlobalFree(h);
-            return Err("Cannot copy configuration".into());
-        }
-        Ok(())
     }
+    let ready = codex(&[
+        "mcp".into(),
+        "get".into(),
+        "tournamentai".into(),
+        "--json".into(),
+    ])
+    .ok()
+    .filter(|v| v.status.success())
+    .and_then(|v| serde_json::from_slice::<Value>(&v.stdout).ok())
+    .is_some_and(|v| {
+        v["transport"]["command"] == exe.to_string_lossy().as_ref()
+            && v["transport"]["args"] == json!(args)
+            && v["enabled"] != false
+    });
+    Ok(json!({"autostart":startup_read()?,"connectionReady":ready}))
 }
 #[derive(Deserialize, Serialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
     Read,
+    ConnectionStatus,
     Startup { enabled: bool },
-    CopyConnection,
+    Connect,
 }

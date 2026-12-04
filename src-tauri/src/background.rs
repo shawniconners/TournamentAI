@@ -15,8 +15,14 @@ use windows_sys::Win32::{
 const CALLBACK: u32 = WM_APP + 10;
 const OPEN: u32 = WM_APP + 11;
 const REFRESH: u32 = WM_APP + 12;
+const CONTROL_COMPLETE: u32 = WM_APP + 13;
 struct Background {
     runtime: tokio::runtime::Runtime,
+    control: std::sync::Arc<Application>,
+    identity: serde_json::Value,
+    completion: std::sync::Arc<std::sync::Mutex<Vec<Result<serde_json::Value, String>>>>,
+    stopping: bool,
+    emergency: bool,
     process: HANDLE,
     monitor: Option<Child>,
     icon: HICON,
@@ -172,12 +178,45 @@ impl Background {
             }
         }
     }
-    fn shutdown(&mut self) -> Result<(), String> {
-        let app = Application::desktop()?;
-        self.runtime
-            .block_on(app.owner_shutdown_runtime())
-            .map_err(|e| e.to_string())?;
-        self.close_monitor();
+    fn shutdown(&mut self, hwnd: HWND, emergency: bool) -> Result<(), String> {
+        if self.stopping && !emergency {
+            return Ok(());
+        }
+        self.stopping = true;
+        self.emergency |= emergency;
+        let app = self.control.clone();
+        let identity = self.identity.clone();
+        let completion = self.completion.clone();
+        let hwnd = hwnd as usize;
+        std::thread::Builder::new()
+            .name("owner-intervention".into())
+            .spawn(move || {
+                let result = (|| {
+                    let rt = runtime()?;
+                    rt.block_on(
+                        app.monitor_control(
+                            tournamentai_science_desktop_client::monitor::Control {
+                                instance: identity["instance"]
+                                    .as_str()
+                                    .ok_or("Runtime identity unavailable")?
+                                    .into(),
+                                workspace_id: identity["workspaceId"]
+                                    .as_str()
+                                    .ok_or("Workspace identity unavailable")?
+                                    .into(),
+                                action: if emergency { "stop_now" } else { "shutdown" }.into(),
+                                arguments: serde_json::Value::Null,
+                            },
+                        ),
+                    )
+                    .map_err(|e| e.to_string())
+                })();
+                completion.lock().unwrap().push(result);
+                unsafe {
+                    PostMessageW(hwnd as HWND, CONTROL_COMPLETE, 0, 0);
+                }
+            })
+            .map_err(|_| "Cannot start the stop request")?;
         Ok(())
     }
     fn refresh(&mut self, start: bool) -> Result<(), String> {
@@ -186,6 +225,11 @@ impl Background {
             CloseHandle(self.process);
         }
         self.process = next;
+        self.identity = self
+            .runtime
+            .block_on(self.control.monitor_observe(0))
+            .map_err(|e| e.to_string())?
+            .ok_or("TournamentAI is unavailable")?;
         Ok(())
     }
 }
@@ -241,7 +285,8 @@ unsafe extern "system" fn handler(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) ->
             } else if l as u32 == WM_RBUTTONUP || l as u32 == WM_CONTEXTMENU {
                 let menu = CreatePopupMenu();
                 AppendMenuW(menu, MF_STRING, 1, wide("Open Monitor").as_ptr());
-                AppendMenuW(menu, MF_STRING, 2, wide("Shut Down TournamentAI").as_ptr());
+                AppendMenuW(menu, MF_STRING, 2, wide("Shut down TournamentAI").as_ptr());
+                AppendMenuW(menu, MF_STRING, 3, wide("Stop now").as_ptr());
                 let mut point = std::mem::zeroed();
                 GetCursorPos(&mut point);
                 SetForegroundWindow(hwnd);
@@ -262,11 +307,42 @@ unsafe extern "system" fn handler(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) ->
             0
         }
         WM_COMMAND => {
-            match w&0xffff {1=>{if let Err(e)=(&mut *p).open(){show_error(&e);}},2=>{match (&mut *p).shutdown(){Ok(())=>{DestroyWindow(hwnd);},Err(e)=>show_error(&format!("TournamentAI was not shut down. Finish or cancel accepted work in the monitor, then try again.\n\n{e}"))}},_=>{}}
+            match w & 0xffff {
+                1 => {
+                    if let Err(e) = (&mut *p).open() {
+                        show_error(&e);
+                    }
+                }
+                2 | 3 => {
+                    if let Err(e) = (&mut *p).shutdown(hwnd, w & 0xffff == 3) {
+                        show_error(&e);
+                    }
+                }
+                _ => {}
+            }
+            0
+        }
+        CONTROL_COMPLETE => {
+            let results = std::mem::take(&mut *(*p).completion.lock().unwrap());
+            for result in results {
+                match result {
+                    Ok(_) => {
+                        if !(*p).emergency {
+                            (&mut *p).close_monitor();
+                        }
+                        DestroyWindow(hwnd);
+                        return 0;
+                    }
+                    Err(e) => {
+                        (*p).stopping = false;
+                        show_error(&format!("The stop could not be confirmed. Open the monitor to check, or use Stop now.\n\n{e}"));
+                    }
+                }
+            }
             0
         }
         WM_TIMER => {
-            if WaitForSingleObject((*p).process, 0) == WAIT_OBJECT_0 {
+            if !(*p).stopping && WaitForSingleObject((*p).process, 0) == WAIT_OBJECT_0 {
                 DestroyWindow(hwnd);
             }
             0
@@ -334,7 +410,20 @@ fn run_internal(open: bool, start: bool) -> Result<(), String> {
                 CloseHandle(process);
                 return Err("TournamentAI tray icon is missing; repair the installation".into());
             }
+            let control = std::sync::Arc::new(Application::with_workspace(
+                &installation::namespace()?,
+                installation::workspace()?,
+            )?);
+            let identity = rt
+                .block_on(control.monitor_observe(0))
+                .map_err(|e| e.to_string())?
+                .ok_or("TournamentAI is unavailable")?;
             let mut state = Box::new(Background {
+                control,
+                identity,
+                completion: Default::default(),
+                stopping: false,
+                emergency: false,
                 runtime: rt,
                 process,
                 monitor: None,
@@ -380,7 +469,7 @@ fn run_internal(open: bool, start: bool) -> Result<(), String> {
                 DestroyWindow(hwnd);
                 return Err("Windows could not add the TournamentAI tray icon".into());
             }
-            if SetTimer(hwnd, 1, 5000, None) == 0 {
+            if SetTimer(hwnd, 1, 1000, None) == 0 {
                 DestroyWindow(hwnd);
                 return Err("Background lifetime timer failed".into());
             }

@@ -15,11 +15,11 @@
         "label": "main",
         "title": "TournamentAI Monitor",
         "theme": "Dark",
-        "width": 880,
-        "height": 780,
+        "width": 960,
+        "height": 820,
         "minWidth": 640,
         "minHeight": 600,
-        "backgroundColor": "#11161d"
+        "backgroundColor": "#111917"
       }
     ],
     "security": {

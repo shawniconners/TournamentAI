@@ -1,5 +1,8 @@
 # Desktop Monitor contract
 
+Implemented in [Phase 8D](PHASE8D.md), with actual desktop screenshots and focused
+verification. Automatic one-time setup supports Codex in this preview; other
+client/provider interoperability remains Phase 8F work.
 
 ## An ordinary human experience
 
@@ -28,7 +31,7 @@ keep emergency intervention reachable without technical commands.
 
 ## Whole interface disposition
 
-The baseline is [src/main.ts](../../src/main.ts),
+The implementation is [src/main.ts](../../src/main.ts),
 [monitor-model.ts](../../src/monitor-model.ts),
 [native monitor commands](../../src-tauri/src/monitor.rs),
 [runtime monitor controls](../../crates/science-host/src/monitor.rs). Historical installed screenshots remain in the private evidence archive.
@@ -72,4 +75,5 @@ Keep routine observation lightweight and based on cached runtime metadata. Inclu
 only labels and Decision references in that cache; fetch explanation/history on
 demand. Suspend hidden/minimized polling, preserve explicit stale state, use bounded
 pagination and avoid artifact scans. Verify the complete WebView process tree and
-runtime overhead, including repeated detail views and large histories.
+runtime overhead. Phase 8D records focused visible/minimized measurements; extended
+sampling and large-history stress remain Phase 8E/8H verification.

@@ -470,6 +470,13 @@ impl Manager {
                 "",
                 job.cancel.clone(),
             ));
+            if let (Some(a), Some(activity), Some(attempt)) =
+                (&self.inner.archive, &job.activity, &job.archive_attempt)
+            {
+                if let Ok(info) = a.activity_brief(attempt) {
+                    activity.describe(info);
+                }
+            }
             s.queue.push_back(id.clone());
             s.jobs.insert(id, job);
         }
@@ -690,6 +697,13 @@ impl Manager {
                 "",
                 j.cancel.clone(),
             ));
+            if let (Some(a), Some(activity), Some(attempt)) =
+                (&self.inner.archive, &j.activity, &j.archive_attempt)
+            {
+                if let Ok(info) = a.activity_brief(attempt) {
+                    activity.describe(info);
+                }
+            }
         }
         self.grow_locked(&mut s);
         self.inner.ready.notify_all();
@@ -757,15 +771,6 @@ impl Manager {
     pub fn busy(&self) -> bool {
         let s = self.inner.state.lock().unwrap();
         s.active > 0 || !s.queue.is_empty()
-    }
-    pub fn begin_owner_shutdown(&self) -> Result<(), &'static str> {
-        let mut s = self.inner.state.lock().unwrap();
-        if s.active > 0 || !s.queue.is_empty() || s.jobs.values().any(|j| !j.phase.terminal()) {
-            return Err("runtime_busy");
-        }
-        s.stopping = true;
-        self.inner.ready.notify_all();
-        Ok(())
     }
     pub fn stop(&self) {
         let mut s = self.inner.state.lock().unwrap();
@@ -948,14 +953,12 @@ fn run(
             });
         }
         if last.elapsed() >= Duration::from_millis(200) {
-            inner
-                .state
-                .lock()
-                .unwrap()
-                .jobs
-                .get_mut(id)
-                .unwrap()
-                .progress = Some(p);
+            let mut state = inner.state.lock().unwrap();
+            let job = state.jobs.get_mut(id).unwrap();
+            if let Some(activity) = &job.activity {
+                activity.progress(json!({"completed":p.completed,"total":p.total,"stage":p.stage}));
+            }
+            job.progress = Some(p);
             last = Instant::now();
         }
         Ok(())

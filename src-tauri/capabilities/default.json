@@ -10,7 +10,7 @@
     "allow-monitor-observe",
     "allow-monitor-control",
     "allow-monitor-launch",
-    "allow-monitor-owner-tools",
+    "allow-monitor-detail",
     "allow-monitor-installation"
   ]
 }

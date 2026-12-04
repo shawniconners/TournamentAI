@@ -368,6 +368,9 @@ impl Host {
             "",
             cancel.clone(),
         );
+        if let Some(id) = &s.archive_attempt {
+            self.describe_activity(&activity, id);
+        }
         s.activity = Some(activity.clone());
         s.phase = Phase::Running;
         s.active = true;
@@ -488,6 +491,15 @@ impl Host {
         Ok(())
     }
     pub fn cancel_all(&self) {
+        for controls in [
+            &self.preparation_controls,
+            &self.evaluation_controls,
+            &self.acquisition_controls,
+        ] {
+            for cancel in controls.lock().unwrap().values() {
+                cancel.store(true, Ordering::Release);
+            }
+        }
         self.manager.stop();
         if let Some(p) = self.batch_upload.lock().unwrap().as_ref() {
             p.cancel.store(true, Ordering::Release);
@@ -581,7 +593,7 @@ impl Host {
     pub fn lifecycle(&self) -> Value {
         json!({"foundationVersion":1,"implementationRevision":"phase5a-1","resident":self.resident,
             "idleExpirySeconds":if self.resident {None}else{Some(1800)},
-            "shutdown":"owner request refuses active/queued work and pending claims; recovered paused work is preserved",
+            "shutdown":"owner stops unfinished work; ten seconds graceful termination then verified forced fallback; next start is paused",
             "automaticStartup":false,"killOnCloseJobEscape":false})
     }
     pub fn operational_measurement(&self) -> Value {
@@ -591,47 +603,18 @@ impl Host {
         value["computationalLeases"] = self.compute.snapshot();
         value
     }
-    /// State -> pending upload -> manager is the established mutation lock order.
-    /// Paused archive attempts are not active work and are not changed here.
     pub fn owner_shutdown(&self, instance: &str) -> Result<(), &'static str> {
-        let s = self.state.lock().unwrap();
-        let pending = self.batch_upload.lock().unwrap();
         if instance != self.instance {
             return Err("instance_mismatch");
         }
-        if self
-            .archive
-            .as_ref()
-            .map(|a| a.preparation_busy())
-            .transpose()?
-            .unwrap_or(false)
-        {
-            return Err("preparation_busy");
-        }
-        if self.archive_uploading.load(Ordering::Acquire)
-            || self.exporting.load(Ordering::Acquire)
-            || self.inventory_exporting.load(Ordering::Acquire)
-            || self
-                .archive
-                .as_ref()
-                .is_some_and(|a| a.maintenance.load(Ordering::Acquire))
-        {
-            return Err("runtime_transfer_or_maintenance_busy");
-        }
-        if s.active
-            || matches!(
-                s.phase,
-                Phase::Preparing | Phase::Ready | Phase::Running | Phase::StopRequested
-            )
-            || pending.is_some()
-            || (s.phase == Phase::Completed
-                && (self.archive.is_none() || s.archive_attempt.is_none()))
-        {
-            return Err("runtime_busy");
-        }
-        self.manager.begin_owner_shutdown()?;
+        // Block acceptance first, before any potentially slow persistence/cancellation.
         self.shutting_down.store(true, Ordering::Release);
-        Ok(())
+        let pause = self.compute.dispatch(true);
+        self.cancel_all();
+        if let Some(a) = &self.archive {
+            a.shutdown_waiting()?;
+        }
+        pause
     }
 }
 fn run(host: &Host, input: Arc<MicroInput>, cancel: &AtomicBool) -> Result<Vec<u8>, &'static str> {
@@ -648,7 +631,11 @@ fn run(host: &Host, input: Arc<MicroInput>, cancel: &AtomicBool) -> Result<Vec<u
             });
         }
         if last.elapsed() >= Duration::from_millis(200) {
-            host.state.lock().unwrap().progress = Some(p);
+            let mut state = host.state.lock().unwrap();
+            if let Some(activity) = &state.activity {
+                activity.progress(json!({"completed":p.completed,"total":p.total,"stage":p.stage}));
+            }
+            state.progress = Some(p);
             last = Instant::now();
         }
         Ok(())

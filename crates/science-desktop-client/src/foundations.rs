@@ -5,7 +5,7 @@ impl Client {
     pub async fn owner_settings(&self) -> Result<Value> {
         self.check_workspace().await?;
         let caps = self.capabilities().await?.ok_or("runtime_offline")?;
-        if caps["features"]["ownerSettingsApi"] != 1 {
+        if caps["features"]["ownerSettingsApi"] != 2 {
             return Err(err(
                 "owner_settings_unsupported: explicitly upgrade an idle runtime",
             ));
@@ -19,7 +19,7 @@ impl Client {
         let _guard = self.actions.lock().await;
         self.check_workspace().await?;
         let caps = self.capabilities().await?.ok_or("runtime_offline")?;
-        if caps["features"]["ownerSettingsApi"] != 1 {
+        if caps["features"]["ownerSettingsApi"] != 2 {
             return Err(err(
                 "owner_settings_unsupported: explicitly upgrade an idle runtime",
             ));
@@ -63,7 +63,7 @@ impl Client {
                 {
                     if receipt["ready"] == false {
                         return Err(err(&format!(
-                            "startup_{}: Check workspace ownership, migration and storage.",
+                            "startup_{}: Check workspace ownership and storage; development versions may require a new empty workspace.",
                             receipt["code"].as_str().unwrap_or("initialization_failed")
                         )));
                     }
@@ -77,7 +77,7 @@ impl Client {
                     if !child.exited().unwrap_or(true) {
                         let _ = child.terminate();
                     }
-                    return Err(err("Resident runtime startup failed. Check workspace path, ownership and migration requirements."));
+                    return Err(err("Resident runtime startup failed. Choose a new empty workspace for a development version; preserve existing data."));
                 }
                 tokio::time::sleep(Duration::from_millis(50)).await;
             }
@@ -92,25 +92,20 @@ impl Client {
         Ok(dto(&status))
     }
     pub async fn owner_shutdown_runtime(&self) -> Result<Value> {
-        self.require_foundations().await?;
-        let status = self.wire_status().await?.ok_or("runtime_offline")?;
-        let original = tournamentai_science_host::windows::ObservedProcess::pin(status.pid)
-            .map_err(|_| err("original_process_identity_unavailable"))?;
-        let confirmed = self.wire_status().await?.ok_or("runtime_offline")?;
-        if status.instance != confirmed.instance || status.pid != confirmed.pid {
-            return Err(err("original_process_identity_changed"));
-        }
-        let value = self
-            .manager_call(Request::OwnerShutdown {
-                instance: status.instance,
-            })
-            .await?["shutdown"]
-            .clone();
-        original
-            .wait()
-            .await
-            .map_err(|_| err("original_process_termination_unconfirmed"))?;
-        Ok(value)
+        let current = self.monitor_observe(0).await?.ok_or("runtime_offline")?;
+        self.monitor_control(crate::monitor::Control {
+            instance: current["instance"]
+                .as_str()
+                .ok_or("runtime_identity")?
+                .into(),
+            workspace_id: current["workspaceId"]
+                .as_str()
+                .ok_or("workspace_identity")?
+                .into(),
+            action: "shutdown".into(),
+            arguments: serde_json::Value::Null,
+        })
+        .await
     }
     pub async fn runtime_sessions(&self, after: String, limit: usize) -> Result<Value> {
         self.foundation_json(Request::RuntimeSessions { after, limit })

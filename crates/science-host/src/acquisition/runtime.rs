@@ -83,6 +83,7 @@ impl Host {
             self.compute
                 .activity
                 .track(job.id.clone(), "acquisition", "", cancel.clone());
+        self.describe_activity(&activity, &job.id);
         let operation = activity.clone();
         let task = std::thread::Builder::new()
             .name("remote-acquisition".into())
@@ -104,6 +105,7 @@ impl Host {
                             &job,
                             &cancel,
                             lease.as_ref().unwrap().slot,
+                            &operation,
                         ))
                     },
                 ));

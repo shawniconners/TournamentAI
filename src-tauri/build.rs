@@ -3,7 +3,7 @@ fn main() {
         "monitor_observe",
         "monitor_control",
         "monitor_launch",
-        "monitor_owner_tools",
+        "monitor_detail",
         "monitor_installation",
     ];
     // Tauri appends generated command permission files without pruning retired

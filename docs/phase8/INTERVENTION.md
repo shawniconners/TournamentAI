@@ -1,5 +1,7 @@
 # Human intervention and restart
 
+Implemented in [Phase 8D](PHASE8D.md). Broader fault and release timing matrices
+remain Phase 8E/8G requirements.
 
 ## Control semantics
 
@@ -34,16 +36,10 @@ shutdown and CPU allocation stay outside the scientific MCP surface.
 
 ## Responsive normal stopping
 
-The current implementation checks its observation/cancellation pulse before a
-point in [Micro](../../crates/micro-league-v2/src/lib.rs); the natural-rally loop in
-[tennis-v9/point.rs](../../crates/tennis-v9/src/point.rs) has no such cancellation
-boundary. Very long rallies can therefore delay present-day stopping. The current
-[owner shutdown](../../crates/science-host/src/core.rs) also refuses busy work.
-These are baseline findings, not the target behavior.
-
-Introduce cancellation-only checkpoints in long rallies and other long execution
-segments: initialization/diversity, reproduction, preparation, transfer, hashing
-and publication. They must not change RNG consumption, ordered arithmetic, float
+Phase 8B added cancellation-only checkpoints in long rallies and other long
+execution segments. Phase 8D removes the busy-work shutdown refusal and requests
+cancellation across active scientific categories. These checkpoints must not
+change RNG consumption, ordered arithmetic, float
 boundaries, natural rally termination, completed Player state or scientific hashes
 when cancellation is absent. Cancellation discards the incomplete attempt; no
 checkpoint or partial Champion is published.
@@ -57,9 +53,9 @@ An already committed valid completion wins a concurrent stop race. Report comple
 in that case. If stopping a thread cannot finish normally, only the explicit global
 emergency path may terminate its process; never force-kill a single League thread.
 
-## Bounded shutdown recommendation
+## Bounded shutdown
 
-The proposed normal shutdown sequence is:
+The implemented normal shutdown sequence is:
 
 1. Persist human pause and shutdown intent, block new scientific acceptance, and
    durably request stops for queued/running work. No scientific approval is involved.
@@ -76,8 +72,10 @@ The shutdown control states its consequence in ordinary language before use:
 **Stops all activity and exits. Unfinished experiments will need to start again.**
 Do not add a scientific approval or confirmation dialog. Stop now is directly
 available while a stop/shutdown is in progress or the runtime is unresponsive.
-The native intervention path must not depend on a responsive scientific IPC handler
-or block the UI thread.
+The native emergency intervention path does not depend on a responsive scientific
+IPC handler or block the UI thread. The runtime also arms its own ten-second exit
+deadline when it accepts shutdown, so closing the requesting client cannot leave
+an accepted shutdown waiting indefinitely.
 
 Pin and verify runtime/installation/workspace identity and process creation identity.
 A stale PID, replaced installation or another user's/test runtime must never be

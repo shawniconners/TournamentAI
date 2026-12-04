@@ -46,6 +46,17 @@ pub fn entry() {
 }
 
 pub fn run() {
+    let mut context = tauri::generate_context!();
+    let namespace = installation::namespace().expect("Validated namespace");
+    let profile = if namespace.starts_with("desktop-test-") {
+        std::env::temp_dir()
+            .join("TournamentAI-monitor-tests")
+            .join(namespace)
+    } else {
+        std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA").expect("Windows profile"))
+            .join("TournamentAI/monitor/preview-9")
+    };
+    context.config_mut().app.windows[0].data_directory = Some(profile);
     tauri::Builder::default()
         .manage(monitor::Monitor::default())
         .on_window_event(|window, event| {
@@ -62,8 +73,9 @@ pub fn run() {
             monitor::monitor_observe,
             monitor::monitor_control,
             monitor::monitor_launch,
+            monitor::monitor_detail,
             monitor::monitor_installation
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("Unable to start TournamentAI");
 }
