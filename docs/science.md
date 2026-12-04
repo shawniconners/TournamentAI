@@ -14,12 +14,12 @@ separate stage freezes the actual post-match winning Player, including Variables
 
 Current work uses `micro-league-v2 / tai-engine-v8 / tai-tennis-v9`. Tennis v9 allows
 natural rally termination rather than the historical 100,000-shot tripwire. Historical
-v8 scoring and prior versioned libraries remain available for exact compatibility;
+v8 scoring and prior versioned libraries remain scientific verification assets;
 old results are never relabeled as new science. RNG paths, canonical number/Player
 serialization and immutable provenance are scientific contracts.
 
-Preparation uses explicit approved source/recipe stages, chronological partitioning
-and boundary purging. Practice, Championship selection and separately authorized
+Preparation uses explicit source/recipe specifications, chronological partitioning
+and boundary purging. Practice, Championship selection and separately sealed
 Exhibition have distinct roles. Holdout reuse must be exposure-qualified; a repeated
 Exhibition is not new blind validation. No result establishes forecasting utility,
 causal discovery or superiority across different datasets/finalists. Declare study

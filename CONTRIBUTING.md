@@ -12,6 +12,6 @@ Keep operational measurements/settings outside scientific fingerprints.
 
 Original contributions are submitted under the project's MIT license; retain all
 third-party rights and disclose copied/adapted material and its license. No copyright
-assignment or mandatory DCO policy is established by this provisional candidate.
+assignment or mandatory DCO policy is established by this developer preview.
 Do not attach credentials, private datasets, generated connection files or raw owner
 logs to public issues. Security reports follow SECURITY.md.

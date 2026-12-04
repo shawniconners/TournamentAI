@@ -1,7 +1,8 @@
 # Install and connect Codex
 
-The local **0.3.0-dev.1** Windows x64 candidate contains Phase 8A–8F. It is unsigned
-and unpublished. It uses a fresh workspace; earlier data is preserved without
+**[Download TournamentAI 0.3.0-dev.1 for Windows x64](https://github.com/shawniconners/TournamentAI/releases/download/v0.3.0-dev.1/TournamentAI-0.3.0-dev.1-windows-x64-setup.exe)**
+
+This unsigned developer preview contains the completed Phase 8 product work. It uses a fresh workspace; earlier data is preserved without
 migration. These instructions supersede the old grant-based setup preserved in Git.
 
 1. Shut down older TournamentAI through its tray menu and fully quit Codex and
@@ -21,6 +22,7 @@ or a crash starts paused.
 
 Windows 10/11 x64 is required. Microsoft WebView2 and its terms are included.
 Windows may warn about this unsigned preview; do not disable security protections.
-AI access and usage are separate from TournamentAI. Physical installation/tray/sign-in
-and first-user acceptance are for the owner's evaluation, not claimed as completed
-clean-machine verification. Extended-operation acceptance is outstanding.
+AI access and usage are separate from TournamentAI. The owner accepted actual installation, connection, scientific work and physical controls.
+Clean-machine and missing-WebView2 scenarios remain unverified. The 72-hour endurance
+investigation and broader unattended AI reasoning are deferred. See the release's
+SHA256SUMS.txt and PUBLICATION.json for exact asset/source identities.

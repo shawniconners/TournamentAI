@@ -1,6 +1,6 @@
 TournamentAI 0.3.0-dev.1 — Getting started
 
-This unpublished developer preview starts paused with a fresh research workspace.
+This developer preview starts paused with a fresh research workspace.
 Earlier research is preserved; previous data and settings are not migrated.
 
 1. INSTALL

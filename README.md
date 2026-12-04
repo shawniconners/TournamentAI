@@ -1,123 +1,106 @@
 # TournamentAI
 
-**An open-source scientific laboratory that AI agents can operate.**
+**A local scientific laboratory operated through AI conversation.**
 
-This unreleased development branch records [Phase 8F actual AI behavior](docs/phase8/PHASE8F.md),
-following [Phase 8E verification](docs/phase8/PHASE8E.md).
-The owner has [accepted actual first-user use of 0.3.0-dev.1](docs/phase8/PHASE8G.md).
-**Development releases may require a new empty workspace.** Previous user-data,
-archive and configuration compatibility is not supported; existing data is never
-deleted to initialize a new version. See [development policy](docs/phase8/DEVELOPMENT-POLICY.md).
-New acquisition uses complete public HTTPS files only. Scientific grants,
-credentials and arbitrary local imports are removed. The published installer below
-remains the earlier baseline. The compact Control Panel, persistent pause and bounded
-shutdown are implemented and verified locally. A small real Codex investigation and
-fresh-conversation recovery are documented with their limitations. Clean-machine
-installation scenarios remain known limitations; extended operation remains the Phase 8H gate.
+TournamentAI combines a deterministic evolutionary computation engine, a persistent
+scientific archive and a minimal human Control Panel. Describe a scientific question
+to your AI; it can acquire public data, prepare experiments, run evolutionary Leagues
+and interpret the resulting programs and held-out comparisons.
 
-Created by [Shawn Conners](https://shawnconners.com).
+Created by [Shawn Conners](https://shawnconners.com). Original materials are [MIT licensed](LICENSE).
 
-## Imagine having your own research laboratory
+## Download and start
 
-Suppose you wanted to investigate whether electricity demand, agricultural production, financial markets or some other measurable phenomenon could be predicted more accurately.
+**[Download 0.3.0-dev.1 for Windows x64](https://github.com/shawniconners/TournamentAI/releases/download/v0.3.0-dev.1/TournamentAI-0.3.0-dev.1-windows-x64-setup.exe)**
 
-Instead of collecting the data, configuring machine-learning software and conducting every experiment yourself, what if you could simply discuss the problem with an AI?
+[Release notes and checksums](https://github.com/shawniconners/TournamentAI/releases/tag/v0.3.0-dev.1)
 
-The AI could investigate data sources, develop a scientific methodology, direct experiments and help interpret the results.
+1. If an older TournamentAI is running, shut it down through its tray menu and fully quit Codex and other connected AI apps.
+2. Run setup, review the Microsoft runtime terms, and open **TournamentAI Control Panel**.
+3. In **Settings**, choose CPU allocation and save. Select **Resume** when ready.
+4. In **Help**, select **Connect Codex**. Install and sign in to Codex separately if needed.
+5. Open/restart Codex and begin a **new conversation**. Describe a small investigation and ask it to use TournamentAI.
 
-Meanwhile, an independent computational environment on your computer could perform the actual scientific work, accumulating research over time.
+No TournamentAI account, scientific permissions, grants, JSON or command-line setup
+is required. Codex access and usage are separate. Setup includes the Microsoft WebView2
+prerequisite. [Installation details](docs/installation.md).
 
-TournamentAI is an attempt to make that possible.
+For example:
 
-## A different kind of evolutionary computation
+> Use TournamentAI to investigate whether daily minimum temperature can be predicted
+> from recent readings better than simple baselines. Keep the first investigation tiny.
+> Find suitable public data, discuss consequential choices with me, and explain what
+> the results do and do not establish.
 
-At the heart of TournamentAI is an experimental evolutionary computation engine.
+## How it works
 
-Rather than prescribing the structure of a predictive model, TournamentAI evolves executable programs through competition, reproduction and mutation.
+TournamentAI evolves executable programs through deterministic competition,
+reproduction and mutation. Micro Leagues maintain two competing Players, exploring
+evolutionary depth. The scientific versions, inputs, seeded choices, complete
+Champion programs and results are preserved for reproducibility and scrutiny.
+Whether this approach offers predictive advantages remains an open scientific question.
 
-The competitive mechanism is inspired by tennis. Programs compete over sequential data, with successful programs surviving and producing descendants.
+The AI is the interface to the science. Through MCP it can:
 
-TournamentAI's Micro Leagues explore evolutionary depth rather than large populations. Each maintains just two competing programs, potentially evolving through millions of generations of competition and reproduction.
+- Acquire complete public HTTPS datasets in CSV, TSV or flat JSON-record format.
+- Prepare data deterministically with separate chronological scientific roles.
+- Run Leagues and compare complete Champion cohorts on held-out data.
+- Retrieve persistent scientific records, results and programs across conversations.
+- Record optional **Decisions** preserving intent, basis and rationale behind work.
 
-The resulting Champions are executable programs that can be preserved, examined and evaluated against held-out data.
+Decisions are immutable AI-recorded explanations, not permissions or verified human
+consent. One Decision can support many operations. A later AI conversation can recover
+both scientific records and their documented reasoning without relying on chat history.
 
-Whether this approach offers meaningful advantages over established machine-learning methods remains an open scientific question.
+The human sets objectives, delegates discretion and controls computer use. The AI is
+expected to coordinate consequential choices professionally. The engine enforces
+scientific integrity, CPU allocation, essential security and physical resource safeguards.
 
-## Designed for AI to operate and humans to govern
+## Independent execution and machine control
 
-TournamentAI separates three responsibilities:
+Accepted scientific computation belongs to the local runtime and can continue after
+Codex ends its turn or disconnects. Closing the Control Panel also leaves work running.
+This independence does **not** imply that the AI keeps reasoning or making new choices.
 
-- **The human** establishes research objectives, delegation and CPU allocation.
-- **The AI** contributes reasoning, investigation, experimental design and interpretation.
-- **TournamentAI** acquires public scientific data and prepares it, executes experiments and preserves scientific results.
+The Control Panel provides status, CPU allocation, Pause/Resume and Shut Down, with
+Settings and Help. The tray provides machine controls and emergency Stop now.
+Pause prevents new starts while active work can finish. Shutdown stops work and exits;
+a later launch starts paused. Interrupted experiments require fresh attempts.
 
-AI agents communicate with TournamentAI through the Model Context Protocol (MCP).
+Scientific records stay on your computer. Information retrieved by a cloud AI can
+enter that provider's context; local storage does not make the AI conversation local.
 
-The scientific runtime operates independently of the AI and does not require ongoing language-model inference to conduct evolutionary experiments.
+## Developer-preview status
 
-Close your AI conversation. Close the Control Panel. Accepted computational work can continue.
+**0.3.0-dev.1 is an unsigned Windows 10/11 x64 developer preview.** Windows reputation
+warnings or organizational policy blocks are possible; do not disable security protections.
+Development releases may require a **fresh workspace**. Previous user-data/configuration
+compatibility and production migrations are not provided; existing research is preserved.
 
-Your research archives remain on your computer.
+Scientific/security checks, an unfamiliar Codex model investigation and actual owner
+use support this release. The owner successfully installed, connected Codex, conducted
+multiple experiments, used six Decisions and reconstructed an investigation in a fresh
+conversation using MCP records. Physical Control Panel/tray controls worked, and a short
+independent-computation test passed after Codex ended its turn.
 
-## What you can do today
+The **72-hour endurance investigation and broader unattended AI reasoning remain
+unverified and are deliberately deferred**. Clean-machine/missing-WebView2 installation
+and other unsampled installer scenarios remain limitations. Codex is the verified AI
+client; universal client/model compatibility, predictive superiority and fully autonomous
+multi-day AI reasoning are not claimed. See [known limitations](docs/limitations.md).
 
-The current implementation supports:
+## Documentation and participation
 
-- Complete public-file scientific acquisition (CSV, TSV and flat JSON records).
-- AI-directed, deterministic data preparation.
-- Independently evolving computational Leagues.
-- Preservation of complete Champion programs.
-- Held-out scientific evaluation.
-- Persistent local research archives.
-- Owner-controlled computational capacity.
-- Independent machine control through a compact Control Panel.
-
-TournamentAI is intended to become an environment for sustained scientific investigation rather than simply a tool for running isolated experiments.
-
-## Getting started
-
-TournamentAI is free and open source. No TournamentAI account is required.
-
-The initial release targets Windows, with Desktop Codex as the first supported AI client. Desktop Codex must be installed and authenticated separately.
-
-1. [Download TournamentAI 0.2.2-dev.2 for Windows x64](https://github.com/shawniconners/TournamentAI/releases/download/v0.2.2-dev.2/TournamentAI-0.2.2-dev.2-windows-x64-setup.exe) and install it.
-2. Establish your computational preferences and permissions in the Desktop Monitor.
-3. Follow the Monitor's instructions to connect Desktop Codex.
-4. Start a conversation about something you would like to investigate.
-
-[Installation and connection instructions](docs/installation.md)
-
-## Development status
-
-TournamentAI is an **early developer preview**.
-
-Its scientific engine and operational architecture have undergone extensive development testing. However, predictive effectiveness, full clean-machine installation, the first-user experience, extended unattended operation and larger hardware configurations require further investigation.
-
-The Windows installer is currently unsigned.
-
-Feedback, independent verification and thoughtful criticism are welcome.
-
-## Documentation
-
+- [Installation and Codex connection](docs/installation.md)
 - [Architecture](docs/architecture.md)
 - [Scientific methodology and verification](docs/science.md)
-- [Build and development instructions](docs/development.md)
-- [Installation and Desktop Codex integration](docs/installation.md)
-- [Known limitations](docs/limitations.md)
-- [Release notes](docs/release-notes.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security reporting](SECURITY.md)
+- [Development and building](docs/development.md)
+- [Release notes and provenance](docs/release-notes.md)
+- [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+- [Third-party notices](THIRD-PARTY-NOTICES.md) · [Reference provenance](docs/ownership.md)
 
-## Follow the research
+Feedback, independent verification and thoughtful criticism are welcome. Please keep
+private datasets, credentials and unrelated logs out of public issues. Follow the
+research and development in [Fieldnotes](https://shawnconners.com/fieldnotes).
 
-I'm documenting TournamentAI's development, experiments and architectural decisions in [Fieldnotes](https://shawnconners.com/fieldnotes).
-
-I'm particularly interested in connecting with people working in evolutionary computation, scientific computing, local-first software and AI-agent architectures.
-
-## License
-
-TournamentAI's original materials are released under the [MIT license](LICENSE).
-
-Copyright (c) 2026 Shawn Conners.
-
-[Third-party licenses and notices](THIRD-PARTY-NOTICES.md) and [reference provenance](docs/ownership.md) are documented separately.
+Copyright (c) 2026 Shawn Conners. Third-party components retain their own licenses.

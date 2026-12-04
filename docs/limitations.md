@@ -1,26 +1,35 @@
 # Known limitations
 
-- Experimental science: predictive effectiveness and generalization are unestablished.
-  A selected Champion or a small seed comparison is not proof of usefulness.
-- Windows x64 implementation. Larger hardware and multiple processor groups are not
-  validated; capacity is bounded by the applicable affinity mask. CPU slots are not
-  CPU percentage, memory limits or a completion-time guarantee.
-- The unsigned installer can trigger warnings or policy blocks. Signing does not
-  guarantee immediate download reputation. Publisher, rights and release approval
-  are separate from successful compilation or matching checksums.
-- Full clean OS installation, missing-WebView2 behavior, actual Windows sign-in,
-  physical tray gestures and Desktop Codex GUI/model first-user research remain open.
-  Local profiles and message-level UI tests do not close those gaps. No unavailable
-  VM permission is treated as a reason to repeat development indefinitely.
-- Multi-day/multi-week unattended use and arbitrary evolved programs are unverified.
-  Natural rallies have no wall-clock limit and can delay progress/cancellation.
-- No automatic scientific retry, checkpoint continuation, distributed execution,
-  hosted MCP or implemented Worlds model. Interrupted research needs explicit recovery.
-- Desktop Codex is the first supported AI client; its own installation, authentication
-  and model access are separate. Cloud AI disclosure can leave the local machine.
-- Updates are manual and refuse busy/locked files. File replacement is not a
-  transactional updater; rerun setup to repair interrupted software replacement.
-  Back up and verify important research. Uninstall preserves research/settings.
-- Offline prerequisite pins and cached dependency availability need maintenance.
-  A release tag and source archive support provenance, not guaranteed identical
-  binaries across toolchains. Verify the exact published asset and source manifest.
+- Early developer preview; predictive effectiveness, generalization and superiority
+  over established methods are unestablished. A selected Champion is not proof of utility.
+- Unsigned Windows 10/11 x64 distribution. Windows reputation or organizational policy
+  may block it. Do not disable security protections. Larger/multiple-processor-group
+  hardware is not validated; allocation follows the applicable processor affinity.
+- Development releases may require a fresh workspace. Previous archive/configuration
+  compatibility and migrations are not provided. Existing research must be preserved.
+- Codex is the verified conversational client; it must be installed, signed in and have
+  available usage separately. Protocol SDK checks do not establish universal AI behavior.
+  AI choices can be wrong; a Decision is an explanation, not verified human consent.
+- The owner accepted actual installation, connection, scientific work, Decisions,
+  fresh-conversation reconstruction and physical machine controls on 0.3.0-dev.1.
+  Clean/disposable Windows, missing-WebView2 setup, repair/uninstall/reinstall and
+  other unsampled installation/power-loss scenarios are not newly verified by that report.
+- Short independent scientific execution after Codex ended its turn passed. The
+  72-hour endurance investigation and broader unattended AI reasoning are deliberately
+  deferred and unverified. A queued job does not prove continuing AI reasoning.
+- Complete public HTTPS CSV, TSV and flat JSON records only. No authenticated downloads,
+  acquisition credentials, arbitrary local dataset import, pagination or JSON pointers.
+  Materialized preparation has explicit size/shape limits and fails without truncation.
+- Public data can have unknown provenance, historical availability, coverage or external
+  exposure. Local first-use is not proof of global blindness. Repeated evaluation needs
+  accurate exposure labels; hashes establish byte consistency, not source truth or replay.
+- No automatic scientific retry, checkpoint continuation or distributed computation.
+  Natural rallies can be long; absence of a changing counter does not prove a hung job.
+  Shutdown/unclean exit starts paused and can require human intervention after a fault.
+- CPU slots are not a percentage or completion-time guarantee. Runtime, worker, client
+  and Control Panel consumption should be distinguished; archive growth is persistent.
+- Updates are manual and refuse busy files; replacement is not a transactional updater.
+  Uninstall preserves research. Back up important work. Cloud AI responses can leave
+  the machine even though the scientific archive is stored locally.
+- Prerequisite pins and caches need maintenance. Source/checksum provenance does not
+  guarantee identical binaries across toolchains. Refer to exact release asset identities.

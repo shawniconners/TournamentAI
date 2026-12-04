@@ -142,6 +142,12 @@ not imply every clean-machine/installer edge case below was exercised.
 
 ## Phase 8H Extended operation and final architectural acceptance
 
+**Release disposition, December 4, 2026:** the owner concluded Phase 8 and authorized
+0.3.0-dev.1 publication. A short independent-computation test passed in actual use;
+72-hour endurance and broader unattended AI reasoning are deliberately deferred and
+unverified, not blockers for this preview. The original criteria below are preserved
+as uncompleted coverage, not represented as passed. See [closeout](CLOSEOUT.md).
+
 See the [research-based completion recommendation](PHASE8H-PLAN.md). This is planning,
 not evidence of an extended run. Reuse applicable 8E/8G evidence for unchanged behavior;
 do not treat it as newly observed multi-day behavior or silently waive untested cases.

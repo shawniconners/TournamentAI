@@ -1,15 +1,14 @@
 # Build and development
 
-Phase 8D is unreleased. Development builds may require a **new empty workspace**;
-never delete existing data or run a production migration. See [development policy](phase8/DEVELOPMENT-POLICY.md)
-and [Phase 8D refinement verification](phase8/PHASE8D-REFINEMENT.md). The current fresh schema is 10;
-the default workspace and Monitor preferences use a new preview-specific location.
-Use targeted stage checks; comprehensive
-regression/scientific verification belongs to Phase 8E and release gates.
-Runtime workflow verification now retrieves a complete public HTTPS test dataset
-into a fresh isolated workspace. No installed migration, publication or release is
-authorized by this work. Historical v1 MCP harnesses are retained as historical
-source; the current workflow is `tools/phase8b/workflow.mjs`.
+0.3.0-dev.1 is a developer preview. Production migrations and previous-user-data
+compatibility are not required; preserve existing data and use isolated temporary
+workspaces for tests. The current schema is 10. Full scientific/security verification
+is recorded in Phase 8E, actual AI behavior in 8F and owner first-user acceptance in
+8G. Extended endurance and broader unattended AI reasoning remain deferred.
+
+Use focused checks for changed behavior, not repeated historical audits. The current
+public-data workflow is tools/phase8b/workflow.mjs; obsolete historical references are
+not current product instructions. See phase8/DEVELOPMENT-POLICY.md.
 
 Windows x64 is the implemented target. Install Rust 1.100.0 with MSVC target,
 Microsoft C++ Build Tools/Windows SDK, Node.js 22.19 or newer, Git and NSIS 3.13.
@@ -29,7 +28,7 @@ the chosen compiler/linker and matching release CRT. The manifest records the
 edition/version, toolset and compiler/linker hashes. This is provenance, not proof
 of the builder's license acceptance or redistribution entitlement.
 Set `TOURNAMENTAI_NSIS_DIR` to the directory containing `makensis.exe`; the default
-is `%LOCALAPPDATA%\tauri\NSIS`. WebView2 is required to run the desktop monitor.
+is `%LOCALAPPDATA%\tauri\NSIS`. WebView2 is required to run the Control Panel.
 
 From a clean committed checkout:
 
@@ -52,7 +51,7 @@ it is not a dependency on a previous TournamentAI build. The rolling Microsoft U
 may return a different file: a hash mismatch requires a reviewed prerequisite update.
 
 Release compilation is offline/locked after bootstrap. It builds the worker from
-source, frontend, runtime, CLI, MCP and monitor; no accepted historical bundle or
+source, frontend, runtime, CLI, MCP and Control Panel; no accepted historical bundle or
 private evidence is read. Rust source/cache paths are remapped. The build checks
 for developer-profile strings in the shipped binaries and records exact commit/tree,
 compiler, target and component hashes. A dirty tree is refused. Separate toolchains

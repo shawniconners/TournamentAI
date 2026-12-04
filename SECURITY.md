@@ -10,4 +10,4 @@ questions that do not contain sensitive details.
 Include affected version, minimal synthetic reproduction, impact and suggested fix.
 Omit private data and tokens. The initial preview has no promised response SLA or
 long-term support branch. Treat labels/imported data as untrusted and preserve the
-same-user IPC, permission, finite-grant and contained-child boundaries in fixes.
+same-user IPC, scientific exposure, network/path and contained-child boundaries in fixes.
